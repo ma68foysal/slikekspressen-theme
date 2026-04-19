@@ -69,6 +69,7 @@
   }
 
   .iwto-stiletto__subtitle {
+    font-family: "Amsi Pro Normal", sans-serif;
     font-size: {{ section.settings.subtitle_size }}px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -78,27 +79,29 @@
   }
 
   .iwto-stiletto__heading {
+    font-family: "Amsi Pro Normal", sans-serif;
     font-size: clamp(24px, {{ section.settings.heading_size }}px, 73px);
-    font-weight: 300;
+    font-weight: 900;
     font-style: normal;
     line-height: 1.15;
     margin: 0 0 16px;
-    font-family: var(--font-heading-family);
     letter-spacing: 0.01em;
-    color:#fff;
+    color: #fff;
   }
 
   .iwto-stiletto__description {
+    font-family: "Amsi Pro Normal", sans-serif;
     font-size: {{ section.settings.description_size }}px;
     line-height: 1.6;
     margin: 0 0 24px;
-    
   }
 
   .iwto-stiletto__btn {
     display: inline-block;
     text-decoration: none;
+    font-family: "Amsi Pro Normal", sans-serif;
     font-size: {{ section.settings.button_size }}px;
+    font-weight:700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     padding: 12px 28px;
@@ -167,7 +170,7 @@
 
     <div class="iwto-stiletto__overlay">&nbsp;</div>
 
-    <div class="iwto-stiletto__content iwto-stiletto__content--{{ section.settings.content_position }}">
+    <div class="page-container iwto-stiletto__content iwto-stiletto__content--{{ section.settings.content_position }}">
       <div class="iwto-stiletto__text-box">
         {%- if section.settings.subtitle != blank -%}
           <p class="iwto-stiletto__subtitle">{{ section.settings.subtitle | escape }}</p>

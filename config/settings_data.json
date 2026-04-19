@@ -3787,7 +3787,7 @@
               "heading": "Slik til enhver lejlighed!",
               "subheading": "",
               "button_label": "KØB NU",
-              "button_link": ""
+              "button_link": "shopify://pages/adventsgaver"
             }
           }
         },
@@ -4069,6 +4069,30 @@
               "price_mod": "+20 DKK",
               "variant_id": "54759538360705"
             }
+          },
+          "kort_DkdprF": {
+            "type": "kort",
+            "settings": {
+              "label": "Kort 1"
+            }
+          },
+          "kort_pQqDnk": {
+            "type": "kort",
+            "settings": {
+              "label": "Kort 2"
+            }
+          },
+          "kort_iWVJUD": {
+            "type": "kort",
+            "settings": {
+              "label": "Kort 3"
+            }
+          },
+          "kort_9gPyTP": {
+            "type": "kort",
+            "settings": {
+              "label": "Kort 4"
+            }
           }
         },
         "block_order": [
@@ -4085,7 +4109,11 @@
           "center_candy_mYEQaJ",
           "center_candy_7nGwJp",
           "butterfly_QbYPNH",
-          "butterfly_hhmwLU"
+          "butterfly_hhmwLU",
+          "kort_DkdprF",
+          "kort_pQqDnk",
+          "kort_iWVJUD",
+          "kort_9gPyTP"
         ],
         "name": "Explosion Box Popup v2",
         "settings": {

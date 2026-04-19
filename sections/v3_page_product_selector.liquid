@@ -1,0 +1,1174 @@
+{{ 'new-custom.css' | asset_url | stylesheet_tag }}
+<link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+<script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+
+<style>
+.vpps-section {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+/* Scrollable product image row */
+.vpps-scroll-wrapper {
+  position: relative;
+  --vpps-gap: 14px;
+  --vpps-per-view: 3;
+  --vpps-per-view-mb: 1.5;
+  padding: 8px 4px 28px;
+}
+.vpps-scroll-row {
+  display: flex;
+  gap: var(--vpps-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 6px 4px 4px;
+}
+.vpps-scroll-row::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+.vpps-product-thumb {
+  flex: 0 0 calc((100% - (var(--vpps-per-view) - 1) * var(--vpps-gap)) / var(--vpps-per-view));
+  scroll-snap-align: center;
+  cursor: pointer;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+  opacity: 0.78;
+}
+.vpps-product-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 0 #FFAD05;
+  transition: box-shadow 0.25s ease;
+}
+.vpps-product-thumb:hover {
+  transform: translateY(-3px);
+  opacity: 1;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+.vpps-product-thumb img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+.vpps-product-thumb.vpps-active {
+  opacity: 1;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 26px rgba(255, 173, 5, 0.28);
+}
+.vpps-product-thumb.vpps-active::after { box-shadow: inset 0 0 0 3px #FFAD05; }
+.vpps-product-thumb.vpps-active::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FFAD05 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/14px no-repeat;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  z-index: 2;
+}
+
+/* Dot indicator */
+.vpps-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.vpps-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e0d8d3;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.2s, width 0.2s;
+}
+.vpps-dot.is-active { background: #FFAD05; width: 22px; border-radius: 4px; }
+
+/* Arrows — frosted glass, overlaid on images */
+.vpps-arrow {
+  position: absolute;
+  top: calc(50% - 4px);
+  transform: translateY(-50%);
+  z-index: 4;
+  background: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+          backdrop-filter: blur(8px);
+  color: #222;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  border-radius: 999px;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.2s, opacity 0.2s, transform 0.15s, color 0.2s;
+}
+.vpps-arrow svg { width: 22px; height: 22px; display: block; pointer-events: none; }
+.vpps-arrow:hover { background: #FFAD05; color: #fff; transform: translateY(-50%) scale(1.08); }
+.vpps-arrow:disabled { opacity: 0; pointer-events: none; }
+.vpps-arrow-left { left: 10px; }
+.vpps-arrow-right { right: 10px; }
+.vpps-arrow[hidden] { display: none; }
+
+/* Selected product info */
+.vpps-selected-info { padding: 16px 0 10px; }
+.vpps-selected-title { font-size: 22px; font-weight: 700; color: #000; margin-bottom: 6px; }
+.vpps-selected-price { font-size: 24px; font-weight: 700; color: #FFAD05; margin: 0; }
+
+/* Selling points */
+.vpps-selling-points {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.vpps-selling-points:empty { display: none; }
+.vpps-selling-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 16px;
+  color: #222;
+  line-height: 1.4;
+}
+.vpps-selling-points li::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23FFAD05'/%3E%3Cpolyline points='7 12.5 11 16 17 9' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+/* Side-by-side upsells on desktop */
+.vpps-upsells {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0 10px;
+  align-items: stretch;
+}
+.vpps-upsells > * { min-width: 0; }
+.vpps-upsells .vpps-upsell-col {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Titles sit tight to their card */
+.vpps-upsells .cartTitle,
+.vpps-upsells .vpps-upsell-bundle h2 {
+  margin: 0 0 8px !important;
+  padding: 0 !important;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #000;
+}
+
+/* Both inner cards fill remaining column height */
+.vpps-upsells .product-addon-container-gm,
+.vpps-upsells .vpps-upsell-checkbox {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+}
+
+/* Override shared product-addons-gm snippet styles when inside our grid */
+.vpps-upsells .product-addon-container-gm {
+  max-width: 100% !important;
+  width: 100%;
+  margin: 0 !important;
+  padding: 12px 14px !important;
+  gap: 12px !important;
+}
+.vpps-upsells .product-addon-item {
+  gap: 10px !important;
+  height: 100%;
+}
+.vpps-upsells .product-addon-image { width: 64px !important; height: 64px !important; }
+.vpps-upsells .product-addon-title { font-size: 16px !important; line-height: 1.25; }
+.vpps-upsells .product-addon-price { font-size: 20px !important; }
+
+/* Normalize bamse card inside grid */
+.vpps-upsells .vpps-upsell-checkbox { align-items: center; }
+.vpps-upsells .vpps-upsell-checkbox > #vpps_upsell { align-self: center; justify-self: center; }
+.vpps-upsells .vpps-upsell-img { padding: 8px !important; display: flex; align-items: center; justify-content: center; }
+.vpps-upsells .vpps-upsell-img img { max-width: 64px !important; max-height: 64px !important; width: auto; height: auto; object-fit: contain; }
+.vpps-upsells .vpps-upsell-label { font-size: 16px !important; padding-left: 8px !important; justify-content: center; }
+.vpps-upsells .vpps-upsell-price { font-size: 20px !important; }
+
+@media (max-width: 767px) {
+  .vpps-upsells { grid-template-columns: 1fr; gap: 16px; margin: 16px 0 6px; }
+  .vpps-upsells .cartTitle,
+  .vpps-upsells .vpps-upsell-bundle h2 {
+    min-height: 0;
+    font-size: 17px;
+    padding: 0 0 8px !important;
+  }
+  .vpps-upsells .product-addon-container-gm { padding: 10px 12px !important; gap: 10px !important; }
+  .vpps-upsells .product-addon-image { width: 56px !important; height: 56px !important; }
+  .vpps-upsells .product-addon-title { font-size: 15px !important; }
+  .vpps-upsells .product-addon-price { font-size: 17px !important; }
+}
+
+/* Qty + ATC */
+.vpps-submit-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+.vpps-qty-wrapper {
+  display: flex;
+  align-items: center;
+  border: 2px solid #FFAD05;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.vpps-qty-btn {
+  background: none;
+  border: none;
+  padding: 8px 14px;
+  font-size: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  line-height: 1;
+}
+.vpps-qty-display { padding: 8px 14px; font-weight: bold; font-size: 16px; }
+.vpps-atc-btn {
+  flex: 1;
+  background: #FFAD05;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.vpps-atc-btn:hover { background: #e09b00; }
+.vpps-atc-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+/* Bamse upsell */
+.vpps-upsell-bundle { padding: 0; border-radius: 6px; width: 100%; }
+.vpps-upsell-bundle h2 {
+  font-size: 22px;
+  color: #000;
+  font-weight: 600;
+  padding-bottom: 10px;
+  line-height: 110%;
+}
+.vpps-upsell-checkbox {
+  position: relative;
+  border: 3px solid #D3B5D1;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 2fr 5fr 1fr;
+  gap: 5px;
+  align-items: center;
+}
+.vpps-upsell-img { border-right: 3px solid #D3B5D1; padding: 10px; }
+.vpps-upsell-img img { max-width: 84px; margin: 0 auto; display: block; }
+.vpps-upsell-label {
+  font-size: 20px;
+  font-weight: 700;
+  color: #000;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 10px;
+  pointer-events: none;
+}
+.vpps-upsell-price { font-size: 22px; color: #FFAD05; }
+
+#vpps_upsell {
+  width: 50px;
+  height: 23px;
+  background: #e9dae8;
+  margin: 0 !important;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  border-radius: 20px;
+  transition: background .1s ease-in;
+  position: relative;
+}
+.vpps-upsell-checkbox.checked #vpps_upsell { background: #ffad05 !important; }
+#vpps_upsell::before {
+  content: "";
+  background: #fff;
+  border-radius: 100%;
+  width: 19px;
+  height: 19px;
+  transition: transform .1s ease-in;
+  display: block;
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  box-shadow: 0 1px 1px #0003;
+}
+.vpps-upsell-checkbox.checked #vpps_upsell::before { transform: translateX(calc(100% + 6px)); }
+
+/* Modal (gift card) */
+.layer { background: rgba(0,0,0,.45); width:100%; height:100%; position:fixed; top:0; left:0; z-index:99999; overflow-y:auto; }
+.layer.is-open { z-index:99999; opacity:1; visibility:visible; }
+.layer.is-open .pp_modal { opacity:1; visibility:visible; }
+.pp_modal__button-wrap { position:absolute; background:#6E4695; padding:10px 0; bottom:0; left:0; width:100%; display:flex; z-index:999; justify-content:center; gap:10px; }
+.mclose-button { position:relative; background:orange; border:1px solid #ffa500; border-radius:10px; padding:10px 30px 12px; cursor:pointer; transition:.3s ease-in-out; color:#fff; font-weight:600; }
+.mclose-button:hover { background:#fff; color:#000; }
+.pp_modal { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); margin:auto; width:80%; min-width:440px; transition:visibility .7s linear,opacity .7s linear; }
+.pp_modal__inner { position:relative; margin:auto; background:#fff; box-shadow:3px 4px 4px rgba(0,0,0,.25); border-radius:13px; display:block; padding:21px 8px; }
+.pp_modal__content { padding-top:45px; padding-bottom:23px; }
+.pp_modal__contents { max-height:75vh; overflow:scroll; overflow-x:hidden; padding:20px; min-height:75vh; }
+#giftMessageContainer { width:95%; }
+.gift-message { flex-direction:column; gap:5px; }
+.gift-message label { font-weight:600; display:flex; justify-content:space-between; }
+.noteText { color:#6E4695 !important; }
+.cart-notes { border-radius:4px; min-height:80px; }
+
+@media (max-width: 767px) {
+  .vpps-section { padding: 12px; }
+  .vpps-product-thumb {
+    flex: 0 0 calc((100% - (var(--vpps-per-view-mb) - 1) * var(--vpps-gap)) / var(--vpps-per-view-mb));
+  }
+  .vpps-arrow { width: 38px; height: 38px; }
+  .vpps-arrow svg { width: 18px; height: 18px; }
+  .vpps-arrow-left { left: 6px; }
+  .vpps-arrow-right { right: 6px; }
+  .vpps-scroll-wrapper { padding: 4px 0 22px; }
+  .vpps-product-thumb { border-radius: 14px; }
+  .vpps-selected-info { padding: 10px 0 4px; }
+  .vpps-selected-title { font-size: 18px; margin-bottom: 4px; }
+  .vpps-selected-price { font-size: 20px; }
+  .vpps-selling-points { margin: 6px 0 14px; gap: 8px; }
+  .vpps-selling-points li { font-size: 14px; gap: 8px; }
+  .vpps-selling-points li::before { width: 18px; height: 18px; }
+  .vpps-upsell-checkbox { grid-template-columns: 1.5fr 4fr 1fr !important; gap: 4px !important; }
+  .vpps-upsell-img { padding: 8px !important; }
+  .vpps-upsell-img img { max-width: 50px !important; }
+  .vpps-upsell-label { font-size: 15px !important; gap: 4px !important; padding-left: 6px !important; }
+  .vpps-upsell-price { font-size: 17px !important; }
+  .vpps-submit-wrapper { gap: 10px; margin-top: 14px; }
+  .vpps-atc-btn { padding: 12px 16px; font-size: 15px; }
+  .pp_modal { min-width: unset; width: 92%; }
+}
+</style>
+
+{% assign featured_products = section.settings.featured_products %}
+{% assign bamse_product = section.settings.bamse_product %}
+
+<!-- Embed all product data for JS -->
+<script>
+var vppsProducts = [
+  {% for prod in featured_products %}
+  {%- assign v = prod.variants.first -%}
+  {
+    variantId:    {{ v.id }},
+    title:        {{ prod.title | json }},
+    variantTitle: {{ v.title | json }},
+    priceDisplay: {{ prod.price | money | json }},
+    imageUrl:     {{ prod | image_url: width: 600 | prepend: 'https:' | json }},
+    weight:       {{ v.weight }},
+    sellingPoints: [
+      {%- assign sp1 = v.metafields.custom.selling_point_1 -%}
+      {%- assign sp2 = v.metafields.custom.selling_point_2 -%}
+      {%- assign sp3 = v.metafields.custom.selling_point_3 -%}
+      {%- assign sp4 = v.metafields.custom.selling_point_4 -%}
+      {%- if sp1 != blank %}{{ sp1 | json }}{% if sp2 != blank or sp3 != blank or sp4 != blank %},{% endif %}{% endif -%}
+      {%- if sp2 != blank %}{{ sp2 | json }}{% if sp3 != blank or sp4 != blank %},{% endif %}{% endif -%}
+      {%- if sp3 != blank %}{{ sp3 | json }}{% if sp4 != blank %},{% endif %}{% endif -%}
+      {%- if sp4 != blank %}{{ sp4 | json }}{% endif -%}
+    ]
+  }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+];
+</script>
+
+<div class="vpps-section">
+
+  <!-- Scrollable product image row -->
+  {% if featured_products.size > 0 %}
+  {% assign per_view_d = section.settings.items_per_view | default: 3 %}
+  {% assign per_view_m = section.settings.items_per_view_mobile | default: 1 %}
+  <div class="vpps-scroll-wrapper" style="--vpps-per-view: {{ per_view_d }}; --vpps-per-view-mb: {{ per_view_m }};">
+    <button class="vpps-arrow vpps-arrow-left" type="button" aria-label="Previous" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="20" y1="12" x2="4" y2="12"/>
+        <polyline points="10 18 4 12 10 6"/>
+      </svg>
+    </button>
+    <div class="vpps-scroll-row">
+      {% for prod in featured_products %}
+        <div class="vpps-product-thumb {% if forloop.first %}vpps-active{% endif %}"
+             data-index="{{ forloop.index0 }}">
+          <img src="{{ prod | image_url: width: 400 }}" alt="{{ prod.title | escape }}" loading="lazy">
+        </div>
+      {% endfor %}
+    </div>
+    <button class="vpps-arrow vpps-arrow-right" type="button" aria-label="Next" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <polyline points="14 6 20 12 14 18"/>
+      </svg>
+    </button>
+    <div class="vpps-dots" aria-hidden="true"></div>
+  </div>
+  {% endif %}
+
+  <!-- Selected product info -->
+  <div class="vpps-selected-info">
+    <h2 class="vpps-selected-title" id="vpps-title">{{ featured_products.first.title }}</h2>
+    <p class="vpps-selected-price" id="vpps-price">{{ featured_products.first.price | money }}</p>
+  </div>
+
+  <!-- Selling points (updates on thumb click) -->
+  <ul class="vpps-selling-points" id="vpps-selling-points">
+    {%- assign fv = featured_products.first.variants.first -%}
+    {% if fv.metafields.custom.selling_point_1 != blank %}<li>{{ fv.metafields.custom.selling_point_1 }}</li>{% endif %}
+    {% if fv.metafields.custom.selling_point_2 != blank %}<li>{{ fv.metafields.custom.selling_point_2 }}</li>{% endif %}
+    {% if fv.metafields.custom.selling_point_3 != blank %}<li>{{ fv.metafields.custom.selling_point_3 }}</li>{% endif %}
+    {% if fv.metafields.custom.selling_point_4 != blank %}<li>{{ fv.metafields.custom.selling_point_4 }}</li>{% endif %}
+  </ul>
+
+  <!-- Hidden inputs — same structure as pTemp_with_mixing -->
+  <input type="hidden" id="vpps_allergies"      value="gift">
+  <input type="hidden" id="vpps_p_pName"        value="{{ featured_products.first.title | escape }}">
+  <input type="hidden" id="vpps_p_id"           value="">
+  <input type="hidden" id="vpps_p_amount"       value="1">
+  <input type="hidden" id="vpps_is_gift"        value="true">
+  <input type="hidden" id="vpps_giftMsg"        value="">
+  <input type="hidden" id="vpps_Gift_LineItems" value='{"Gift_LineItems":[{"name":"{{ featured_products.first.title | escape }}","id":{{ featured_products.first.variants.first.id }},"weight":{{ featured_products.first.variants.first.weight }},"quantity":1}]}'>
+  <input type="hidden" id="vpps_vImgUrl"        value="{{ featured_products.first | image_url: width: 600 | prepend: 'https:' }}">
+  <input type="hidden" id="vpps_variant_title"  value="{{ featured_products.first.variants.first.title | escape }}">
+  <input type="hidden" id="vpps_variant_id"     value="{{ featured_products.first.variants.first.id }}">
+  <input type="hidden" id="vpps_selected_id"    value="{{ featured_products.first.variants.first.id }}">
+  <input type="hidden" id="pp_gift_card_url"    value="">
+  <input type="hidden" id="pp_gift_card_price"  value="">
+  <input type="hidden" id="giftMessageHidden"   value="">
+  <input type="hidden" id="vpps_qty_val"        value="1">
+
+  <!-- Upsells: card addon + bamse side-by-side on desktop, stacked on mobile -->
+  <div class="vpps-upsells">
+    <!-- Card addon: Vil du tilføje et kort -->
+    {% if section.settings.showCard %}
+      <div class="vpps-upsell-col vpps-upsell-col--card">
+        {% render 'product-addons-gm',
+          product_addon: section.settings.product_addon,
+          addon_bg: section.settings.addon_bg,
+          checkbox_active_color: section.settings.checkbox_active_color,
+          checkbox_size: section.settings.checkbox_size,
+          image_size: section.settings.image_size,
+          image_size_mb: section.settings.image_size_mb,
+          image_type: section.settings.image_type,
+          title_size: section.settings.title_size,
+          title_size_mb: section.settings.title_size_mb,
+          font_weight: section.settings.font_weight,
+          price_size: section.settings.price_size,
+          price_size_mb: section.settings.price_size_mb,
+          free_gift_info: section.settings.free_gift_info,
+          title_color: section.settings.title_color,
+          price_color: section.settings.price_color,
+          price_opacity: section.settings.price_opacity
+        %}
+      </div>
+    {% endif %}
+
+    <!-- Bamse upsell: Fuldend gaven med en sød bamse 🧸 -->
+    {% if section.settings.showBamse and bamse_product and bamse_product.available %}
+    <div class="vpps-upsell-col vpps-upsell-bundle">
+      <h2>Fuldend gaven med en sød bamse 🧸</h2>
+      <div class="vpps-upsell-checkbox" id="vpps-upsell-container">
+        <div class="vpps-upsell-img">
+          <img src="{{ bamse_product.featured_image | img_url: 'medium' }}" alt="{{ bamse_product.title }}">
+        </div>
+        <label class="vpps-upsell-label">
+          <span>{{ bamse_product.title }}</span>
+          <span class="vpps-upsell-price">{{ bamse_product.price | money }}</span>
+        </label>
+        <input
+          type="checkbox"
+          id="vpps_upsell"
+          value="{{ bamse_product.selected_or_first_available_variant.id }}"
+          data-price="{{ bamse_product.price }}"
+          data-title="{{ bamse_product.title | escape }}">
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Gift card message modal -->
+  <div class="layer js-pp_modal" style="display: none;">
+    <div class="pp_modal">
+      <div class="pp_modal__inner">
+        <div class="pp_modal__button-wrap">
+          <div class="mclose-button js-mclose-button-nocard">Fortsæt uden kort</div>
+          <div class="mclose-button js-mclose-button">Gem dit kort og fortsæt</div>
+        </div>
+        <div class="pp_modal__contents">
+          <div class="pp_modal__content">
+            <div id="giftMessageContainer" class="gift-message">
+              <label>
+                <span class="noteText">Besked på kortet</span>
+                <span id="characterCount">0 af 500 karakterer</span>
+              </label>
+              <div id="quill-editor" class="input-full cart-notes" style="height: 100px;"></div>
+            </div>
+            {% render 'giftCards' %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add to cart -->
+  <div class="vpps-submit-wrapper">
+    <div class="vpps-qty-wrapper">
+      <button class="vpps-qty-btn" id="vpps-qty-minus" type="button">−</button>
+      <span class="vpps-qty-display" id="vpps-qty-display">1</span>
+      <button class="vpps-qty-btn" id="vpps-qty-plus" type="button">+</button>
+    </div>
+    <button class="vpps-atc-btn" id="AddToCartformv3" type="button">Tilføj til kurv</button>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  // ── Random ID generator (same pattern as pTemp_with_mixing) ─────────────
+  function generateRandomId() {
+    function seg(n) {
+      return [...Array(n)].map(function () { return Math.floor(Math.random() * 16).toString(16); }).join('');
+    }
+    return seg(4) + '-' + seg(4) + '-' + seg(4);
+  }
+
+  // ── Product data helpers ─────────────────────────────────────────────────
+  function getEl(id) { return document.getElementById(id); }
+
+  function syncHiddenInputs(prod) {
+    getEl('vpps_p_pName').value       = prod.title;
+    getEl('vpps_vImgUrl').value        = prod.imageUrl;
+    getEl('vpps_variant_title').value  = prod.variantTitle;
+    getEl('vpps_variant_id').value     = prod.variantId;
+    getEl('vpps_selected_id').value    = prod.variantId;
+    getEl('vpps_Gift_LineItems').value = JSON.stringify({
+      Gift_LineItems: [{ name: prod.title, id: prod.variantId, weight: prod.weight, quantity: 1 }]
+    });
+  }
+
+  // ── Thumbnail selection ──────────────────────────────────────────────────
+  var thumbs    = document.querySelectorAll('.vpps-product-thumb');
+  var titleEl   = getEl('vpps-title');
+  var priceEl   = getEl('vpps-price');
+  var sellingEl = getEl('vpps-selling-points');
+
+  function renderSellingPoints(points) {
+    if (!sellingEl) return;
+    sellingEl.innerHTML = '';
+    (points || []).forEach(function (text) {
+      if (!text) return;
+      var li = document.createElement('li');
+      li.textContent = text;
+      sellingEl.appendChild(li);
+    });
+  }
+
+  thumbs.forEach(function (thumb) {
+    thumb.addEventListener('click', function () {
+      thumbs.forEach(function (t) { t.classList.remove('vpps-active'); });
+      this.classList.add('vpps-active');
+
+      var idx  = parseInt(this.dataset.index, 10);
+      var prod = vppsProducts[idx];
+      if (!prod) return;
+
+      if (titleEl) titleEl.textContent = prod.title;
+      if (priceEl) priceEl.textContent = prod.priceDisplay;
+      renderSellingPoints(prod.sellingPoints);
+      syncHiddenInputs(prod);
+    });
+  });
+
+  // ── Arrow scroll + dot indicators ───────────────────────────────────────
+  var scrollRow  = document.querySelector('.vpps-scroll-row');
+  var leftArrow  = document.querySelector('.vpps-arrow-left');
+  var rightArrow = document.querySelector('.vpps-arrow-right');
+  var dotsWrap   = document.querySelector('.vpps-dots');
+
+  function getScrollStep() {
+    if (!scrollRow) return 0;
+    var firstThumb = scrollRow.querySelector('.vpps-product-thumb');
+    if (!firstThumb) return scrollRow.clientWidth;
+    var styles = window.getComputedStyle(scrollRow);
+    var gap = parseFloat(styles.columnGap || styles.gap) || 0;
+    return firstThumb.getBoundingClientRect().width + gap;
+  }
+
+  function getPageCount() {
+    if (!scrollRow) return 0;
+    var step = getScrollStep();
+    if (!step) return 0;
+    var maxScroll = scrollRow.scrollWidth - scrollRow.clientWidth;
+    return Math.max(1, Math.round(maxScroll / step) + 1);
+  }
+
+  function buildDots() {
+    if (!dotsWrap) return;
+    var count = getPageCount();
+    if (count <= 1) { dotsWrap.innerHTML = ''; return; }
+    if (dotsWrap.children.length === count) return;
+    dotsWrap.innerHTML = '';
+    for (var i = 0; i < count; i++) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'vpps-dot';
+      dot.setAttribute('aria-label', 'Scroll to ' + (i + 1));
+      (function (idx) {
+        dot.addEventListener('click', function () {
+          if (!scrollRow) return;
+          scrollRow.scrollTo({ left: idx * getScrollStep(), behavior: 'smooth' });
+        });
+      })(i);
+      dotsWrap.appendChild(dot);
+    }
+  }
+
+  function updateDots() {
+    if (!dotsWrap || !scrollRow) return;
+    var step = getScrollStep();
+    if (!step) return;
+    var activeIdx = Math.round(scrollRow.scrollLeft / step);
+    Array.prototype.forEach.call(dotsWrap.children, function (d, i) {
+      d.classList.toggle('is-active', i === activeIdx);
+    });
+  }
+
+  function updateArrows() {
+    if (!scrollRow || !leftArrow || !rightArrow) return;
+    var maxScroll = scrollRow.scrollWidth - scrollRow.clientWidth;
+    var hasOverflow = maxScroll > 1;
+    leftArrow.hidden  = !hasOverflow;
+    rightArrow.hidden = !hasOverflow;
+    if (!hasOverflow) return;
+    leftArrow.disabled  = scrollRow.scrollLeft <= 0;
+    rightArrow.disabled = scrollRow.scrollLeft >= maxScroll - 1;
+  }
+
+  function refreshControls() {
+    updateArrows();
+    buildDots();
+    updateDots();
+  }
+
+  if (scrollRow && leftArrow && rightArrow) {
+    leftArrow.addEventListener('click', function () {
+      scrollRow.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
+    });
+    rightArrow.addEventListener('click', function () {
+      scrollRow.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
+    });
+    scrollRow.addEventListener('scroll', function () {
+      updateArrows();
+      updateDots();
+    }, { passive: true });
+    window.addEventListener('resize', refreshControls);
+    refreshControls();
+    window.addEventListener('load', refreshControls);
+  }
+
+  // ── Quantity control ─────────────────────────────────────────────────────
+  var qty        = 1;
+  var qtyDisplay = getEl('vpps-qty-display');
+  var qtyInput   = getEl('vpps_qty_val');
+  var amtInput   = getEl('vpps_p_amount');
+
+  getEl('vpps-qty-plus').addEventListener('click', function () {
+    qty++;
+    qtyDisplay.textContent = qty;
+    qtyInput.value = qty;
+    amtInput.value = qty;
+  });
+  getEl('vpps-qty-minus').addEventListener('click', function () {
+    if (qty > 1) {
+      qty--;
+      qtyDisplay.textContent = qty;
+      qtyInput.value = qty;
+      amtInput.value = qty;
+    }
+  });
+
+  // ── Bamse upsell toggle ───────────────────────────────────────────────────
+  var upsellCheckbox  = getEl('vpps_upsell');
+  var upsellContainer = getEl('vpps-upsell-container');
+  if (upsellCheckbox && upsellContainer) {
+    upsellCheckbox.addEventListener('change', function () {
+      upsellContainer.classList.toggle('checked', this.checked);
+    });
+  }
+
+  // ── Card addon — gift trigger modal ───────────────────────────────────────
+  function bindGiftTriggers() {
+    document.querySelectorAll('.gift-trigger').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var modal    = document.querySelector('.js-pp_modal');
+        var anyOn    = document.querySelectorAll('.gift-trigger:checked').length > 0;
+        if (modal) modal.style.display = anyOn ? 'block' : 'none';
+        if (!anyOn) {
+          getEl('pp_gift_card_url').value   = '';
+          getEl('pp_gift_card_price').value = '';
+        }
+      });
+    });
+  }
+  bindGiftTriggers();
+
+  var noCordBtn = document.querySelector('.js-mclose-button-nocard');
+  if (noCordBtn) {
+    noCordBtn.addEventListener('click', function () {
+      document.querySelector('.js-pp_modal').style.display = 'none';
+      getEl('pp_gift_card_url').value   = '';
+      getEl('pp_gift_card_price').value = '';
+      getEl('giftMessageHidden').value  = '';
+      getEl('vpps_giftMsg').value       = '';
+      document.querySelectorAll('.gift-trigger').forEach(function (cb) {
+        cb.checked = false;
+        cb.dispatchEvent(new Event('change'));
+      });
+      $('html').css('overflow', 'auto');
+    });
+  }
+
+  var closeCardBtn = document.querySelector('.js-mclose-button');
+  if (closeCardBtn) {
+    closeCardBtn.addEventListener('click', function () {
+      document.querySelector('.js-pp_modal').style.display = 'none';
+      var uploadedUrl = localStorage.getItem('uploadedImageUrl');
+      if (uploadedUrl) {
+        getEl('pp_gift_card_url').value   = uploadedUrl;
+        getEl('pp_gift_card_price').value = '30';
+      }
+      $('html').css('overflow', 'auto');
+    });
+  }
+
+  // ── Open cart drawer (mirrors pTemp_with_mixing two-step approach) ─────────
+  function openCartDrawer(addedQty) {
+    // Step 1 (500ms): click the cart icon trigger so it re-fetches cart data
+    setTimeout(function () {
+      var cartTrigger = document.querySelector('[data-cart-count]') ||
+                        document.querySelector('[href="/cart"]')    ||
+                        document.querySelector('[data-floating-cart]') ||
+                        document.querySelector('[data-add-cart]');
+      if (cartTrigger) cartTrigger.click();
+    }, 500);
+
+    // Step 2 (1000ms): open the drawer and lock scroll — same as pTemp_with_mixing
+    setTimeout(function () {
+      var $cart        = $('[data-cart-count]');
+      var currentCount = parseInt($cart.attr('data-cart-count')) || 0;
+      $cart.attr('data-cart-count', currentCount + addedQty);
+
+      $('.cart-link').trigger('click');
+      $('#drawer-cart').addClass('opened');
+      $('html').addClass('drawer_locked');
+      if ($('.drawer_overlay').length === 0) {
+        $('body').append('<div class="drawer_overlay"></div>');
+      }
+    }, 1000);
+  }
+
+  // ── Reset UI after successful ATC ─────────────────────────────────────────
+  function resetUI() {
+    // Uncheck gift triggers and bamse
+    document.querySelectorAll('.gift-trigger').forEach(function (cb) {
+      cb.checked = false;
+      cb.dispatchEvent(new Event('change'));
+    });
+    if (upsellCheckbox) {
+      upsellCheckbox.checked = false;
+      if (upsellContainer) upsellContainer.classList.remove('checked');
+    }
+
+    // Clear card fields
+    $('body').removeClass('msgcarselected card-selected');
+    getEl('pp_gift_card_url').value   = '';
+    getEl('pp_gift_card_price').value = '';
+    getEl('giftMessageHidden').value  = '';
+    getEl('vpps_giftMsg').value       = '';
+
+    // Reset quantity
+    qty = 1;
+    qtyDisplay.textContent = '1';
+    qtyInput.value         = '1';
+    amtInput.value         = '1';
+  }
+
+  // ── Add to cart (mirrors pTemp_with_mixing handleAddToCart) ──────────────
+  var atcBtn = getEl('AddToCartformv3');
+  if (atcBtn) {
+    atcBtn.addEventListener('click', function () {
+      var mainProductId = getEl('vpps_selected_id').value;
+      var quantity      = parseInt(qtyInput.value) || 1;
+
+      if (!mainProductId) { alert('Vælg venligst et produkt'); return; }
+
+      // Generate fresh random ID for this order
+      getEl('vpps_p_id').value = generateRandomId();
+
+      // Build properties object — same structure as pTemp_with_mixing
+      var properties = {
+        _bag_type:       getEl('vpps_allergies').value,
+        Name:            getEl('vpps_p_pName').value,
+        ID:              getEl('vpps_p_id').value,
+        Amount:          getEl('vpps_p_amount').value,
+        _is_gift:        getEl('vpps_is_gift').value,
+        _Note:           getEl('giftMessageHidden').value,
+        _Gift_LineItems: getEl('vpps_Gift_LineItems').value,
+        _image_url:      getEl('vpps_vImgUrl').value,
+        _variant_title:  getEl('vpps_variant_title').value,
+        _variant_id:     getEl('vpps_variant_id').value,
+        _gift_card_url:  getEl('pp_gift_card_url').value,
+        _gift_card_price:getEl('pp_gift_card_price').value
+      };
+
+      console.log('Properties:', properties);
+
+      // Collect checked card addon IDs
+      var addonProducts = [];
+      document.querySelectorAll('.product-addon-checkbox:checked').forEach(function (cb) {
+        var addonId = cb.getAttribute('data-product-id');
+        if (addonId) {
+          addonProducts.push({ id: addonId, quantity: 1, properties: Object.assign({}, properties) });
+        }
+      });
+
+      console.log('Addon products:', addonProducts);
+
+      var btn = atcBtn;
+      btn.disabled    = true;
+      btn.textContent = '...';
+
+      // Add products sequentially — same approach as pTemp_with_mixing
+      async function addProductsSequentially() {
+        try {
+          // Add main product
+          var mainRes = await fetch('/cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: mainProductId, quantity: quantity, properties: properties })
+          });
+          var mainData = await mainRes.json();
+          console.log('Main product added:', mainData);
+
+          // Add card addon products
+          for (var i = 0; i < addonProducts.length; i++) {
+            var addon    = addonProducts[i];
+            var addonRes = await fetch('/cart/add.js', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ id: addon.id, quantity: 1, properties: addon.properties })
+            });
+            console.log('Addon added:', await addonRes.json());
+          }
+
+          return { success: true };
+        } catch (err) {
+          console.error('Cart add error:', err);
+          return { success: false, error: err };
+        }
+      }
+
+      addProductsSequentially().then(function (result) {
+        if (result.success) {
+          console.log('All products added successfully');
+          openCartDrawer(quantity);
+
+          setTimeout(function () {
+            btn.disabled    = false;
+            btn.textContent = 'Tilføj til kurv';
+            resetUI();
+            // Refresh random ID for next order
+            getEl('vpps_p_id').value = generateRandomId();
+          }, 1500);
+        } else {
+          btn.disabled    = false;
+          btn.textContent = 'Tilføj til kurv';
+        }
+      });
+    });
+  }
+
+  // ── Quill gift message editor ─────────────────────────────────────────────
+  document.addEventListener('DOMContentLoaded', function () {
+    if (typeof Quill === 'undefined') return;
+    var quill = new Quill('#quill-editor', {
+      theme: 'snow',
+      placeholder: 'Skriv den hilsen der skal på kortet',
+      modules: {
+        toolbar: [['bold', 'italic', 'underline'], [{ list: 'ordered' }, { list: 'bullet' }], ['link']]
+      }
+    });
+
+    quill.on('text-change', function () {
+      var plain = quill.getText();
+      var count = plain.trim().length;
+      var countEl = getEl('characterCount');
+      if (countEl) countEl.textContent = count + ' af 500 karakterer';
+      if (count > 500) {
+        quill.setText(plain.trim().slice(0, 500));
+        if (countEl) countEl.textContent = '500 af 500 karakterer';
+      }
+      var html = quill.root.innerHTML;
+      getEl('giftMessageHidden').value = html;
+      getEl('vpps_giftMsg').value      = html;
+    });
+  });
+
+  // ── Reparent gift-card modal to <body> so position:fixed escapes any
+  //    transform/filter ancestor stacking context ─────────────────────────
+  document.addEventListener('DOMContentLoaded', function () {
+    var modal = document.querySelector('.vpps-section .js-pp_modal');
+    if (modal && modal.parentNode !== document.body) {
+      document.body.appendChild(modal);
+    }
+  });
+
+  // ── Initialize first product on page load ────────────────────────────────
+  document.addEventListener('DOMContentLoaded', function () {
+    getEl('vpps_p_id').value = generateRandomId();
+
+    // Sync hidden inputs and display for first product
+    if (vppsProducts.length > 0) {
+      var first = vppsProducts[0];
+      syncHiddenInputs(first);
+      if (titleEl) titleEl.textContent = first.title;
+      if (priceEl) priceEl.textContent = first.priceDisplay;
+      renderSellingPoints(first.sellingPoints);
+    }
+  });
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Page Product Selector",
+  "tag": "section",
+  "class": "vpps-section-wrap",
+  "settings": [
+    {
+      "type": "product_list",
+      "id": "featured_products",
+      "label": "Products to display at top"
+    },
+    {
+      "type": "range",
+      "id": "items_per_view",
+      "label": "Images per view (desktop)",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "items_per_view_mobile",
+      "label": "Images per view (mobile)",
+      "min": 1,
+      "max": 3,
+      "step": 0.5,
+      "default": 1.5
+    },
+    {
+      "type": "header",
+      "content": "Card Addon — Vil du tilføje et kort"
+    },
+    {
+      "type": "checkbox",
+      "id": "showCard",
+      "label": "Show card addon",
+      "default": false
+    },
+    {
+      "type": "product_list",
+      "id": "product_addon",
+      "label": "Select card addon products"
+    },
+    {
+      "type": "color",
+      "id": "addon_bg",
+      "label": "Addon background color",
+      "default": "#f0f8ff"
+    },
+    {
+      "type": "color",
+      "id": "checkbox_active_color",
+      "label": "Checkbox active color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "checkbox_size",
+      "label": "Checkbox size",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "image_size",
+      "label": "Addon image size",
+      "min": 32,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "image_size_mb",
+      "label": "Addon image size mobile",
+      "min": 32,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "select",
+      "id": "image_type",
+      "label": "Addon image type",
+      "options": [
+        { "value": "5", "label": "Square" },
+        { "value": "50", "label": "Circle" }
+      ],
+      "default": "5"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Addon title font size",
+      "min": 10,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "title_size_mb",
+      "label": "Addon title font size mobile",
+      "min": 10,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "Addon font weight",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "bold", "label": "Bold" }
+      ],
+      "default": "bold"
+    },
+    {
+      "type": "range",
+      "id": "price_size",
+      "label": "Addon price font size",
+      "min": 10,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "price_size_mb",
+      "label": "Addon price font size mobile",
+      "min": 10,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "text",
+      "id": "free_gift_info",
+      "label": "Free product label text",
+      "default": "Gratis gave"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Addon title color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "price_color",
+      "label": "Addon price color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "price_opacity",
+      "label": "Addon price opacity",
+      "min": 0.1,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.7
+    },
+    {
+      "type": "header",
+      "content": "Bamse Upsell — Fuldend gaven med en sød bamse 🧸"
+    },
+    {
+      "type": "checkbox",
+      "id": "showBamse",
+      "label": "Show bamse upsell",
+      "default": false
+    },
+    {
+      "type": "product",
+      "id": "bamse_product",
+      "label": "Bamse product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page Product Selector"
+    }
+  ]
+}
+{% endschema %}
