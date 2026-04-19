@@ -1,0 +1,266 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "left-right": {
+      "type": "2022-textLeftRight",
+      "blocks": {
+        "block-4": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "Søde gaver med slik",
+            "headline": "Gør mors dag ekstra sød i 2026 💐",
+            "content": "<p>Leder du efter de perfekte <strong>mors dags gaver </strong>til mors dag 2026? Hos SlikEkspressen har vi samlet et kærligt og smagfuldt udvalg af gaver med slik, der gør det nemt at forkæle hende, der altid er der for dig.<br/><br/>Vælg mellem elegante champagneflasker med personlige budskaber som <strong>Verdens Bedste Mor</strong> eller smukke gaveæsker til enhver anledning – alle fyldt med farverigt og fristende <strong>Bland Selv Slik.</strong><br/><br/>Det er mors dags gaver, der både ser imponerende ud – og smager fantastisk.</p><p>Alle mors dags gaver kan sendes direkte til hendes dør med en personlig hilsen, så du nemt kan sprede kærlighed, også hvis du ikke selv kan være der på mors dag.</p>",
+            "button_text": "Se mors dags gaver",
+            "button_destination": "shopify://collections/en_gave_til_verdens_bedste_mor",
+            "button_text2": "Mix din gave til mor",
+            "button_destination2": "https://www.slikekspressen.dk/collections/mix-din-egen-slikgave",
+            "image": "shopify://shop_images/Champ_mors-dag.webp",
+            "imageOnLeft": false,
+            "paddingtop": 20,
+            "paddingbottom": 20,
+            "columngap": 60
+          }
+        }
+      },
+      "block_order": [
+        "block-4"
+      ],
+      "settings": {
+        "add_image_divider": false,
+        "page_header": "",
+        "page_header_as_h1": "Mors dag 2026 – Personlige mors dags gaver til verdens bedste mor 💜",
+        "bgcolor": "",
+        "margintop": 30,
+        "marginbottom": 20
+      }
+    },
+    "2022_text_left_right_kEptex": {
+      "type": "2022-textLeftRight",
+      "blocks": {
+        "collection_PMRQtE": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "Explosion Box fyldt med wow-effekt",
+            "headline": "Gave til verdens bedste mor 💜",
+            "content": "<p>At finde den rette <strong>gave til verdens bedste mor</strong> handler ikke kun om selve gaven – det handler om budskabet bag. Mors dag er den perfekte anledning til at vise taknemmelighed og kærlighed med en personlig og gennemtænkt overraskelse. En <strong>mors dags gave</strong> må gerne være både smuk at se på og dejlig at modtage, og netop derfor er slikgaver med personlige budskaber blevet et populært valg.</p><p>Hos SlikEkspressen har vi gjort det nemt at finde en gave til mor, der både føles eksklusiv og hjertelig. Vores elegante champagneflasker med teksten <strong>Verdens Bedste Mor</strong> er fyldt med farverigt Bland Selv Slik og skaber en kombination af humor, varme og forkælelse. Det er en gave, der skiller sig ud fra klassiske blomster og chokolade, fordi den både er personlig og mindeværdig.</p><p>En gave til mors dag skal gerne ramme følelsen af “du betyder noget særligt”. Derfor vælger mange en gave, der kan stå fremme, skabe smil og samtidig byde på små søde øjeblikke undervejs. Vores hjerteæsker og champagneflasker er designet til netop det formål – at gøre mors dag ekstra sød og personlig.</p><p>Uanset om du leder efter en <strong>mors dags gave</strong>, en fødselsdagsgave eller bare vil overraske hende spontant, er en gave til verdens bedste mor en sikker måde at vise, hvor meget hun betyder.</p>",
+            "button_text": "Se explosion box",
+            "button_destination": "shopify://products/explosion-box",
+            "button_text2": "",
+            "button_destination2": "",
+            "image": "shopify://shop_images/Explosion_Box_-_lukket.png",
+            "imageOnLeft": true,
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        }
+      },
+      "block_order": [
+        "collection_PMRQtE"
+      ],
+      "settings": {
+        "add_image_divider": true,
+        "page_header": "",
+        "page_header_as_h1": "",
+        "bgcolor": "",
+        "margintop": 0,
+        "marginbottom": 20
+      }
+    },
+    "2025_featured_product_3col_g3ArpH": {
+      "type": "2025-featured-product-3col",
+      "name": "Featured-product-3-col",
+      "settings": {
+        "add_image_divider": true,
+        "heading": "Flere Champagneflasker med hilsner til Mor ❤️",
+        "cardcolor": "#d3b5d1",
+        "fromtext": "From",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mb_padding_top": 20,
+        "mb_padding_bottom": 20,
+        "product_1_product": "i-love-you-champagneflaske",
+        "product_1_custom_title": true,
+        "product_1_custom_text": "Sig I LOVE YOU ❤️",
+        "product_1_custom_price": false,
+        "product_1_custom_image": false,
+        "product_2_product": "tak-champagneflaske",
+        "product_2_custom_title": true,
+        "product_2_custom_text": "Send et TAK 💛",
+        "product_2_custom_price": false,
+        "product_2_custom_image": false,
+        "product_3_product": "wuuhuu-du-er-den-bedste-champagneflaske",
+        "product_3_custom_title": true,
+        "product_3_custom_text": "Hyld hende 💜",
+        "product_3_custom_price": false,
+        "product_3_custom_image": false,
+        "product_3_image": "shopify://shop_images/Luksus_Chokolade_4.png"
+      }
+    },
+    "image_divider_DFxPqY": {
+      "type": "image-divider",
+      "name": "Image divider",
+      "settings": {}
+    },
+    "2025_featured_product_3col_xkKVxD": {
+      "type": "2025-featured-product-3col",
+      "name": "Featured-product-3-col",
+      "settings": {
+        "add_image_divider": false,
+        "heading": "Flere hjerteæsker til Mor – søde og klar til at glæde 💖",
+        "cardcolor": "#d3b5d1",
+        "fromtext": "From",
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "mb_padding_top": 20,
+        "mb_padding_bottom": 20,
+        "product_1_product": "hjerteaeske-med-chokolade-mix",
+        "product_1_custom_title": true,
+        "product_1_custom_text": "Glæd med chokolade ❤️",
+        "product_1_custom_price": false,
+        "product_1_custom_image": false,
+        "product_2_product": "hjerteaeske-med-kaerligheds-mix",
+        "product_2_custom_title": true,
+        "product_2_custom_text": "Giv Kærligheds Mix 💛",
+        "product_2_custom_price": false,
+        "product_2_custom_image": false,
+        "product_3_product": "hjerteaeske-med-bland-selv-slik",
+        "product_3_custom_title": true,
+        "product_3_custom_text": "Send Favorit Mix 💜",
+        "product_3_custom_price": false,
+        "product_3_custom_image": false,
+        "product_3_image": "shopify://shop_images/Hjerte_mors_dag_slik.webp"
+      }
+    },
+    "image_divider_F7mXpd": {
+      "type": "image-divider",
+      "name": "Image divider",
+      "settings": {}
+    },
+    "2022_text_left_right_GU3FAK": {
+      "type": "2022-textLeftRight",
+      "blocks": {
+        "collection_JcM9NL": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "Mors Dags Gavekort til Slik 💌",
+            "headline": "Et Digitalt Gavekort fyldt med Kærlighed 😊",
+            "content": "<p>Kan du ikke vælge, hvad mor vil elske mest? Giv hende et digitalt gavekort til SlikEkspressen – så kan hun selv mixe præcis den blanding, der rammer hendes smag og søde tand – sendt direkte på mail.</p><p>Et gavekort er en oplagt løsning, når du vil være betænksom og fleksibel på samme tid. Perfekt til den mor, der har alt – og stadig fortjener lidt ekstra forkælelse.</p>",
+            "button_text": "Køb gavekort",
+            "button_destination": "shopify://products/slikekspressen-gavekort",
+            "button_text2": "",
+            "button_destination2": "",
+            "image": "shopify://shop_images/slikekspressen-gavekort-digitalt.webp",
+            "imageOnLeft": false,
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        }
+      },
+      "block_order": [
+        "collection_JcM9NL"
+      ],
+      "settings": {
+        "add_image_divider": false,
+        "page_header": "",
+        "page_header_as_h1": "",
+        "bgcolor": "",
+        "margintop": 30,
+        "marginbottom": 20
+      }
+    },
+    "products_with_text_w9N3Bh": {
+      "type": "products-with-text",
+      "blocks": {
+        "product_YrCrFc": {
+          "type": "product",
+          "settings": {
+            "product": "marabou-hjerte-miss-you-bamse",
+            "custom_title": "Hjerte + Miss you-bamse",
+            "custom_image": "shopify://shop_images/Marabou_hjerte_Miss_you-bamse_1.png"
+          }
+        },
+        "product_VgXMph": {
+          "type": "product",
+          "settings": {
+            "product": "anthon-berg-hjerteaeske-guldbamse",
+            "custom_title": "Hjerte + Guldbamse"
+          }
+        },
+        "product_93dinW": {
+          "type": "product",
+          "settings": {
+            "product": "marabou-hjerte-love-you-bamse",
+            "custom_title": "Hjerte + Love you-bamse"
+          }
+        },
+        "product_wJCiyF": {
+          "type": "product",
+          "disabled": true,
+          "settings": {
+            "product": "",
+            "custom_title": ""
+          }
+        },
+        "product_G4B8Ug": {
+          "type": "product",
+          "disabled": true,
+          "settings": {
+            "product": "",
+            "custom_title": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_YrCrFc",
+        "product_VgXMph",
+        "product_93dinW",
+        "product_wJCiyF",
+        "product_G4B8Ug"
+      ],
+      "name": "products-with-text",
+      "settings": {
+        "add_image_divider": false,
+        "title": "<h2><strong>Søde og kærlige slikgaver med budskaber der varer ved – Perfekte Minder til Mor </strong>💝<br/><br/></h2>",
+        "cardcolor": "#f6f3f7",
+        "subtitle": "Overrask med en unik gavekombination, hvor søde sager møder kærlige ord. Vælg f.eks. chokoladeæsker, bamser og hilsner i smukke kombinationer – skabt til at røre og glæde mor igen og igen. Passer perfekt til Mors Dag, hvor det er tanken (og slikket), der tæller. 🍬",
+        "button_link": "/",
+        "button_text": "",
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "mb_padding_top": 20,
+        "mb_padding_bottom": 20
+      }
+    },
+    "product_slider_dtWMJp": {
+      "type": "product-slider",
+      "name": "product-slider",
+      "settings": {
+        "title": "Se ALLE vores sjove og anderledes gaver",
+        "text1": "Her kan du finde lige den slikgave der er den rigtige til din mor",
+        "text2": "Alle gaver kan købes med personligt kort og sendes direkte til din mor",
+        "products": "valentinsgaver"
+      }
+    }
+  },
+  "order": [
+    "left-right",
+    "2022_text_left_right_kEptex",
+    "2025_featured_product_3col_g3ArpH",
+    "image_divider_DFxPqY",
+    "2025_featured_product_3col_xkKVxD",
+    "image_divider_F7mXpd",
+    "2022_text_left_right_GU3FAK",
+    "products_with_text_w9N3Bh",
+    "product_slider_dtWMJp"
+  ]
+}

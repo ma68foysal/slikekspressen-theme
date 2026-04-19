@@ -1,0 +1,288 @@
+{%- capture form_id -%}AddToCartForm-{{ section_id }}{%- endcapture -%}
+{%- form 'product'
+  , product
+  , id: form_id
+  , class: 'product-single__form--variant' -%}
+ 
+  
+    <!-- properties  -->
+    {% assign first_variant = product.variants.first %}
+    <input type="hidden" id="allergies" name="properties[_bag_type]" value="gift">
+    <input type="hidden" id="p_pName" name="properties[Name]" value="{{ product.title }}">
+    <input type="hidden" id="p_id" name="properties[ID]" value="">
+    <input type="hidden" id="p_amount" name="properties[Amount]" value="1">
+    <input type="hidden" id="is_gift" name="properties[_is_gift]" value="true">
+    <input type="hidden" id="giftMessageHidden" name="properties[_Note]">
+    <input type="hidden" id="pp_Gift_LineItems" name="properties[_Gift_LineItems]" value='{"Gift_LineItems":[{"name":"Standard miks","id":47068579856715,"weight":{{ first_variant.weight }},"quantity":1}]}'>
+    
+    {%- if product.variants.size > 1 -%}
+      {% if first_variant.featured_image %}
+        <input type="hidden" id="pp_vImgUrl" name="properties[_image_url]" value="https:{{ first_variant.featured_image.src | img_url: 'master' }}">
+     {% else %} 
+        <input type="hidden" id="pp_vImgUrl" name="properties[_image_url]" value="https:{{ product.featured_image.src | img_url: 'master' }}"> 
+    {% endif %}
+      <!-- If the product has variants -->
+      <input type="hidden" id="pp_variant_title" name="properties[_variant_title]" value="{{ product.variants.first.title }}">
+      <input type="hidden" id="pp_variant_id" name="properties[_variant_id]" value="{{ product.variants.first.id }}">
+    {%- else -%}
+      {% if first_variant.featured_image %}
+        <input type="hidden" id="pp_vImgUrl" name="properties[_image_url]" value=" ">
+     {% else %} 
+        <input type="hidden" id="pp_vImgUrl" name="properties[_image_url]" value=" "> 
+    {% endif %}
+      <!-- If the product has no variants -->
+      <input type="hidden" id="pp_variant_title" name="properties[_variant_title]" value=" ">
+      <input type="hidden" id="pp_variant_id" name="properties[_variant_id]" value=" ">
+    {%- endif -%}
+
+    <input type="hidden" id="pp_gift_card_url" name="properties[_gift_card_url]" value=" ">
+    <input type="hidden" id="pp_gift_card_price" name="properties[_gift_card_price]" value=" ">
+    {% comment %}<input type="hidden" id="customLabel" name="properties[custom_label]" />{% endcomment %}
+    <input type="hidden" id="pp_defVariant_id" name="" value="{{ product.variants.first.id }}">
+
+
+  <select
+    name="id"
+    id="ProductSelect-{{ section_id }}"
+    class="product-single__variants no-js {%- if product.variants.size == 1 -%}{{ " hidden " }}{%- endif -%}"
+    data-variant-select>
+    {%- for variant in product.variants -%}
+      {%- if variant.available -%}
+        <option
+          {% if variant == product.selected_or_first_available_variant %}
+          selected="selected"
+          {% endif %}
+          value="{{ variant.id }}">
+          {% comment %} {{ variant.title }} - {{ variant.price | money_with_currency }} {% endcomment %}
+          {{ variant.price | money_with_currency }}
+        </option>
+      {%- else -%}
+        <option disabled="disabled">
+          {{ variant.title }} - {{ 'products.product.sold_out' | t }}
+        </option>
+      {%- endif -%}
+    {%- endfor -%}
+  </select>
+  {%- if settings.quantity_enable -%}
+    <div class="product__quantity product__quantity--{{ settings.variant_type }}">
+      <label for="Quantity-{{ section_id }}">{{ 'products.product.quantity' | t }}</label>
+      {%- render 'quantity-input'
+        , id: section_id
+        , qty: 1
+        , min: 1 -%}
+    </div>
+  {%- endif -%}
+
+  {%- assign inventory_visible = false -%}
+  {%- if settings.inventory_enable and current_variant.inventory_management == 'shopify' -%}
+    {%- if current_variant.inventory_quantity <= settings.inventory_threshold and current_variant.inventory_quantity >= 0 -%}
+      {%- assign inventory_visible = true -%}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- liquid
+    if current_variant.inventory_quantity == 0 or current_variant.inventory_policy == 'continue'
+      assign inventory_visible = false
+    endif
+
+    assign show_incoming = false
+    if current_variant.incoming and inventory_visible == false and current_variant.inventory_quantity <= settings.inventory_threshold
+      assign show_incoming = true
+    endif
+  -%}
+
+ {% comment %} {%- if settings.inventory_enable -%}
+    <div id="ProductInventory-{{ section_id }}" class="product__inventory{% unless inventory_visible %} hide{% endunless %}">
+      {%- if current_variant.available -%}
+        {{ 'products.product.stock_label' | t: count: current_variant.inventory_quantity }}
+      {%- endif -%}
+    </div>
+  {%- endif -%}{% endcomment %}
+
+  {%- if settings.inventory_transfers_enable -%}
+    <div id="ProductIncomingInventory-{{ section_id }}" class="product__inventory{% if inventory_visible %} hide{% endif %}">
+      {%- if show_incoming == true -%}
+        {%- if current_variant.next_incoming_date -%}
+          {%- assign date = current_variant.next_incoming_date | date: format: 'date' -%}
+          {%- if current_variant.available -%}
+            {{ 'products.product.will_not_ship_until' | t: date: date }}
+          {%- else -%}
+            {{ 'products.product.will_be_in_stock_after' | t: date: date }}
+          {%- endif -%}
+        {%- else -%}
+          {{ 'products.product.waiting_for_stock' | t }}
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- liquid
+    assign enable_dynamic_buttons = false
+    if settings.enable_payment_button and template != 'product.preorder'
+      assign enable_dynamic_buttons = true
+    endif
+  -%}
+
+  {%- if enable_dynamic_buttons -%}
+    <div class="payment-buttons">
+  {%- endif -%}
+
+  {%- liquid
+    assign default_text = 'products.product.add_to_cart' | t
+    assign button_text = 'products.product.add_to_cart' | t
+    if template == 'product.preorder'
+      assign default_text = 'products.product.preorder' | t
+      assign button_text = 'products.product.preorder' | t
+    endif
+    unless current_variant.available
+      assign button_text = 'products.product.sold_out' | t
+    endunless
+  -%}
+{% if section.settings.make_soldout != blank %} 
+      <p class="sold-out-text">{{ section.settings.make_soldout }}</p>
+      {% else %}
+  <div class="submit-wrapper sticky">
+    <div class="product-card__btn-wrapper relative mt-auto">
+      <div class="jss-qty__wrapper product-card__qty-wrapper absolute top-0 mt-0 left-0 w-full flex items-center border-2 border-orange bg-light rounded-radius is--visible" data-qty-wrapper="" data-qty-id="{{ product.id }}">
+        <button type="button" class="rounded-radius jss-qty__adjust--minus" data-qty-minus="" data-product-id="{{ product.id }}"><img src="{{ 'minus.png' | asset_url }}"></button>
+        <div class="flex items-center justify-center flex-auto flex-col xl:flex-row text-dark text-[20px] sm:text-lg text-center sm:text-left font-bold font-heading tracking-wide uppercase rounded-md">
+          <span></span>
+
+          <span> 
+            <span class="js-qty__num_text mx-[3px]" data-product-id="{{ product.id }}"> 1 </span> stk.
+          </span>
+          <input type="hidden" name="quantity" class="js-qty__num" value="1" data-product-id="{{ product.id }}">
+        </div>
+        <button type="button" class=" rounded-radius jss-qty__adjust--plus " data-qty-plus="" data-product-id="{{ product.id }}"><img src="{{ 'plus.png' | asset_url }}"></button>
+      </div>
+    </div>
+    
+    <button data-prepacked-submit
+      {% if product.empty? %}
+      type="button"
+      {% else %}
+      type="submit"
+      {% endif %}
+      name="add"
+      id="AddToCart-{{ section_id }}"
+      data-submit-button
+      data-component="addToCart"
+      onclick="setTimer()"
+      class="atcButton btn btn--full add-to-cart{% if enable_dynamic_buttons and product.selling_plan_groups == empty %} btn--secondary{% endif %}"
+      {% unless current_variant.available %}
+      disabled="disabled"
+      {% endunless %}>
+      <span id="AddToCartText-{{ section_id }}" data-default-text="{{ default_text }}">
+        {{ button_text }}
+      </span>
+    </button>
+
+    <p class="gift_card_step">Tilføj kort + 30 kr</p>
+
+  {% comment %} <p class="product-added-message" data-product-added-message>Produktet er lagt i kurven</p> {% endcomment %}
+  </div>
+{% endif %}
+  {%- if enable_dynamic_buttons -%}
+    {{ form | payment_button }}
+  {%- endif -%}
+
+  {%- if enable_dynamic_buttons -%}
+    </div>
+  {%- endif -%}
+
+  <textarea
+    id="VariantsJson-{{ section_id }} 1"
+    class="hide"
+    aria-hidden="true"
+    aria-label="Product JSON">
+    {{ product.variants | json }}
+  </textarea>
+  {%- if product.options.size > 1 -%}
+    <textarea
+      id="CurrentVariantJson-{{ section_id }}"
+      class="hide"
+      aria-hidden="true"
+      aria-label="Variant JSON">
+      {{ current_variant | json }}
+    </textarea>
+  {%- endif -%}
+{%- endform -%}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var productId = '{{ product.id }}';
+    
+    // Handle minus button for this specific product
+    var minusButton = document.querySelector('[data-product-id="' + productId + '"][data-qty-minus]');
+    var plusButton = document.querySelector('[data-product-id="' + productId + '"][data-qty-plus]');
+    var qtyInput = document.querySelector('[data-product-id="' + productId + '"].js-qty__num');
+    var qtyText = document.querySelector('[data-product-id="' + productId + '"].js-qty__num_text');
+    
+    if (minusButton && qtyInput && qtyText) {
+      minusButton.addEventListener('click', function(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        
+        var qty = parseInt(qtyInput.value);
+        qty = qty - 1;
+        qty = qty <= 0 ? 1 : qty; 
+        
+        qtyText.innerText = qty;
+        qtyInput.value = qty;
+        
+        // Update Amount property
+        var amountInput = document.getElementById('p_amount');
+        if (amountInput) amountInput.value = qty;
+      });
+    }
+
+    if (plusButton && qtyInput && qtyText) {
+      plusButton.addEventListener('click', function(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        
+        var qty = parseInt(qtyInput.value);
+        qty = qty + 1;
+        
+        qtyText.innerText = qty;
+        qtyInput.value = qty;
+        
+        // Update Amount property
+        var amountInput = document.getElementById('p_amount');
+        if (amountInput) amountInput.value = qty;
+      });
+    }
+  });
+  
+  window.addEventListener('load', (event) => {
+    var variantCallback = function(variant, selector) {
+      console.log(variant);
+    };
+  
+  
+  });
+  
+  function setTimer() {
+    window.localStorage.setItem("bagLastUpdated", new Date().toISOString());
+  }
+
+  $(document).ready(function() {
+            $('[data-prepacked-submit]').on('click', function() {
+                // Update Amount property with current quantity before submitting
+                var currentQty = parseInt($(this).closest('form').find('.js-qty__num').val()) || 1;
+                $(this).closest('form').find('#p_amount').val(currentQty);
+                
+                let $cartIcon = $('[data-cart-count]');
+                let count = parseInt($cartIcon.attr('data-cart-count'));
+                count += 1;
+                $cartIcon.attr('data-cart-count', count);
+                
+                // Reset quantity selector to 1 after adding to cart
+                setTimeout(() => {
+                    $(this).closest('form').find('.js-qty__num').val(1);
+                    $(this).closest('form').find('.js-qty__num_text').text('1');
+                    $(this).closest('form').find('#p_amount').val(1);
+                }, 1000);
+            });
+        });
+</script>

@@ -1,0 +1,390 @@
+<!-- Quill core styles and scripts -->
+<link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+<script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+
+<!-- Emoji support for Quill -->
+<link href="https://cdn.jsdelivr.net/npm/quill-emoji/dist/quill-emoji.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/quill-emoji/dist/quill-emoji.js"></script>
+
+<style>
+  .message-on-card {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    transition: 0.3s ease-in-out;
+    width: 100%;
+    padding: 0;
+  }
+  .message-on-card label {
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+  }
+  .message-on-card label span {
+    font-weight: 600 !important;
+    font-size: 20px;
+    padding-top: 16px;
+  }
+  .message-on-card .cart-notes {
+    border-radius: 10px;
+    min-height: 292px;
+    border-color: #6E4695;
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.05) 0px 4px 6px -2px;
+    border-top-left-radius: unset !important;
+    border-top-right-radius: unset !important;
+}
+  .ordernote {
+    display: flex !important;
+  }
+  .message-on-card-img {
+    width: fit-content;
+    margin: 20px auto;
+  }
+   .stepmsgcard-upsell-items {
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+    justify-content: space-around;
+  }
+  .stepmsgcard-upsell-wrapper {
+    padding: 50px 0;
+    overflow: hidden !important;
+  }
+  .stepmsgcard-radio-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+  }
+   .stepmsgcard-upsell-item {
+    border-radius: 8px !important;
+    align-items: center;
+    cursor: pointer;
+    width: 47%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .stepmsgcard-upsell-item-right {
+    flex-direction: column;
+  }
+  .stepmsgcard-upsell-item-rightItem {
+    display: none;
+  }
+
+  .giftprodselectedbody .selected .stepmsgcard-checkmark {
+    background: var(--brandDarkPurple) !important;
+  }
+  .giftprodselectedbody .sub-label-detail {
+    opacity: 0;
+  }
+  .stepmsgcard-box-label {
+    line-height: 0;
+    width: 100%;
+    pointer-events: none;
+    height: 100%;
+  }
+  .stepmsgcard-box-label label {
+    font-size: 21px;
+    cursor: pointer;
+    line-height: 0;
+  }
+  .giftprodselectedbody .stepmsgcard-box-image p {
+    font-weight: 700;
+    color: #FFAD05;
+    font-size: 20px;
+    text-wrap: nowrap;
+  }
+  .stepmsgcard-upsell-offer .stepmsgcard-upsell-item .stepmsgcard-box-image {
+    max-width: 125px;
+  }
+  .stepmsgcard-upsell-offer .stepmsgcard-upsell-item .stepmsgcard-box-label {
+    color: var(--brandBlack);
+    width: 10em;
+    overflow: hidden;
+  }
+  .stepmsgcard-radio-container input:checked~.stepmsgcard-checkmark:after {
+    display: block;
+  }
+
+  .stepmsgcard-radio-container input:checked~.stepmsgcard-checkmark {
+    background-color: var(--brandWhite);
+  }
+
+  .stepmsgcard-checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 15px;
+    width: 15px;
+    background-color: var(--brandWhite);
+    border: 1px solid var(--brandDarkPurple);
+    border-radius: 50%;
+  }
+  .stepmsgcard-radio-container {
+    display: block;
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 16px;
+    cursor: pointer;
+    font-size: 22px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  .stepmsgcard-upsell-offer .stepmsgcard-upsell-item .stepmsgcard-box-button {
+    position: relative;
+    top: 5px;
+  }
+  .stepmsgcard-upsell-offer .stepmsgcard-upsell-item.selected {
+    border-top: 1px solid var(--brandOrange);
+    border-left: 1px solid var(--brandOrange);
+    border-right: 1px solid var(--brandOrange);
+    border-bottom: 1px solid var(--brandOrange);
+  }
+
+  .stepmsgcard-upsell-offer .stepmsgcard-upsell-items {
+    margin: 20px 0;
+    padding: 0;
+    border-radius: 5px;
+  }
+
+  .stepmsgcard-upsell-offer .stepmsgcard-upsell-items {
+    margin: 20px 0;
+    padding: 0;
+    border-radius: 5px;
+  }
+  .step3title {
+    font-size: 36px;
+    padding-bottom: 30px;
+    font-weight: 700;
+  }
+  .stepmsgcard-box-button{
+    display: none;
+    pointer-events: none;
+  }
+  #selectedCard{
+    border-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.05) 0px 4px 6px -2px;
+    max-height: 332px;
+    width: 100%;
+    object-fit: cover;
+  }
+  .ql-toolbar.ql-snow {
+    border: unset !important;
+    border-top: 1px solid #704997 !important;
+    border-left: 1px solid #704997 !important;
+    border-right: 1px solid #704997 !important;
+    border-bottom-left-radius: unset !important;
+    border-bottom-right-radius: unset !important;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+    padding: 8px;
+    border-radius: 8px;
+    z-index: 1;
+}
+  .changeCardText{
+    font-weight: 600;
+    font-size: 20px;
+    text-align: center;
+    width: 100%;
+    padding-top: 16px;
+    cursor: pointer;
+  }
+  @media only screen and (max-width: 767px) {
+     .stepmsgcard-upsell-items {
+      flex-direction: column !important;
+      gap: 0px !important;
+    }
+    .stepmsgcard-box-label label {
+      font-size: 12px !important;
+    }
+    .giftprodselectedbody .stepmsgcard-box-image p {
+      font-size: 14px !important;
+    }
+     .stepmsgcard-upsell-item {
+      width: auto !important;
+    }
+    .step3title {
+      font-size: 24px !important;
+      padding-bottom: 20px !important;
+      padding: 0 20px;
+  }
+  }
+</style>
+<div class="stepmsgcard-upsell-wrapper shopadjust-overflow-scroll--y" style="min-height: calc(100% - 329px);">
+  <h2 class="step3title">Skriv den tekst der skal printes på dit kort 😀 </h2>
+  <div class="stepmsgcard-upsell-items">
+    <div
+      id="removeordernote"
+      class="stepmsgcard-upsell-item first-item"
+      >
+      <div class="stepmsgcard-box-button">
+        <label class="stepmsgcard-radio-container">
+          <input
+            id="no_card"
+            type="radio"
+            name="packaging"
+            value="8777200107851">
+          <span class="stepmsgcard-checkmark"></span>
+        </label>
+      </div>
+      <div class="stepmsgcard-box-label">
+        <img id="selectedCard" src="">
+      </div>
+      <button class="changeCardText">Skift forside billede</button>
+    </div>
+
+    <div
+      id="handleRadioClick"
+      class="stepmsgcard-upsell-item stepmsgcard-upsell-item-right">
+      <div class="stepmsgcard-upsell-item-rightItem">
+        <div class="stepmsgcard-box-button">
+          <label class="stepmsgcard-radio-container">
+            <input
+              id="yes_card"
+              type="radio"
+              name="packaging"
+              value="8777181921611">
+            <span class="stepmsgcard-checkmark"></span>
+          </label>
+        </div>
+       
+      </div>
+      <div class="message-on-card" id="ordernote">
+        
+          <div id="quill-editor" class="input-full cart-notes" style="height: 150px;"></div>
+
+        <!-- The original textarea, which will be hidden and synced with Quill content -->
+        <textarea
+          name="note"
+          placeholder="Skriv den hilsen der skal på kortet"
+          class="input-full cart-notes"
+          id="CartNoteDrawer"
+          required=""
+          maxlength="500"
+          style="display: none;"></textarea>
+        <input
+          class="mb-5"
+          type="hidden"
+          value=""
+          id="CartNoteDrawer2">
+        <input
+          class="mb-5"
+          type="hidden"
+          value="true"
+          id="CartNoteDrawer3">
+        <input
+          class="mb-5"
+          type="hidden"
+          value=" "
+          id="prepacked_VariantImage">
+        <input
+          class="mb-5"
+          type="hidden"
+          value=" "
+          id="prepacked_VariantTitle">
+        <input
+          class="mb-5"
+          type="hidden"
+          value=" "
+          id="prepacked_VariantId">
+        <input
+          class="mb-5"
+          type="hidden"
+          value=" "
+          id="card_url">
+        <label for="CartNoteDrawer">
+          <span id="characterCount">0 af 500 tegn</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+<script>
+  // Load jQuery
+  var jqmsg = document.createElement('script');
+  jqmsg.src = "https://code.jquery.com/jquery-3.6.4.min.js";
+  jqmsg.onload = function() {
+    jQuery.noConflict();
+    jQuery(document).ready(function($) {
+      
+      // Check if the Quill editor element exists before initializing Quill
+      if ($('#quill-editor').length > 0) {
+
+        // Initialize Quill editor
+        var quill = new Quill('#quill-editor', {
+          theme: 'snow',
+          placeholder: 'Skriv den hilsen der skal på kortet',
+          modules: {
+            toolbar: [
+              ['bold', 'italic', 'underline'],
+              [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+              [{ 'emoji': true }]
+            ],
+            'emoji-toolbar': true,
+            'emoji-textarea': false,
+            'emoji-shortname': true
+          }
+        });
+
+        // Character count and textarea sync
+        quill.on('text-change', function() {
+          var plainText = quill.getText().trim(); // Get plain text (without HTML)
+          var characterCount = plainText.length;
+          $('#characterCount').text(characterCount + ' af 500 tegn');
+
+           // Add or remove class based on whether input is empty
+          if (characterCount > 0) {
+            $('body').addClass('msgcarselected'); // Add class if text is present
+          } else {
+            $('body').removeClass('msgcarselected'); // Remove class if text is empty
+          }
+
+          // Limit text to 500 characters
+          if (characterCount > 500) {
+            var truncatedText = plainText.slice(0, 500);
+            quill.setText(truncatedText); // Truncate the Quill editor content
+            $('#characterCount').text('500 af 500 tegn');
+          }
+
+          // Sync the Quill content (as HTML) with the textarea
+          $('#CartNoteDrawer').val(quill.root.innerHTML);
+        });
+
+        // Sync Quill content before form submission
+        $('form').on('submit', function() {
+          var formattedMessage = quill.root.innerHTML;
+          $('#CartNoteDrawer').val(formattedMessage); // Set the textarea value
+        });
+
+         // Clear the Quill editor and reset character count when "nextcardPage" is clicked
+        window.clearQuillEditor = function() {
+          quill.setText(''); // Clear Quill editor content
+          $('#characterCount').text('0 af 500 tegn'); // Reset character count
+          $('#CartNoteDrawer').val(''); // Clear the textarea as well
+        };
+        
+      } else {
+        console.error('Quill editor container not found: #quill-editor');
+      }
+
+    });
+  };
+  document.body.appendChild(jqmsg);
+</script>
+
+<script>
+  document.querySelector('.changeCardText').addEventListener('click', function() {
+    $('.page4').slideDown();
+    $(".page4").css('display', 'block');
+    $(".cardpageBtn").css('display', 'flex');
+    $(".page3Btn").css('display', 'none');
+    $(".page5").css('display', 'none');
+    $('body').removeClass('card-selected');
+  });
+</script>

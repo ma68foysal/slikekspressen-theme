@@ -1,0 +1,486 @@
+<style>
+  .pickNnix_topProd{
+    border-bottom: 10px solid #d7d7d73b;
+    padding-bottom: 54px;
+  }
+  .candyBox__description{
+    max-height: 300px;
+    overflow-y: scroll;
+  }
+  .candyBox__description::-webkit-scrollbar {
+    display: none;
+}
+  #candyBoxBuyButtonTop{
+    color: var(--brandWhite);
+    display: inline-flex;
+    text-transform: uppercase;
+    background-color: var(--brandOrange);
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 35px;
+    align-items: center;
+    justify-content: center;
+    padding-top: 8px;
+    padding-bottom: 12px;
+    display: flex !important;
+    width: 100%;
+  }
+  #candyBoxBuyButtonTop:hover {
+    background-color: var(--brandDarkPurple);
+}
+
+
+  /* description */
+  .specs .the-content {
+    font-size: 18px;
+    line-height: 1.3;
+    padding: 10px 0 0 0;
+    width: 100%!important;
+}
+  .specs .the-content .descrip h5 {
+    margin: 10px 0 6px 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+  .specs .the-content .descrip p {
+    font-size: 15px;
+    margin-top: 0;
+}
+  .specs .the-content .naerring h5 {
+    font-size: 18px;
+    margin: 10px 0 6px 0;
+    font-weight: 600;
+}
+  .specs .the-content .naerring table {
+    width: 100%;
+    font-size: 15px!important;
+}
+  .specs .the-content .naerring table tr td:nth-child(2) {
+    text-align: right;
+  }
+  .candyBoxName_title{
+    display: flex;
+    gap: 20px;
+    align-items: flex-end;
+  }
+
+  .pNm_descNatcbtn h2{
+    font-size: 18px;
+    font-weight: 700;
+    padding: 16px 0 10px;
+    line-height: 110%;
+  }
+  .pNm_descNatcbtn p{
+    padding: 10px 0;
+  }
+  /* pnm_modal */
+ 
+.pnm_open-btn {
+  background: #fff;
+  color: #000;
+  padding: 0 0 2px 10px;
+  font-size: 14px;
+  border: 1px solid #FFAD05;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  line-height: 100%;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-family: Amsi Pro Normal;
+}
+
+.pnm_open-btn:hover {
+  background: #fff;
+  transform: scale(1.04);
+}
+
+.pnm_modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 999;
+}
+
+.pnm_modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pnm_modal {
+  background: #fff;
+  padding: 2rem;
+  width: 90%;
+  max-width: 700px;
+  max-height: 600px;
+  border-radius: 16px;
+  transform: translateY(30px) scale(0.95);
+  opacity: 0;
+  display: none;
+  transition: all 0.35s ease;
+}
+
+.pnm_modal-overlay.active .pnm_modal {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  display: block;
+}
+
+.pnm_close-btn {
+  background: transparent;
+  font-size: 44px;
+  color: #000;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s;
+  padding-right: 20px;
+  transform: translate(0px, -4px);
+}
+
+.pnm_close-btn:hover {
+  color: #000;
+}
+
+.pnm_modal h2 {
+  margin-bottom: 10px;
+  font-size: 1.6rem;
+}
+
+.pnm_modal p {
+  font-size: 18px;
+  line-height: 100%;
+  font-weight: 400;
+  font-family: Amsi Pro Normal !important;
+  line-height: normal;
+}
+.pnm_modal td {
+  font-size: 18px;
+  line-height: 100%;
+  font-weight: 400;
+  font-family: Amsi Pro Normal !important;
+}
+.pnm_action-btn {
+  background: var(--danger);
+  color: white;
+  padding: 0.7rem 1.4rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.pnm_action-btn:hover {
+  background: #ffc371;
+  color: var(--text-dark);
+}
+.pNm_descNatcbtn{
+  display: flex;
+  flex-direction: column;
+}  
+ .pnm_modal .the-content {
+  font-family: var(--fontNormal);
+  font-style: normal;
+  line-height: 111%;
+  padding-top: 36px;
+ }
+.pnm_modal .the-content table{
+  width: 100%;
+}
+.pnm_modal .the-content h5{
+  font-size: 28px;
+}
+.descHeader{
+  position: absolute;
+  top: 0;
+  display: flex;
+  width: 100%;
+  left: 0;
+  right: 0;
+  align-items: center;
+  justify-content: space-between;
+  background: #faf2f6;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  padding: 4px 0;
+}
+.descHeader img{
+  padding-left: 28px;
+}
+.descHeader span{
+  font-size: 20px;
+  font-family: var(--fontNormal);
+  font-style: normal;
+  {% comment %} line-height: 100%; {% endcomment %}
+  display: -webkit-box;
+  -webkit-line-clamp: 1; /* Change to 3, 4, etc. for different limits */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.descHeader-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+@media (max-width: 767px) {
+  .pnm_modal {
+    padding: 1.5rem;
+    max-height: 400px !important;
+    width: 80% !important;
+  }
+.pNm_descNatcbtn{
+    flex-direction: column-reverse !important;
+}  
+.candyBoxName_title {
+    gap: 4px !important;
+    align-items: flex-start !important;
+    flex-direction: column;
+} 
+ 
+  .candyBoxName_title h1{
+    font-size: 32px !important;
+  } 
+  .pnm_open-btn {
+    margin-top: 4px;
+}
+.pnm_modal-overlay.active .pnm_modal {
+  overflow: scroll;
+  text-wrap: auto;
+}
+}
+
+  /* end pnm_modal */
+@media (min-width: 1300px){
+.pickNnix_topProd .pickNnix_top_img {
+  width: 40% !important;
+}
+}  
+</style>
+ {%- liquid
+  assign pNm_product = all_products[section.settings.featured_product]
+  assign current_variant = product.selected_or_first_available_variant
+  assign candySizeWeight = product.metafields.custom.candysizesweight 
+  assign candysizesamount = product.metafields.custom.candysizesamount
+    
+  assign ingrediensHTML = product.metafields.custom.ingrediens_test
+  assign subtitle = product.metafields.custom.subtitle
+  assign energy_kj = product.metafields.custom.energy_kj_100g
+  assign energy_kcal = product.metafields.custom.energy_kcal_100g 
+  assign fat = product.metafields.custom.fat_g
+  assign of_which_saturates = product.metafields.custom.of_which_saturates_g
+  assign carbohydrates = product.metafields.custom.carbohydrate_g_100g
+  assign of_which_sugars = product.metafields.custom.of_which_sugars_g
+  assign protein = product.metafields.custom.protein_g_100g
+  assign salt = product.metafields.custom.salt_g_100g
+    
+-%}
+   
+<div class="relative twb-select-none" >
+        <div class="pickNnix_top" data-item-inner="">
+          <div class="pickNnix_top_img" data-product-card-bubble="">
+            <div class="topcandyBoxImage cursor-pointer" data-add-to-bag-img="" data-id="{{ product.id }}" data-amount="{{ candysizesamount }}" data-price="{{ product.price }}" data-weight="{{ candySizeWeight }}" data-title="{{ product.title }}" data-image="{{ product.featured_image.src | img_url: 'master' }}">
+              <img
+                data-sizes="auto"
+                data-src="{{ product.featured_image.src | img_url: 'master' }}"
+                src="{{ product.featured_image.src | img_url: 'master' }}"
+                data-srcset="{{ product.featured_image.src | img_url: 'master' }}"
+                class="lazyautosizes lazyloaded"
+                data-image="{{ product.featured_image.src | img_url: 'master' }}"
+                alt="{{ product.featured_image.alt | escape }}" 
+                style="width: 100%"
+                sizes="185px"
+                srcset="{{ product.featured_image.src | img_url: 'master' }}">
+                {% comment %} <div>
+                  <p style="color: white;">Candy Description</p>
+                  <div style="color: white;">This space is for candy description</div>
+                   {{ product.description }}
+                </div>  {% endcomment %}
+            </div>
+          </div>
+  <div class="candyBoxContent">
+           <div class="candyBoxBuySection-clicked" data-qty-wrapper="" data-qty-id="{{ product.id }}">
+        <div class="candyBoxBuySectionContent">
+          <div class="candyBoxName type-style-card-h">{{ product.title }}</div>
+          <div class="v candyBoxBrand type-style-card-h-subhead">{{ product.price | money }}</div>
+          <div class="candyBoxBuyButtonClicked">
+            <div data-qty-minus="" class="buttonMinusPlus cursor-pointer">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="26" height="26" rx="13" fill="#FFAD05"></rect><rect x="7" y="14" width="2" height="12" rx="0.5" transform="rotate(-90 7 14)" fill="white"></rect></svg>
+            </div>
+            <div class="candySizes" tracking-wide="">
+              <div class="candySizesAmount type-style-card-desc-bold hidden" data-amount-container="">Ca. <span data-amout-stick="" data-amount-elem="">{{ candysizesamount }}</span> stk.</div>
+              <div class="candySizesAmountBorder"></div>
+              <div class="candySizesWeigth type-style-card-desc-regular"><span class="mx-[3px]" data-qty-amount="" data-init-weight="{{ candySizeWeight }}" data-init-price="{{ product.price }}">{{ candySizeWeight }}</span> gram</div>
+            </div>
+            <div data-qty-plus="" class="buttonMinusPlus cursor-pointer">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="26" height="26" rx="13" transform="matrix(-1 0 0 1 26 0)" fill="#FFAD05"></rect><rect x="12" y="7" width="2" height="12" rx="0.5" fill="white"></rect><rect x="7" y="14" width="2" height="12" rx="0.5" transform="rotate(-90 7 14)" fill="white"></rect></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+          <div class="candyBoxBuySection">
+            <div class="candyBoxBuySectionContent">
+              <div class="candyBoxName type-style-card-h"> 
+                  <div class="candyBoxName_title">
+                  <h1>{{ product.title }}</h1>
+                  <p class="candyBoxBrand type-style-card-h-subhead">{{ product.price | money }}</p>
+                </div>  
+                <button id="openpnm_modal" class="pnm_open-btn" aria-haspopup="dialog">
+                  Ingredienser <img style="width: 26px; height: 26px; transform: translate(0px, 1px);" src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/Ikon-information.svg?v=1746779225" alt="Ikon-information" >
+                </button>
+              
+                <div id="pnm_modalOverlay" class="pnm_modal-overlay" role="dialog" aria-pnm_modal="true" aria-labelledby="pnm_modalTitle" aria-describedby="pnm_modalDesc">
+                  <div class="pnm_modal" tabindex="-1">
+                    <div class="descHeader">
+                      <div class="descHeader-left">
+                        {% if product.featured_image %}
+                          <img src="{{ product.featured_image | img_url: '100x100' }}" alt="{{ product.featured_image.alt | escape }}" style="width: 3rem; height: 3rem; object-fit: cover;">
+                        {% endif %}
+                        <span class="max-w-[80%] text-purple font-bold" data-info-modal-title="">{{ subtitle }}</span>
+                      </div>  
+                      <button class="pnm_close-btn" id="closepnm_modal" aria-label="Close pnm_modal">&times;</button>
+                    </div>
+  
+                    <div class="the-content">
+                      <div class="descrip">
+                        <h5>Indhold</h5>
+                        <p id="data-a"></p>
+                      </div>
+                        <div class="naerring">
+                          <h5>Næringsværdi <small>pr. 100g</small></h5>
+                          <table>
+                            <tbody>
+                              <tr>
+                                <td><strong>Energi</strong></td>
+                                <td><span id="data-b">{{ energy_kj | default: '0.0' }} KJ / {{ energy_kcal | default: '0.0' }}</span> kcal</td>
+                              </tr>
+                              <tr>
+                                <td><strong>Fedt</strong></td>
+                                <td><span id="data-c">{{ fat | default: '0.0' }}</span> g</td>
+                              </tr>
+                              <tr>
+                                <td>- Heraf mættet</td>
+                                <td><span id="data-d">{{ of_which_saturates | default: '0.0' }}</span> g</td>
+                              </tr>
+                              <tr>
+                                <td><strong>Kulhydrat</strong></td>
+                                <td><span id="data-e">{{ carbohydrates | default: '0.0' }}</span> g</td>
+                              </tr>
+                              <tr>
+                                <td>- Heraf sukkerarter</td>
+                                <td><span id="data-f">{{ of_which_sugars | default: '0.0' }}</span> g</td>
+                              </tr>
+                              <tr>
+                                <td><strong>Protein</strong></td>
+                                <td><span id="data-g">{{ protein | default: '0.0' }}</span> g</td>
+                              </tr>
+                              <tr>
+                                <td><strong>Salt</strong></td>
+                                <td><span id="data-h">{{ salt | default: '0.0' }}</span> g</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                  </div>
+                </div>
+                
+              </div>
+              <div class="pNm_descNatcbtn">
+                <div class="candyBox__description">
+                   {{ product.description }}
+                </div>  
+                
+                <a href="#" id="candyBoxBuyButtonTop" class=" type-style-button-text"
+                  data-title="{{ product.title }}" 
+                >
+                PUT I POSE
+                </a>
+                <a href="#pickNmix_row" class="candyBoxBuyButton type-style-button-text" 
+                  data-add-to-bag=""
+                  data-id="{{ product.id }}"
+                  data-amount="{{ candysizesamount }}" 
+                  data-price="{{ product.price }}" 
+                  data-weight="{{ candySizeWeight }}" 
+                  data-title="{{ product.title }}"
+                  data-image="{{ product.featured_image.src | img_url: 'master' }}" style="display: none !important;"
+                >
+                PUT I POSE
+                </a>
+              </div> 
+              
+            </div>
+          </div>
+
+        </div>
+      </div>
+  </div>
+
+  <script>
+    var ingrediensData = {{ ingrediensHTML }};
+  
+    function renderRichText(data) {
+      let content = '';
+  
+      data.children.forEach(paragraph => {
+        if (paragraph.type === 'paragraph') {
+          content += '<p>';
+          
+          paragraph.children.forEach(textNode => {
+            if (textNode.type === 'text') {
+              content += textNode.bold ? `<strong>${textNode.value}</strong>` : textNode.value;
+            } else if(textNode.type === 'link') {
+              content += `<a href=${textNode.url || '#'} target=${textNode.target || "_self"}>${textNode.children[0]?.value}</a>`;
+            }
+          });
+  
+          content += '</p>';
+        }
+      });
+  
+      return content;
+    }
+  
+    document.addEventListener("DOMContentLoaded", function() {
+      document.getElementById("data-a").innerHTML = renderRichText(ingrediensData);
+    });
+
+    // pnm_modal
+
+    const pnm_modalOverlay = document.getElementById("pnm_modalOverlay");
+    const openBtn = document.getElementById("openpnm_modal");
+    const closeBtn = document.getElementById("closepnm_modal");
+    
+    openBtn.addEventListener("click", () => {
+      pnm_modalOverlay.classList.add("active");
+      document.querySelector(".pnm_modal").focus();
+      document.documentElement.style.overflow = "hidden";
+    });
+    
+    closeBtn.addEventListener("click", () => {
+      pnm_modalOverlay.classList.remove("active");
+      document.documentElement.style.overflow = "";
+    });
+    
+    pnm_modalOverlay.addEventListener("click", (e) => {
+      if (e.target === pnm_modalOverlay) {
+        pnm_modalOverlay.classList.remove("active");
+        document.documentElement.style.overflow = "";
+      }
+    });
+    
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        pnm_modalOverlay.classList.remove("active");
+        document.documentElement.style.overflow = "";
+      }
+    });
+
+  </script>

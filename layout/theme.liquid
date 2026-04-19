@@ -1,0 +1,703 @@
+<!doctype html>
+<html
+  class="no-js"
+  lang="{{ request.locale.iso_code }}"
+  dir="{{ settings.text_direction }}">
+  <head>
+    <script>
+    window.Shopify = window.Shopify || {theme: {id: {{ theme.id }}, role: '{{ theme.role }}' } };
+    window._template = {
+        directory: "{{ template.directory }}",
+        name: "{{ template.name }}",
+        suffix: "{{ template.suffix }}"
+    };
+  </script>
+  <script type="module" blocking="render" fetchpriority="high" src="https://cdn.intelligems.io/esm/887ed56abeba/bundle.js" async></script>
+    <script async src="https://www.googleoptimize.com/optimize.js?id=OPT-W7TDXZ5"></script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, shrink-to-fit=no" />
+    <meta name="theme-color" content="{{ settings.color_button }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com">
+    <link rel="preconnect" href="https://fonts.shopifycdn.com">
+    <link rel="dns-prefetch" href="https://productreviews.shopifycdn.com">
+    <link rel="dns-prefetch" href="https://ajax.googleapis.com">
+    <link rel="dns-prefetch" href="https://maps.googleapis.com">
+    <link rel="dns-prefetch" href="https://maps.gstatic.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Slick Slider CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+    
+    <!-- Slick Theme CSS (Optional for styling) -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
+    {%- if settings.favicon != blank -%}
+      <link
+        rel="shortcut icon"
+        href="{{ settings.favicon | img_url: '32x32' }}"
+        type="image/png" />
+    {%- endif -%}
+
+    {%- render 'seo-title' -%}
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+  {%- endif -%}
+
+    {%- comment -%} Cookie information {%- endcomment -%}
+    {%- render 'cookie-information-scripts' -%}
+
+    {%- render 'social-meta-tags' -%}
+
+  {%- render 'font-face' -%}
+
+    {% comment %} 
+                                                            {{ 'theme.css' | asset_url | stylesheet_tag }} 
+                                        {% endcomment %}
+
+    {%- render 'css-variables' -%}
+
+    {%- render 'google-scripts' -%}
+
+
+    <script>
+          document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      
+          window.theme = window.theme || {};
+          theme.routes = {
+      home: "{{ routes.root_url }}",
+      cart: "{{ routes.cart_url | append: '.js' }}",
+      cartPage: "{{ routes.cart_url }}",
+      cartAdd: "{{ routes.cart_add_url | append: '.js' }}",
+      cartChange: "{{ routes.cart_change_url | append: '.js' }}"
+          };
+          theme.strings = {
+      soldOut: {{ 'products.product.sold_out' | t | json }},
+      unavailable: {{ 'products.product.unavailable' | t | json }},
+      stockLabel: {{ 'products.product.stock_label' | t: count: '[count]' | json }},
+      willNotShipUntil: {{ 'products.product.will_not_ship_until' | t: date: '[date]' | json }},
+      willBeInStockAfter: {{ 'products.product.will_be_in_stock_after' | t: date: '[date]' | json }},
+      waitingForStock: {{ 'products.product.waiting_for_stock' | t | json }},
+      savePrice: {{ 'products.general.save_html' | t: saved_amount: '[saved_amount]' | json }},
+      cartEmpty: {{ 'cart.general.empty' | t | json }},
+      cartTermsConfirmation: {{ 'cart.general.terms_confirm' | t | json }},
+      searchCollections: {{ 'general.search.collections' | t | json }},
+      searchPages: {{ 'general.search.pages' | t | json }},
+      searchArticles: {{ 'general.search.articles' | t | json }},
+      seeProduct: {{ 'products.general.see_product' | t | json }},
+      blandSelv: {
+        bagEmpty: {{ 'bland_selv.general.bag_empty' | t | json }},
+        buyMore: {{ 'bland_selv.general.buy_more_html' | t | json }},
+        closeBag: {{ 'bland_selv.general.close_bag' | t | json }},
+        addToBag: {{ 'bland_selv.general.add_to_bag' | t | json }},
+        from: {{ 'bland_selv.general.from' | t | json }},
+        clickOn: {{ 'bland_selv.general.click_on' | t | json }},
+        toAddMore: {{ 'bland_selv.general.to_add_more' | t | json }},
+        addedFor: {{ 'bland_selv.general.added_for' | t | json }},
+        kr: {{ 'bland_selv.general.kr' | t | json }},
+        ca: {{ 'bland_selv.general.ca' | t | json }},
+        ca_stk: {{ 'bland_selv.general.ca_stk' | t | json }},
+        gram: {{ 'bland_selv.general.gram' | t | json }},
+        stks: {{ 'bland_selv.general.stks' | t | json }},
+        gift_submit: {{ 'bland_selv.general.gift_submit' | t | json }},
+        rename: {
+          title: {{ 'bland_selv.rename_prompt.title' | t | json}},
+          description: {{ 'bland_selv.rename_prompt.description' | t | json }},
+          accept: {{ 'bland_selv.rename_prompt.accept' | t | json}},
+          decline: {{ 'bland_selv.rename_prompt.decline' | t | json }}
+        }
+      },
+      header: {
+        topbar: {
+          hours: {{ 'header.topbar.hours' | t | json }},
+          hour: {{ 'header.topbar.hour' | t | json }},
+          minutes: {{ 'header.topbar.minutes' | t | json }},
+          minute: {{ 'header.topbar.minute' | t | json }}
+        }
+      }
+          };
+          theme.settings = {
+      dynamicVariantsEnable: true,
+      dynamicVariantType: {{ settings.variant_type | json }},
+      cartType: {{ settings.cart_type | json }},
+      purchaseLimit: {{ settings.purchase_limit | json }},
+      shippingPrice: {{ settings.shipping_price | json }},
+      shippingPriceLimit: {{ settings.free_shipping_limit | json }},
+      isCustomerTemplate: {% if request.page_type contains 'customers/' %}true{% else %}false{% endif %},
+      moneyFormat: {{ shop.money_format | json }},
+      thousandsSeperator: "{{ 100000 | money | split: '1' | last | split: '0' | first }}",
+      saveType: {{ settings.product_save_type | json }},
+      recentlyViewedEnabled: false,
+      productImageSize: {{ settings.product_grid_image_size | json }},
+      productImageCover: {{ settings.product_grid_image_fill }},
+      predictiveSearch: {{ settings.predictive_search_enabled }},
+      predictiveSearchType: {{ settings.search_type | json }},
+      inventoryThreshold: {{ settings.inventory_threshold }},
+      quickView: {{ settings.quick_shop_enable }},
+      themeName: 'Impulse',
+      themeVersion: "4.1.1",
+      cart: {{ cart | json }}
+          };
+    </script>
+
+    {{ content_for_header }}
+
+    <script src="{{ 'vendor-scripts-v9.js' | asset_url | split: '?' | first }}" defer="defer"></script>
+
+    {%- if shop.enabled_currencies.size > 1 -%}
+      <link
+        rel="preload"
+        as="style"
+        href="{{ 'currency-flags.css' | asset_url | split: '?' | first }}"
+        onload="this.onload=null;this.rel='stylesheet'">
+      <link rel="stylesheet" href="{{ 'currency-flags.css' | asset_url | split: '?' | first }}">
+    {%- endif -%}
+    {%- comment -%} 
+                                                            <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script> 
+                                        {%- endcomment -%}
+    {%- if request.page_type contains 'customers/' -%}
+      <script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer="defer"></script>
+    {%- endif -%}
+
+    {%- comment -%} Grafikr scripts {%- endcomment -%}
+    <!-- Swiper JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/jquery.slick/1.4.1/slick.min.js"></script>
+    <script src="{{ 'all_sliders.js' | asset_url }}" defer></script>
+    <script src="{{ 'polyfills.js' | asset_url }}" defer></script>
+    <script src="{{ 'shared.js' | asset_url }}" defer></script>
+    <script src="{{ 'app.js' | asset_url }}" defer></script>
+    <script src="{{ 'global.js' | asset_url }}" defer></script>
+    <script src="{{ 'headerScrollNew.js' | asset_url }}" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.2.0/dist/confetti.browser.min.js" defer></script>
+
+    {% comment %} Cropper.js for cropping {% endcomment %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.css">
+
+    {%- comment -%}<link rel="stylesheet" href="{{ 'app.css' | asset_url }}"> {%- endcomment -%}
+    {% comment %} 
+                                        {% endcomment %}
+    <link rel="stylesheet" href="{{ 'output-tailwind.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'global.css' | asset_url }}">
+      {%- comment -%}<link rel="stylesheet" href="{{ 'custom.css' | asset_url }}"> 
+                                                              <link rel="stylesheet" href="{{ 'custom_2.css' | asset_url }}">{%- endcomment -%}
+    <link rel="stylesheet" href="{{ 'new-css-2022.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'swiper-bundle.min.css' | asset_url }}">
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {%- if template.suffix == 'bland-selv-slik' -%}
+      <style>
+        /* Chat icon custom styling */
+        @media screen and (max-width: 640px) {
+          .fb_dialog_content > iframe {
+            right: unset !important;
+            bottom: 65px !important;
+          }
+        }
+      </style>
+    {%- endif -%}
+
+
+    <!-- Meta Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '149710380516068');
+      fbq('track', 'PageView');
+    </script>
+    <noscript><img
+        height="1"
+        width="1"
+        style="display:none"
+        src="https://www.facebook.com/tr?id=149710380516068&ev=PageView&noscript=1" /></noscript>
+    <!-- End Meta Pixel Code -->
+    <!-- Hotjar Tracking Code for https://www.slikekspressen.dk/ -->
+    <script>
+          (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid:3640530,hjsv:6};
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+          })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+    </script>
+    <script>
+      window.Shopify = window.Shopify || {theme: {id: {{ http://theme.id  }}, role: '{{ theme.role }}' } };
+      window._template = {
+          directory: "{{ template.directory }}",
+          name: "{{ template.name }}",
+          suffix: "{{ template.suffix }}"
+      }
+    </script>
+
+</head>
+{% assign full_template_name = template.name %}
+{% if template.suffix %}
+  {% assign full_template_name = template.name | append: '.' | append: template.suffix %}
+{% endif %}
+{% assign template_name_without_prefix = full_template_name | remove_first: 'collection.' %}
+  <body
+    id="{{ page_title | handleize }}"
+    data-template="{{ template.suffix }}"
+    class="template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}{% if request.path == '/challenge' %} template-challange{% endif %} Ctemp_{{ template_name_without_prefix }}"
+    data-center-text="{{ settings.type_body_align_text }}"
+    data-button_style="{{ settings.button_style }}"
+    data-type_header_capitalize="{{ settings.type_header_capitalize }}"
+    data-type_headers_align_text="{{ settings.type_headers_align_text }}"
+    data-type_product_capitalize="{{ settings.type_product_capitalize }}"
+    data-swatch_style="{{ settings.swatch_style }}"
+    {% if settings.disable_animations %}
+    data-disable-animations="true"
+    {% endif %}>
+    {% comment %}{%- section 'app_promotion' -%}{% endcomment %}
+
+    <!-- All Products Data for Global Search - Loaded via JavaScript -->
+    <div id="product-data-container" style="display: none;">
+      <!-- Products will be loaded dynamically via products.json API -->
+    </div>
+
+    <!-- JavaScript to load ALL products via products.json API -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const container = document.getElementById('product-data-container');
+        let allProducts = [];
+        
+        // Cache configuration
+        const CACHE_KEY = 'shopify_products_cache';
+        const CACHE_VERSION = '1.0';
+        const CACHE_DURATION = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
+        
+        // Function to check if cache is valid
+        function isCacheValid() {
+          try {
+            const cached = localStorage.getItem(CACHE_KEY);
+            if (!cached) return false;
+            
+            const cacheData = JSON.parse(cached);
+            const now = Date.now();
+            
+            // Check version and expiration
+            return cacheData.version === CACHE_VERSION && 
+                   cacheData.timestamp && 
+                   (now - cacheData.timestamp) < CACHE_DURATION;
+          } catch (error) {
+            return false;
+          }
+        }
+        
+        // Function to load products from cache
+        function loadFromCache() {
+          try {
+            const cached = localStorage.getItem(CACHE_KEY);
+            const cacheData = JSON.parse(cached);
+            
+            cacheData.products.forEach(productData => {
+              createProductElement(productData);
+              allProducts.push({
+                id: productData.variantId,
+                title: productData.title,
+                price: productData.price,
+                handle: productData.handle,
+                tags: productData.tags,
+                image: productData.image,
+                url: productData.url
+              });
+            });
+            
+            window.allSearchProducts = allProducts;
+            window.dispatchEvent(new CustomEvent('productsLoaded', { 
+              detail: { count: cacheData.products.length, fromCache: true } 
+            }));
+            
+            return cacheData.products.length;
+          } catch (error) {
+            return 0;
+          }
+        }
+        
+        // Function to create product DOM element
+        function createProductElement(productData) {
+          const productDiv = document.createElement('div');
+          productDiv.className = 'all_product-data';
+          
+          productDiv.setAttribute('data-product-title', productData.title || '');
+          productDiv.setAttribute('data-product-item-id', productData.variantId || '');
+          productDiv.setAttribute('data-weight', productData.weight || '');
+          productDiv.setAttribute('data-amount', productData.amount || '4');
+          productDiv.setAttribute('data-price', productData.priceFormatted || 'N/A');
+          productDiv.setAttribute('data-image', productData.image || '');
+          productDiv.setAttribute('data-url', productData.url || '');
+          productDiv.setAttribute('data-tag', productData.tagsString || '');
+          
+          container.appendChild(productDiv);
+        }
+        
+        // Function to save products to cache
+        function saveToCache(products) {
+          try {
+            const cacheData = {
+              version: CACHE_VERSION,
+              timestamp: Date.now(),
+              products: products
+            };
+            
+            localStorage.setItem(CACHE_KEY, JSON.stringify(cacheData));
+          } catch (error) {
+            // Handle quota exceeded or other localStorage errors
+          }
+        }
+        
+        // Function to load all products using products.json API
+        async function loadFromAPI() {
+          let page = 1;
+          let totalLoaded = 0;
+          let productsToCache = [];
+          
+          try {
+            while (true) {
+              const response = await fetch(`/products.json?limit=250&page=${page}`);
+              const data = await response.json();
+              
+              if (!data.products || data.products.length === 0) {
+                break;
+              }
+              
+              // Process each product
+              data.products.forEach(product => {
+                // Filter out unwanted products
+                const productType = product.product_type;
+                if (productType === "Packing Materials" || productType === "Printed cards") {
+                  return;
+                }
+                
+                const firstVariant = product.variants[0];
+                if (!firstVariant) return;
+                
+                // Prepare product data
+                const productData = {
+                  title: product.title || '',
+                  variantId: firstVariant.id || '',
+                  weight: firstVariant.weight || '',
+                  amount: product.metafields?.custom?.amount || '4',
+                  price: firstVariant.price,
+                  priceFormatted: firstVariant.price ? `${parseFloat(firstVariant.price).toFixed(2)} Kr` : 'N/A',
+                  image: (product.images && product.images[0] && product.images[0].src) ? 
+                    product.images[0].src.replace(/\.(jpg|jpeg|png|gif|webp)(\?.*)?$/i, '_100x100.$1$2') : '',
+                  url: `/products/${product.handle}`,
+                  handle: product.handle,
+                  tags: product.tags,
+                  tagsString: (product.tags && Array.isArray(product.tags)) ? product.tags.join(',') : ''
+                };
+                
+                // Create DOM element
+                createProductElement(productData);
+                
+                // Store for caching
+                productsToCache.push(productData);
+                
+                // Store in global array
+                allProducts.push({
+                  id: firstVariant.id,
+                  title: product.title,
+                  price: firstVariant.price,
+                  handle: product.handle,
+                  tags: product.tags,
+                  image: productData.image,
+                  url: productData.url
+                });
+                
+                totalLoaded++;
+              });
+              
+              if (data.products.length < 250) break;
+              page++;
+              if (page > 50) break;
+            }
+            
+            // Cache the results
+            saveToCache(productsToCache);
+            
+            window.allSearchProducts = allProducts;
+            window.dispatchEvent(new CustomEvent('productsLoaded', { 
+              detail: { count: totalLoaded, fromCache: false } 
+            }));
+            
+          } catch (error) {
+            // Silent error handling
+          }
+        }
+        
+        // Main loading logic
+        async function loadProducts() {
+          if (isCacheValid()) {
+            // Load from cache instantly
+            loadFromCache();
+          } else {
+            // Load from API and cache
+            await loadFromAPI();
+          }
+        }
+        
+        // Start loading products
+        loadProducts();
+        
+        // Add method to clear cache (for debugging/admin)
+        window.clearProductCache = function() {
+          localStorage.removeItem(CACHE_KEY);
+        };
+      });
+    </script>
+    
+
+    
+    <div id="PageContainer">
+      <div class="transition-body">
+        {%- if template.name == 'index' -%}
+          {%- section 'v3_video' -%}
+        {%- endif -%}
+        {%- section 'header' -%}
+        {% if collection.title == "Bland Selv Slik" or product.title == "bland-selv-slik" %}
+          <main class="main-content" id="MainContent">
+            <div class="flex">
+              <div class="filter-holder">
+                <section class="bland-selv-slik__sticky__left">
+                  <div class="min767">
+                    <div class="filters-fixed">
+                      <div class="filters">
+                        <div class="filter-search cursor-pointer" data-filter-button>
+                          <span class="rounded mr-[6px]">{%- render 'icon' with 'search' -%}</span>
+                        </div>
+                        <div class="filter-category cursor-pointer" data-filter-button>
+                          <span class="rounded mr-[6px]">{%- render 'icon' with 'filter' -%}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <div class="products-holder" style="width: 100%;">
+                {{ content_for_layout }}
+              </div>
+            </div>
+
+          </main>
+        {% else %}
+          <main class="main-content cus_giftflow" id="MainContent">
+            {{ content_for_layout }}
+          </main>
+        {% endif %}
+
+
+        {%- section 'footer-promotions' -%}
+        {%- section 'footer' -%}
+
+      </div>
+    </div>
+
+    {%- section 'newsletter-popup' -%}
+
+    <div class="hide">
+      <button
+        data-id="prevArrowTemplate"
+        class="slick-prev"
+        aria-label="{{ 'general.pagination.previous' | t }}"
+        type="button">
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          role="presentation"
+          class="icon icon-chevron-left"
+          viewBox="0 0 284.49 498.98"><path d="M249.49 0a35 35 0 0 1 24.75 59.75L84.49 249.49l189.75 189.74a35.002 35.002 0 1 1-49.5 49.5L10.25 274.24a35 35 0 0 1 0-49.5L224.74 10.25A34.89 34.89 0 0 1 249.49 0z" /></svg>
+        <span class="icon__fallback-text">{{ 'general.pagination.previous' | t }}</span>
+      </button>
+      <button
+        data-id="nextArrowTemplate"
+        class="slick-next"
+        aria-label="{{ 'general.pagination.next' | t }}"
+        type="button">
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          role="presentation"
+          class="icon icon-chevron-right"
+          viewBox="0 0 284.49 498.98"><path d="M35 498.98a35 35 0 0 1-24.75-59.75l189.74-189.74L10.25 59.75a35.002 35.002 0 0 1 49.5-49.5l214.49 214.49a35 35 0 0 1 0 49.5L59.75 488.73A34.89 34.89 0 0 1 35 498.98z" /></svg>
+        <span class="icon__fallback-text">{{ 'general.pagination.next' | t }}</span>
+      </button>
+    </div>
+    <div class="body_overlay"></div>
+    {%- liquid
+      render 'video-modal'
+      render 'photoswipe-template'
+    -%}
+    {%- render 'cart-drawer-ajax' -%}
+    {%- render 'gtm-dataLayer' -%}
+
+    {% render 'klaviyo-add-to-cart' %}
+
+
+    <script>
+      
+        window.addEventListener('scroll', function() {
+          var productDetail = document.getElementById('productDetail');
+          var windowHeight = 0; // Height of the viewport
+          var twentyPercent = windowHeight * 0; // 20% of the viewport height
+      
+          if(productDetail){
+              if (window.scrollY >= twentyPercent) {
+                  productDetail.classList.add('sticky');
+              } else {
+                  productDetail.classList.remove('sticky');
+              }
+          }
+        });
+      
+        $(document).ready(function() {
+            $('[data-submit-button]').click(function() {
+                $('html').addClass('drawer_locked2');
+            });
+        });
+
+
+      // remove candybag/giftbag from localstorage if customer move to others page from giftflow
+      document.addEventListener('DOMContentLoaded', function () {
+        // Add event listener to all elements with the .menu_gift class
+        document.querySelectorAll('.menu_🎁-mix-din-egen-slikgave-gaveide-slikekspressen').forEach(function (menuGift) {
+          menuGift.addEventListener('click', function () {
+            // Remove the candybag and giftbag keys from local storage
+            localStorage.removeItem('candybag');
+            localStorage.removeItem('giftbag');
+            console.log('All values from candybag/giftbag localStorage have been removed.');
+          });
+        });
+      });
+      $(document).on("click", "[data-result-item]", function () {
+        localStorage.removeItem("candybag");
+        localStorage.removeItem("giftbag");
+      });
+
+    </script>
+ <!-- jQuery (required for Slick Slider) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Slick Slider JS -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+<script>
+  // Dynamically load jQuery
+  var jq = document.createElement('script');
+  jq.src = "https://code.jquery.com/jquery-3.6.4.min.js";
+  jq.onload = function() {
+    // Once jQuery is loaded, load Slick Slider
+    var slickScript = document.createElement('script');
+    slickScript.src = "https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js";
+    slickScript.onload = function() {
+      // Initialize the Slick Slider
+      $('.product-grid').slick({
+        slidesToShow: 3,
+        slidesToScroll: 1,
+        autoplay: false,
+        infinite: false,
+        arrows: false,
+        dots: false,
+        accessibility: false,
+        responsive: [
+          {
+            breakpoint: 1080,
+            settings: {
+              slidesToShow: 2,
+              slidesToScroll: 1,
+              infinite: true,
+              dots: true
+            }
+          },
+          {
+            breakpoint: 600,
+            settings: {
+              slidesToShow: 1,
+              slidesToScroll: 1,
+              autoplay: true,
+              infinite: true,
+              dots: true
+            }
+          }
+        ]
+      });
+
+      $('.productgrid_col4').slick({
+        slidesToShow: 4,
+        slidesToScroll: 1,
+        autoplay: false,
+        infinite: false,
+        arrows: false,
+        dots: false,
+        accessibility: false,
+        responsive: [
+          {
+            breakpoint: 1080,
+            settings: {
+              slidesToShow: 2,
+              slidesToScroll: 1,
+              infinite: true,
+              dots: true
+            }
+          },
+          {
+            breakpoint: 600,
+            settings: {
+              slidesToShow: 1,
+              slidesToScroll: 1,
+              autoplay: true,
+              infinite: true,
+              dots: true
+            }
+          }
+        ]
+      });
+
+      if ($(window).width() < 600) {
+        $('.productGrid_v2').slick({
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          autoplay: true,
+          infinite: true,
+          dots: true,
+          accessibility: false,
+          arrows: false
+        });
+      } else if ($(window).width() >= 601 && $(window).width() <= 991) {
+        $('.productGrid_v2').slick({
+          slidesToShow: 2,
+          slidesToScroll: 1,
+          autoplay: false,
+          infinite: true,
+          dots: true,
+          accessibility: false,
+          arrows: false
+        });
+      }
+
+
+    };
+    document.head.appendChild(slickScript);
+  };
+  document.head.appendChild(jq);
+
+// zoom off for ios device
+document.addEventListener('touchmove', function (event) {
+  if (event.scale !== 1) { event.preventDefault(); }
+}, false);
+document.addEventListener("dblclick", function (e) {
+  e.preventDefault();
+});
+
+
+</script>
+  </body>
+</html>

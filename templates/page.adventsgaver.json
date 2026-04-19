@@ -1,0 +1,294 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "template-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "1643527456edccbab0": {
+      "type": "b2b-landing-top",
+      "blocks": {
+        "1643527456333ab9a9-0": {
+          "type": "collection",
+          "settings": {
+            "headline": "Forkæl en du holder af med en Slikgave",
+            "content": "Send en velsmagende gave og få din personlige hilsen skrevet personligt og sendt gratis med."
+          }
+        },
+        "155c3788-4d0f-4743-8324-a1149f3a53b4": {
+          "type": "collection",
+          "settings": {
+            "headline": "Slikgaver til fest, fødselsdag, \"Bare fordi\" og meget mere.",
+            "content": "Gaven alle kan lide, og som bringer smil på læberne."
+          }
+        },
+        "0a4bd21b-77d9-46e5-8ab7-9e4c40cfbcea": {
+          "type": "collection",
+          "settings": {
+            "headline": "Giv et gavekort",
+            "content": "Er det svært at vælge? Så lad os sende et gavekort til dem du ønsker."
+          }
+        }
+      },
+      "block_order": [
+        "1643527456333ab9a9-0",
+        "155c3788-4d0f-4743-8324-a1149f3a53b4",
+        "0a4bd21b-77d9-46e5-8ab7-9e4c40cfbcea"
+      ],
+      "disabled": true,
+      "settings": {
+        "topHeadline": "Forkæl en du holder af",
+        "headline": "<p><strong>Slikgaver til alle</strong></p>",
+        "content": "<p>Uanset om du skal bruge <strong>en festlig Champagneflaske </strong>med personligt klistermærke,<strong> slikposer</strong>, eller vores fine <strong>Hjerteæske</strong>, så kig her.</p>",
+        "content-small": "",
+        "button-text": "Se Hjerteæske",
+        "button-url": "shopify://products/kopi-af-mors-dag-hjerteaeske-med-bland-selv-slik",
+        "image": "shopify://shop_images/slikdaase.png"
+      }
+    },
+    "1643527667b6903490": {
+      "type": "b2b-landing-call-to-actions",
+      "blocks": {
+        "a0785ed3-80c9-404e-b921-218e59b97b72": {
+          "type": "collection",
+          "settings": {
+            "mageLeft": true,
+            "smallSection": true,
+            "fullWidth": false,
+            "topHeadline": "Fyldt med lækkert bland selv slik",
+            "headline": "<p>Festlig Champagneflaske</p>",
+            "content": "<p>Giv en anderledes og velsmagende gave til en du holder af. <strong>Wuhuu du er den bedste</strong>, Tak for indsatsen, eller en af vores andre 10 forskellige klistermærker gør champagneflasken <strong>personlig til dig</strong> og giver helt sikkert et smil på læben.</p>",
+            "content-small": "",
+            "button-text": "køb champagneflaske her",
+            "buttonUrl": "shopify://products/champagneflaske",
+            "image": "shopify://shop_images/Valentinesgave_med_slik.png"
+          }
+        },
+        "5a649a9c-4453-4bf0-81f0-756c5f48360b": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "mageLeft": true,
+            "smallSection": true,
+            "fullWidth": false,
+            "topHeadline": "Nemt og lækkert",
+            "headline": "<p>Færdigblandet slikpose</p>",
+            "content": "<p>Vi har pakket for dig, så de bare skal deles ud. Nemmere bliver det ikke.<br/>Vi har <strong>udvalgt nogle af vores favoritter</strong> blandt vores bland selv slik og pakket dem for dig i fine slikposer, perfekt til fx <strong>fødselsdag og fest.</strong></p>",
+            "content-small": "",
+            "button-text": "Bestil slikposer her",
+            "buttonUrl": "",
+            "image": "shopify://shop_images/Image_from_iOS_14__clipped_rev_4.png"
+          }
+        },
+        "bc9ec26d-51d0-4687-b173-77b453b61ea6": {
+          "type": "collection",
+          "settings": {
+            "mageLeft": false,
+            "smallSection": false,
+            "fullWidth": false,
+            "topHeadline": "Sødeste gave der vil glæde alle",
+            "headline": "<p>Hjerteæske propfyldt med lækkert frisk slik</p>",
+            "content": "<p><strong>Forkæl en du holder af</strong> med vores flotte Hjerteæske. Enten med dit <strong>eget slikmix eller vores favoritmix</strong>, som sikre at der er noget til enhver sliksmag.</p>",
+            "content-small": "",
+            "button-text": "Køb Hjerteæsken her",
+            "buttonUrl": "shopify://products/hjertekasse-med-bland-selv-slik",
+            "image": "shopify://shop_images/slikdaase.png"
+          }
+        }
+      },
+      "block_order": [
+        "a0785ed3-80c9-404e-b921-218e59b97b72",
+        "5a649a9c-4453-4bf0-81f0-756c5f48360b",
+        "bc9ec26d-51d0-4687-b173-77b453b61ea6"
+      ],
+      "disabled": true,
+      "settings": {}
+    },
+    "2022_text_left_right_ANAaeJ": {
+      "type": "2022-textLeftRight",
+      "blocks": {
+        "collection_bXQKjE": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "En sød og kærlig gave, der gør advent ekstra hyggelig",
+            "headline": "Årets lækreste adventsgave 🎁",
+            "content": "<p>Gør adventssøndagen ekstra hyggelig med en gave, der både ser smuk ud og smager endnu bedre. Vores hjerteæske er den perfekte måde at bringe lidt ekstra varme ind i december – en sød, personlig adventsgave, der rammer plet hos både børn og voksne.<br/><br/>Du kan selv fylde hjerteæsken med favoritslik, eller vælge en med vores færdige mix, hvor vi har samlet de mest populære varianter for dig. Uanset hvad du vælger, får du en adventsgave, der skaber smil, hygge og ægte glæde i hele december. ✨❤️<br/><br/>❤️ <strong>Fyldt med lækker Bland Selv Slik</strong><br/>❤️ En adventsgave alle bliver glade for<br/>❤️ Personlig og nem at tilpasse<br/><br/>👉 Skal adventsgaven være lidt ekstra hyggelig i år?</p>",
+            "button_text": "Mix din egen hjerteæske",
+            "button_destination": "https://www.slikekspressen.dk/collections/mix-din-egen-slikgave",
+            "button_text2": "Hjerteæsker med slikmix",
+            "button_destination2": "shopify://collections/hjerteaesker-med-slikmix",
+            "image": "shopify://shop_images/Generated_Image_November_19_2025_-_11_59AM.png",
+            "imageOnLeft": true,
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        }
+      },
+      "block_order": [
+        "collection_bXQKjE"
+      ],
+      "name": "Hjerteæske - Adventsgave 2022 - text left right",
+      "settings": {
+        "add_image_divider": false,
+        "page_header": "Hvem skal forkæles på søndag? ❤️✨",
+        "page_header_as_h1": "",
+        "bgcolor": "",
+        "margintop": 50,
+        "marginbottom": 0
+      }
+    },
+    "2022_text_left_right_TViehh": {
+      "type": "2022-textLeftRight",
+      "blocks": {
+        "collection_99B7Ex": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "En festlig og elegant gave fyldt med julehygge",
+            "headline": "Adventsgave Champagneflaske 🍾",
+            "content": "<p>Gør advent ekstra festlig med en champagneflaske fyldt med lækker Bland Selv Slik! Når du vil overraske én, der fortjener lidt ekstra decemberhygge, er denne smukke gaveflaske et oplagt valg. Den skaber smil, glæde og julestemning fra første øjekast – og er en adventsgave, der imponerer både børn og voksne.</p><p><strong>🍾 Elegant adventsgave, der passer til alle<br/></strong>🍾 Skaber ægte decemberhygge og glæde<br/>🍾 Fyldt med lækkert indhold – perfekt til alle søndage<br/><br/>Vælg selv favoritslikket og fyld flasken med farverigt Bland Selv Slik – eller gør det nemt med ét af vores udvalgte slikblandinger. Uanset hvad, bliver adventsgaven både smuk, personlig og uimodståeligt lækker ✨</p>",
+            "button_text": "Mix din egen flaske",
+            "button_destination": "https://www.slikekspressen.dk/collections/mix-din-egen-slikgave",
+            "button_text2": "flasker med slikmix",
+            "button_destination2": "shopify://collections/champagneflasker-med-slikmix",
+            "image": "shopify://shop_images/Gaver_-_julebillede_2.png",
+            "imageOnLeft": false,
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        }
+      },
+      "block_order": [
+        "collection_99B7Ex"
+      ],
+      "name": "Champagneflaske - Adventsgave 2022 - text left right",
+      "settings": {
+        "add_image_divider": false,
+        "page_header": "",
+        "page_header_as_h1": "",
+        "bgcolor": "",
+        "margintop": 0,
+        "marginbottom": 0
+      }
+    },
+    "2022_text_left_right_f9bHrW": {
+      "type": "2022-textLeftRight",
+      "blocks": {
+        "collection_6mw9WB": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "Gør adventssøndag ekstra hyggelig",
+            "headline": "…klar til at sprede adventsglæde? ❤️",
+            "content": "<p>Uanset om du vil overraske én, du holder af, eller gøre hele familien glad, finder du den perfekte adventsgave her hos os. Vores hjerteæsker, champagneflasker og julede slikmix er skabt til at give store smil og små øjeblikke af magi i en travl december.✨<br/><br/>Alle adventsgaver kan fyldes med lækkert Bland Selv Slik – så hver søndag bliver lidt sødere ✨<br/><br/>Klar til at forkæle på søndag?</p><p>Skab den hyggeligste adventstradition og bestil jeres adventsgave allerede i dag 🕯️❤️✨<br/></p>",
+            "button_text": "Mix din adventsgave nu",
+            "button_destination": "https://www.slikekspressen.dk/collections/mix-din-egen-slikgave",
+            "button_text2": "Adventsgaver med slikmix",
+            "button_destination2": "shopify://collections/adventsgaver-med-slikmix",
+            "image": "shopify://shop_images/Gaver_-_julebillede_3.png",
+            "imageOnLeft": true,
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        }
+      },
+      "block_order": [
+        "collection_6mw9WB"
+      ],
+      "name": "Mandelgaver 2022 - text left right",
+      "settings": {
+        "add_image_divider": false,
+        "page_header": "",
+        "page_header_as_h1": "",
+        "bgcolor": "",
+        "margintop": 0,
+        "marginbottom": 0
+      }
+    },
+    "2022_full_col_CMTnRN": {
+      "type": "2022-fullCol",
+      "name": "2022 - full section",
+      "settings": {
+        "small-headline": "",
+        "headline": "Ofte stillede spørgsmål om adventsgaver 🎁",
+        "content": "<h2></h2><p><strong>Hvad er en adventsgave?</strong><br/>En adventsgave er en lille gave, der gives hver af de fire adventssøndage i december. Det skaber ekstra hygge og gør december endnu mere magisk for både børn og voksne.</p><p><strong>Hvornår gives adventsgaven?</strong><br/>Den gives traditionelt om morgenen eller om eftermiddagen på hver søndag i advent – men du bestemmer helt selv, hvornår det passer ind i jeres decemberhygge.</p><p><strong>Hvilken adventsgave skal jeg vælge?</strong><br/>Det kommer an på modtageren!<br/>Vil du have noget kærligt og personligt → <strong>Hjerteæske<br/></strong>Vil du have noget elegant og julet → <strong>Champagneflaske </strong><br/>Alle kan fyldes med <strong>Bland Selv Slik</strong>, så du får en ekstra lækker december-gave 🎅✨</p><p><strong>Kan jeg selv vælge slik til adventsgaven?</strong><br/>Ja! Du kan frit blande din egen adventsgave med præcis det slik, modtageren elsker – eller vælge en af vores populære slikblandinger.</p><p><strong>Hvornår skal jeg bestille for levering inden advent?</strong><br/>Vi anbefaler at bestille senest <strong>3–4 hverdage</strong> før adventssøndag, da pakkeposten har travlt ekstra travlt i december. Jo tidligere du bestiller, jo mere sikker er du på, at gaven når frem i tide 🎄📦</p><p><strong>Kan adventsgaverne bruges som pakkekalendergaver eller værtindegaver? </strong><br/>Ja! Alle vores gaveprodukter passer perfekt til både <strong>advent, pakkekalendere, værtindegaver</strong> og små overraskelser gennem hele december.</p>",
+        "button_text": "",
+        "button_destination": ""
+      }
+    },
+    "166290812500d3fec5": {
+      "type": "2022-3col-section",
+      "blocks": {
+        "1662908125db64622c-0": {
+          "type": "collection",
+          "settings": {
+            "headline": "Hjerteæsken",
+            "content": "Her kan du se og købe vores flotte hjerteæske fyldt med bland selv slik.",
+            "button_text": "Køb her",
+            "button_destination": "shopify://products/hjertekasse-med-bland-selv-slik"
+          }
+        },
+        "25139766-cacf-4baf-a37d-e733e32e15ee": {
+          "type": "collection",
+          "settings": {
+            "headline": "Champagneflaskerne",
+            "content": "Du kan selv vælge label til denne flotte flaske fyldt med Bland Selv Slik",
+            "button_text": "Køb her",
+            "button_destination": "shopify://products/champagneflaske"
+          }
+        },
+        "d64ab648-5f26-4df2-b647-341c224da781": {
+          "type": "collection",
+          "settings": {
+            "headline": "Kontakt os",
+            "content": "Vi sidder klar til at hjælpe dig med det du mangler. Skriv til os igennem Messenger, så hjælper vi dig hurtigt",
+            "button_text": "Skriv på Messenger",
+            "button_destination": "https://m.me/101797448678348?ref=w15199615"
+          }
+        }
+      },
+      "block_order": [
+        "1662908125db64622c-0",
+        "25139766-cacf-4baf-a37d-e733e32e15ee",
+        "d64ab648-5f26-4df2-b647-341c224da781"
+      ],
+      "disabled": true,
+      "settings": {
+        "showBackground": false,
+        "bigPadding": true,
+        "block_height": 190
+      }
+    },
+    "1662910935ad22b671": {
+      "type": "2022-socialLinks",
+      "settings": {
+        "headline_social": "Følg SlikEkspressen:",
+        "headline_newsletter": "Nyhedsbrev",
+        "content_newsletter": "Hold dig opdateret om rabatter, nye produkter.",
+        "button_text_newsletter": "Tilmeld",
+        "button_destination_newsletter": "https://m.me/101797448678348?ref=w15249610"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1643527456edccbab0",
+    "1643527667b6903490",
+    "2022_text_left_right_ANAaeJ",
+    "2022_text_left_right_TViehh",
+    "2022_text_left_right_f9bHrW",
+    "2022_full_col_CMTnRN",
+    "166290812500d3fec5",
+    "1662910935ad22b671"
+  ]
+}

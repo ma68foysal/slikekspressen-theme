@@ -1,0 +1,54 @@
+<!-- Product Block: Label Input -->
+<div class="product-label-block">
+  <label for="custom-label-input">Which text do you want on the label?</label>
+  <input type="text" id="custom-label-input" placeholder="Write your label" />
+</div>
+<script>
+  // Listen for input changes in the text field
+  document.getElementById('custom-label-input').addEventListener('input', function (event) {
+    // Set the value of the hidden input to match the text input
+    document.getElementById('customLabel').value = event.target.value;
+  });
+</script>
+<style>
+  .product-label-block {
+    font-family: Arial, sans-serif;
+    margin: 20px 0;
+  }
+
+  .product-label-block label {
+    display: block;
+    font-size: 20px;
+    color: #000;
+    margin-bottom: 10px;
+    font-weight: 600;
+    padding-bottom: 0;
+  }
+
+  .product-label-block input {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 15px;
+    font-size: 1rem;
+    border: 2px solid #f5c542; /* Light orange border */
+    border-radius: 8px; /* Rounded corners */
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  .product-label-block input::placeholder {
+    color: #bbb; /* Light gray placeholder text */
+  }
+
+  .product-label-block input:focus {
+    border-color: #f5a623; /* Slightly darker orange on focus */
+  }
+  @media only screen and (max-width: 767px){
+  .product-label-block {
+    padding: 0 16px;
+}
+  .product-label-block input {
+    width: 92% !important;
+}  
+  }
+</style>

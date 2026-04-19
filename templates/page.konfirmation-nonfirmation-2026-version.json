@@ -1,0 +1,354 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "left-right": {
+      "type": "2022-textLeftRight",
+      "blocks": {
+        "block-4": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "Gør konfirmation eller nonfirmation lidt sødere",
+            "headline": "Søde gaveidéer til en stor dag",
+            "content": "<p>Konfirmation og nonfirmation er store mærkedage, hvor familie og venner samles for at fejre et ungt menneske. Mange vælger klassiske gaver som penge eller smykker – men en sjov og anderledes gave kan gøre dagen endnu mere mindeværdig.</p><p>Hos SlikEkspressen finder du festlige gaveidéer med slik, der passer perfekt til den store dag. Her kan du vælge mellem kreative gaveæsker og champagneflasker fyldt med lækkert Bland Selv Slik, som skaber smil på gavebordet og fungerer perfekt som supplement til en pengegave.</p>",
+            "button_text": "Se populære gaver",
+            "button_destination": "shopify://collections/konfirmation-nonfirmation-2025",
+            "button_text2": "Mix din egen slikgave",
+            "button_destination2": "https://www.slikekspressen.dk/collections/mix-din-egen-slikgave",
+            "image": "shopify://shop_images/tillykke-med-konfirmationen-og-nonfirmationen-champagneflaske-med-slik.png",
+            "imageOnLeft": false,
+            "paddingtop": 20,
+            "paddingbottom": 20,
+            "columngap": 60
+          }
+        },
+        "collection_4jN9ef": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "Et WOW-øjeblik der varer ved længe",
+            "headline": "Explosion Box Gaveæske – en overraskelse der imponerer 🎁",
+            "content": "<p>Leder du efter en gave til konfirmation eller nonfirmation, der virkelig skiller sig ud på gavebordet? En Explosion Box er en sjov og anderledes gave, der overrasker allerede i det øjeblik låget løftes. Når æsken åbnes, folder den sig ud og afslører en farverig overraskelse fyldt med lækkert slik.</p><p>Explosion Box er blevet et populært valg blandt dem, der leder efter <strong>gaver til konfirmation og nonfirmation</strong>, fordi den både er dekorativ og fuld af søde favoritter. Den skaber et lille wow-øjeblik, når den åbnes, og bliver hurtigt et samtaleemne blandt gæsterne.<br/><br/>Mange vælger en Explosion Box som <strong>supplement til en pengegave til konfirmation eller nonfirmation</strong>. På den måde får overraskelsen et mere personligt præg og giver samtidig en sjov og smagfuld oplevelse, når æsken åbnes.</p>",
+            "button_text": "Byg din egen Explosion Box",
+            "button_destination": "https://www.slikekspressen.dk/products/explosion-box",
+            "button_text2": "Se vores mest solgte Explosion Box",
+            "button_destination2": "shopify://products/explosion-box-gaveaeske-favorit",
+            "image": "shopify://shop_images/konfirmation-nonfirmation-explosion-box-gaveaeske-slik-slikekspressen.png",
+            "imageOnLeft": true,
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        },
+        "collection_kBtjPi": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "Et smil på gavebordet",
+            "headline": "Champagneflaske med slik – en festlig overraskelse 🍾",
+            "content": "<p>Vil du overraske konfirmanden eller nonfirmanden med noget lidt anderledes? Vores champagneflasker fyldt med lækkert Bland Selv Slik ligner en ægte champagneflaske, men gemmer på en farverig og sød overraskelse indeni.</p><p>De er blevet et populært valg blandt dem, der leder efter <strong>gaver til konfirmation og nonfirmation</strong>, fordi de både ser festlige ud og skaber smil, når de pakkes op. Flaskerne passer perfekt på gavebordet og fungerer både som hovedgave eller som supplement til en pengegave.</p><p>Med tekster som <strong>Tillykke</strong>, <strong>Du gjorde det – tillykke</strong> eller <strong>Godt gået</strong> bliver flasken en personlig og sjov måde at markere den store dag på.</p>",
+            "button_text": "Se alle champagneflasker",
+            "button_destination": "shopify://products/champagneflaske-med-bland-selv-slik-perfekt-gave",
+            "button_text2": "Mix din egen champagneflaske",
+            "button_destination2": "https://www.slikekspressen.dk/collections/mix-din-egen-slikgave",
+            "image": "shopify://shop_images/Produktbilleder_16.png",
+            "imageOnLeft": false,
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        },
+        "collection_kMz9qG": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "Den kærlige gaver, der siger det hele",
+            "headline": "Hjerteæske med slik – en sød og personlig overraskelse 💜",
+            "content": "<p>Vil du give noget til konfirmation eller nonfirmation, der føles lidt mere personligt? En hjerteæske fyldt med lækkert slik er en sød overraskelse, der både ser flot ud på gavebordet og skaber smil, når den åbnes.</p><p>Den elegante æske kombinerer et smukt design med masser af lækkert Bland Selv Slik. Derfor er den et populært valg blandt dem, der leder efter <strong>gaver til konfirmation eller nonfirmation</strong>, som samtidig føles lidt mere personlige.</p><p>Mange vælger også en hjerteæske som <strong>supplement til en pengegave</strong>, så gaven får et ekstra element af hygge og omtanke.</p>",
+            "button_text": "Se alle hjerteæsker",
+            "button_destination": "shopify://collections/valentins-hjerteaesker-kopi",
+            "button_text2": "Mix din egen hjerteæske",
+            "button_destination2": "https://www.slikekspressen.dk/collections/mix-din-egen-slikgave",
+            "image": "shopify://shop_images/Produktbilleder_18.png",
+            "imageOnLeft": true,
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        },
+        "collection_3keVWJ": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "Tilføj en personlig hilsen til gaven",
+            "headline": "Personlige kort til konfirmation og nonfirmation",
+            "content": "<p>Et kort med en personlig hilsen gør gaven endnu mere betydningsfuld. Med et par ord fra dig bliver gaven ikke bare en overraskelse – den bliver også et minde, der kan gemmes længe efter den store dag.</p><p>Når du bestiller en gave hos SlikEkspressen, kan du <strong>nemt tilvælge et kort og skrive din egen hilsen.</strong> Det gør det let at give en gennemført gave, hvor både indhold og hilsen passer perfekt sammen.</p><p>Uanset om du skriver et par kærlige ord, en sjov bemærkning eller et godt råd til fremtiden, er et kort den lille detalje, der gør gaven endnu mere særlig.<br/></p><p><strong>Kort kan tilvælges til alle gaver.</strong></p>",
+            "button_text": "",
+            "button_destination": "",
+            "button_text2": "",
+            "button_destination2": "",
+            "image": "shopify://shop_images/Produktbilleder_19.png",
+            "imageOnLeft": false,
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        }
+      },
+      "block_order": [
+        "block-4",
+        "collection_4jN9ef",
+        "collection_kBtjPi",
+        "collection_kMz9qG",
+        "collection_3keVWJ"
+      ],
+      "settings": {
+        "add_image_divider": false,
+        "page_header": "",
+        "page_header_as_h1": "Gaver til konfirmation og nonfirmation 🎉",
+        "bgcolor": "",
+        "margintop": 30,
+        "marginbottom": 20
+      }
+    },
+    "product_slider_dtWMJp": {
+      "type": "product-slider",
+      "disabled": true,
+      "name": "product-slider",
+      "settings": {
+        "title": "Se ALLE vores sjove og anderledes gaver",
+        "text1": "Her kan du finde lige den slikgave der er den rigtige til din mor",
+        "text2": "Alle gaver kan købes med personligt kort og sendes direkte til din mor",
+        "products": "valentinsgaver"
+      }
+    },
+    "product_slider_B8Dw4L": {
+      "type": "product-slider",
+      "disabled": true,
+      "name": "product-slider",
+      "settings": {
+        "title": "Se ALLE vores sjove og anderledes gaver",
+        "text1": "Her kan du finde lige den slikgave der er den rigtige til din mor",
+        "text2": "Alle gaver kan købes med personligt kort og sendes direkte til din mor",
+        "products": "konfirmation-nonfirmation-2026"
+      }
+    },
+    "2022_text_left_right_kEptex": {
+      "type": "2022-textLeftRight",
+      "blocks": {
+        "collection_PMRQtE": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "Explosion Box fyldt med wow-effekt",
+            "headline": "Gave til verdens bedste mor 💜",
+            "content": "<p>At finde den rette <strong>gave til verdens bedste mor</strong> handler ikke kun om selve gaven – det handler om budskabet bag. Mors dag er den perfekte anledning til at vise taknemmelighed og kærlighed med en personlig og gennemtænkt overraskelse. En <strong>mors dags gave</strong> må gerne være både smuk at se på og dejlig at modtage, og netop derfor er slikgaver med personlige budskaber blevet et populært valg.</p><p>Hos SlikEkspressen har vi gjort det nemt at finde en gave til mor, der både føles eksklusiv og hjertelig. Vores elegante champagneflasker med teksten <strong>Verdens Bedste Mor</strong> er fyldt med farverigt Bland Selv Slik og skaber en kombination af humor, varme og forkælelse. Det er en gave, der skiller sig ud fra klassiske blomster og chokolade, fordi den både er personlig og mindeværdig.</p><p>En gave til mors dag skal gerne ramme følelsen af “du betyder noget særligt”. Derfor vælger mange en gave, der kan stå fremme, skabe smil og samtidig byde på små søde øjeblikke undervejs. Vores hjerteæsker og champagneflasker er designet til netop det formål – at gøre mors dag ekstra sød og personlig.</p><p>Uanset om du leder efter en <strong>mors dags gave</strong>, en fødselsdagsgave eller bare vil overraske hende spontant, er en gave til verdens bedste mor en sikker måde at vise, hvor meget hun betyder.</p>",
+            "button_text": "Se explosion box",
+            "button_destination": "shopify://products/explosion-box",
+            "button_text2": "",
+            "button_destination2": "",
+            "imageOnLeft": true,
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        }
+      },
+      "block_order": [
+        "collection_PMRQtE"
+      ],
+      "disabled": true,
+      "settings": {
+        "add_image_divider": false,
+        "page_header": "",
+        "page_header_as_h1": "",
+        "bgcolor": "",
+        "margintop": 0,
+        "marginbottom": 20
+      }
+    },
+    "2025_featured_product_3col_g3ArpH": {
+      "type": "2025-featured-product-3col",
+      "disabled": true,
+      "name": "Featured-product-3-col",
+      "settings": {
+        "add_image_divider": false,
+        "heading": "Flere Champagneflasker med hilsner til Mor ❤️",
+        "cardcolor": "#d3b5d1",
+        "fromtext": "From",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mb_padding_top": 20,
+        "mb_padding_bottom": 20,
+        "product_1_product": "i-love-you-champagneflaske",
+        "product_1_custom_title": true,
+        "product_1_custom_text": "Sig I LOVE YOU ❤️",
+        "product_1_custom_price": false,
+        "product_1_custom_image": false,
+        "product_2_product": "tak-champagneflaske",
+        "product_2_custom_title": true,
+        "product_2_custom_text": "Send et TAK 💛",
+        "product_2_custom_price": false,
+        "product_2_custom_image": false,
+        "product_3_product": "wuuhuu-du-er-den-bedste-champagneflaske",
+        "product_3_custom_title": true,
+        "product_3_custom_text": "Hyld hende 💜",
+        "product_3_custom_price": false,
+        "product_3_custom_image": false,
+        "product_3_image": "shopify://shop_images/Luksus_Chokolade_4.png"
+      }
+    },
+    "2025_featured_product_3col_xkKVxD": {
+      "type": "2025-featured-product-3col",
+      "disabled": true,
+      "name": "Featured-product-3-col",
+      "settings": {
+        "add_image_divider": false,
+        "heading": "Flere hjerteæsker til Mor – søde og klar til at glæde 💖",
+        "cardcolor": "#d3b5d1",
+        "fromtext": "From",
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "mb_padding_top": 20,
+        "mb_padding_bottom": 20,
+        "product_1_product": "hjerteaeske-med-chokolade-mix",
+        "product_1_custom_title": true,
+        "product_1_custom_text": "Glæd med chokolade ❤️",
+        "product_1_custom_price": false,
+        "product_1_custom_image": false,
+        "product_2_product": "hjerteaeske-med-kaerligheds-mix",
+        "product_2_custom_title": true,
+        "product_2_custom_text": "Giv Kærligheds Mix 💛",
+        "product_2_custom_price": false,
+        "product_2_custom_image": false,
+        "product_3_product": "hjerteaeske-med-bland-selv-slik",
+        "product_3_custom_title": true,
+        "product_3_custom_text": "Send Favorit Mix 💜",
+        "product_3_custom_price": false,
+        "product_3_custom_image": false,
+        "product_3_image": "shopify://shop_images/Hjerte_mors_dag_slik.webp"
+      }
+    },
+    "2022_text_left_right_GU3FAK": {
+      "type": "2022-textLeftRight",
+      "blocks": {
+        "collection_JcM9NL": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "🎁 Giv et gavekort – lad konfirmanden vælge selv",
+            "headline": "Et digitalt gavekort fyldt med smag 😊",
+            "content": "<p>Er du i tvivl om, hvilken gave der passer bedst? Et gavekort til SlikEkspressen er en sikker løsning til både konfirmation og nonfirmation. Her kan konfirmanden eller nonfirmanden selv vælge mellem lækkert Bland Selv Slik, gaveæsker og vores populære champagneflasker med slik.</p><p>Et gavekort er også et oplagt alternativ til en klassisk pengegave. Du giver stadig friheden til at vælge – men på en lidt mere personlig og sjov måde.</p>",
+            "button_text": "Se gavekort",
+            "button_destination": "shopify://products/slikekspressen-gavekort",
+            "button_text2": "",
+            "button_destination2": "",
+            "image": "shopify://shop_images/slikekspressen-gavekort-digitalt.webp",
+            "imageOnLeft": true,
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        }
+      },
+      "block_order": [
+        "collection_JcM9NL"
+      ],
+      "settings": {
+        "add_image_divider": false,
+        "page_header": "",
+        "page_header_as_h1": "",
+        "bgcolor": "",
+        "margintop": 30,
+        "marginbottom": 20
+      }
+    },
+    "products_with_text_w9N3Bh": {
+      "type": "products-with-text",
+      "blocks": {
+        "product_YrCrFc": {
+          "type": "product",
+          "settings": {
+            "product": "marabou-hjerte-miss-you-bamse",
+            "custom_title": "Hjerte + Miss you-bamse",
+            "custom_image": "shopify://shop_images/Marabou_hjerte_Miss_you-bamse_1.png"
+          }
+        },
+        "product_VgXMph": {
+          "type": "product",
+          "settings": {
+            "product": "anthon-berg-hjerteaeske-guldbamse",
+            "custom_title": "Hjerte + Guldbamse"
+          }
+        },
+        "product_93dinW": {
+          "type": "product",
+          "settings": {
+            "product": "marabou-hjerte-love-you-bamse",
+            "custom_title": "Hjerte + Love you-bamse"
+          }
+        },
+        "product_wJCiyF": {
+          "type": "product",
+          "disabled": true,
+          "settings": {
+            "product": "",
+            "custom_title": ""
+          }
+        },
+        "product_G4B8Ug": {
+          "type": "product",
+          "disabled": true,
+          "settings": {
+            "product": "",
+            "custom_title": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_YrCrFc",
+        "product_VgXMph",
+        "product_93dinW",
+        "product_wJCiyF",
+        "product_G4B8Ug"
+      ],
+      "disabled": true,
+      "name": "products-with-text",
+      "settings": {
+        "add_image_divider": false,
+        "title": "<h2><strong>Søde og kærlige slikgaver med budskaber der varer ved – Perfekte Minder til Mor </strong>💝<br/><br/></h2>",
+        "cardcolor": "#f6f3f7",
+        "subtitle": "Overrask med en unik gavekombination, hvor søde sager møder kærlige ord. Vælg f.eks. chokoladeæsker, bamser og hilsner i smukke kombinationer – skabt til at røre og glæde mor igen og igen. Passer perfekt til Mors Dag, hvor det er tanken (og slikket), der tæller. 🍬",
+        "button_link": "/",
+        "button_text": "",
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "mb_padding_top": 20,
+        "mb_padding_bottom": 20
+      }
+    },
+    "2022_full_col_XbDVyx": {
+      "type": "2022-fullCol",
+      "name": "2022 - full section",
+      "settings": {
+        "small-headline": "",
+        "headline": "Ofte stillede spørgsmål om konfirmation, nonfirmation og kort",
+        "content": "<h3><strong>Hvad skriver man i et kort til konfirmation?</strong></h3><p>I et konfirmationskort vælger mange at skrive en personlig hilsen med et par kærlige ord, et godt råd til fremtiden eller en lille sjov besked. Det vigtigste er, at hilsenen føles personlig og passer til den unge, der skal fejres.</p><p><strong>Eksempler på hilsner til konfirmation:<br/></strong>Eksempel 1: <em>Tillykke med din konfirmation. Vi ønsker dig en dejlig dag og alt det bedste på din vej frem.</em><br/>Eksempel 2: <em>Stort tillykke med konfirmationen. Vi ønsker dig alt det bedste på din vej  – og håber, du får en helt uforglemmelig dag.<br/></em>Eksempel 3: <em>Tillykke med din konfirmation. Vi håber, du får en fantastisk dag fyldt med glæde, gode minder og masser af fejring.</em><br/></p><h3><strong>Hvad skriver man i et kort til nonfirmation?</strong></h3><p>Et kort til nonfirmation kan indeholde en varm hilsen, et ønske for fremtiden eller en sjov bemærkning om den store dag. Mange vælger en kort og personlig besked, der gør gaven endnu mere mindeværdig.</p><p><strong>Eksempler på hilsner til nonfirmation:<br/></strong>Eksempel 1: <em>Tillykke med din nonfirmation. Vi håber, du får en skøn dag fyldt med grin, gode oplevelser og masser af hygge.<br/></em>Eksempel 2: <em>Tillykke med din nonfirmation. Vi ønsker dig en fantastisk dag og en fremtid fyldt med spændende oplevelser.<br/></em>Eksempel 3: <em>Tillykke med din nonfirmation. Vi håber, du får en rigtig hyggelig dag sammen med familie og venner og masser af gode minder med på vejen.</em></p><h3><strong>Kan man tilføje et kort til gaven?</strong></h3><p>Ja. Hos SlikEkspressen kan du nemt tilvælge et kort til alle gaver og skrive din egen personlige hilsen, så gaven bliver endnu mere personlig og gennemført.</p>",
+        "button_text": "",
+        "button_destination": ""
+      }
+    }
+  },
+  "order": [
+    "left-right",
+    "product_slider_dtWMJp",
+    "product_slider_B8Dw4L",
+    "2022_text_left_right_kEptex",
+    "2025_featured_product_3col_g3ArpH",
+    "2025_featured_product_3col_xkKVxD",
+    "2022_text_left_right_GU3FAK",
+    "products_with_text_w9N3Bh",
+    "2022_full_col_XbDVyx"
+  ]
+}

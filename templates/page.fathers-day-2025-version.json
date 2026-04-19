@@ -1,0 +1,204 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "left-right": {
+      "type": "2022-textLeftRight",
+      "blocks": {
+        "block-4": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "Søde Gaver, der går lige i hjertet",
+            "headline": "Gør Fars Dag ekstra sjov og mindeværdig 💝",
+            "content": "<p>Leder du efter den perfekte måde at fejre din far på? Hos SlikEkspressen har vi samlet et kærligt udvalg af Fars Dags Gaver med slik – fyldt med smag, farver og humor. Vælg mellem søde gaveæsker, slikbøtter og champagneflasker med Favorit Mix – eller sammensæt din helt egen personlige gave med hans yndlingsslik.</p><p>Alle gaver kan leveres direkte til hans dør med en personlig hilsen – så du nemt kan sende kærlighed og taknemmelighed, også på afstand.</p>",
+            "button_text": "Find gave til far",
+            "button_destination": "shopify://collections/fars-dag",
+            "image": "shopify://shop_images/Verdens_bedste_far_bonusfar.png",
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        }
+      },
+      "block_order": [
+        "block-4"
+      ],
+      "settings": {
+        "add_image_divider": false,
+        "page_header": "Gaveidéer til Fars Dag 2025 - En guide til sjove overraskelser! 🍬",
+        "page_header_as_h1": "",
+        "bgcolor": "",
+        "margintop": 30,
+        "marginbottom": 20
+      }
+    },
+    "2025_featured_product_3col_g3ArpH": {
+      "type": "2025-featured-product-3col",
+      "settings": {
+        "add_image_divider": false,
+        "heading": "Tre bestsellere til Fars dag!❤️",
+        "cardcolor": "#c7f0bd",
+        "fromtext": "From",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mb_padding_top": 20,
+        "mb_padding_bottom": 20,
+        "product_1_product": "fars-super-mix",
+        "product_1_custom_title": false,
+        "product_1_custom_text": "",
+        "product_1_custom_price": false,
+        "product_1_custom_image": false,
+        "product_2_product": "skippers-piber-bamse",
+        "product_2_custom_title": true,
+        "product_2_custom_text": "Lakridspiber + Bamse",
+        "product_2_custom_price": false,
+        "product_2_custom_image": false,
+        "product_3_product": "fars-staerke-mix",
+        "product_3_custom_title": true,
+        "product_3_custom_text": "Fars Stærke Mix",
+        "product_3_custom_price": false,
+        "product_3_custom_image": false,
+        "product_3_image": "shopify://shop_images/Luksus_Chokolade_4.png"
+      }
+    },
+    "2022_text_left_right_kEptex": {
+      "type": "2022-textLeftRight",
+      "blocks": {
+        "collection_PMRQtE": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "Hjerteæske Fyldt med Kærlighed",
+            "headline": "Velsmagende og kærlig gave – perfekt til Fars Dag! 💖",
+            "content": "<p>Vil du overraske din far med en gave, der både ser fantastisk ud og smager endnu bedre? Vores hjerteæske med chokolade er fyldt med lækkerier og skabt til at sprede glæde og smil. Den byder på et bredt udvalg af udsøgte chokoladefavoritter – til enhver far med smag for det søde. </p><p>En hjerteæske er ikke bare en gave, men en kærlig hilsen, der rammer lige i hjertet. Perfekt til Fars Dag!</p>",
+            "button_text": "Køb hjerteæske med chokolade",
+            "button_destination": "shopify://products/hjerteaeske-med-chokolade-mix",
+            "image": "shopify://shop_images/hjerte-med-luksus.png",
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        }
+      },
+      "block_order": [
+        "collection_PMRQtE"
+      ],
+      "settings": {
+        "add_image_divider": false,
+        "page_header": "",
+        "page_header_as_h1": "",
+        "bgcolor": "",
+        "margintop": 0,
+        "marginbottom": 0
+      }
+    },
+    "2022_text_left_right_GU3FAK": {
+      "type": "2022-textLeftRight",
+      "blocks": {
+        "collection_JcM9NL": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "Fars Dags Gavekort til Slik 💌",
+            "headline": "Et Digitalt Gavekort fyldt med Kærlighed 😊",
+            "content": "<p>Giv ham et digitalt gavekort til SlikEkspressen – så kan han selv sammensætte præcis den blanding, der rammer hans smag og søde tand – sendt direkte på mail.<br/><br/>Et gavekort er den perfekte løsning, når du vil være både betænksom og fleksibel. Perfekt til den far, der har alt – men stadig fortjener lidt ekstra forkælelse på Fars Dag.</p>",
+            "button_text": "Køb gavekort",
+            "button_destination": "shopify://products/slikekspressen-gavekort",
+            "image": "shopify://shop_images/slikekspressen-gavekort-digitalt.png",
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        }
+      },
+      "block_order": [
+        "collection_JcM9NL"
+      ],
+      "settings": {
+        "add_image_divider": false,
+        "page_header": "",
+        "page_header_as_h1": "",
+        "bgcolor": "",
+        "margintop": 0,
+        "marginbottom": 20
+      }
+    },
+    "2025_featured_product_3col_rbGG7W": {
+      "type": "2025-featured-product-3col",
+      "settings": {
+        "add_image_divider": false,
+        "heading": "Andre gaveidéer til Fars dag 😊",
+        "cardcolor": "#f6f3f7",
+        "fromtext": "From",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mb_padding_top": 20,
+        "mb_padding_bottom": 20,
+        "product_1_product": "verdens-bedste-svigerfar-champagneflaske",
+        "product_1_custom_title": false,
+        "product_1_custom_text": "Champagneflaske m. Favorit Mix",
+        "product_1_custom_price": false,
+        "product_1_custom_image": false,
+        "product_2_product": "toms-skildpadde-box",
+        "product_2_custom_title": false,
+        "product_2_custom_text": "",
+        "product_2_custom_price": false,
+        "product_2_custom_image": false,
+        "product_3_product": "1-kilo-dumle-i-love-you-kop",
+        "product_3_custom_title": true,
+        "product_3_custom_text": "Dumle 1 kg. + lysestage",
+        "product_3_custom_price": false,
+        "product_3_custom_image": false
+      }
+    },
+    "products_with_text_w9N3Bh": {
+      "type": "products-with-text",
+      "blocks": {
+        "product_YrCrFc": {
+          "type": "product",
+          "settings": {
+            "product": "lakridsmix-lysestage-far",
+            "custom_title": "Lakrids Mix + Lysestage",
+            "custom_image": "shopify://shop_images/lakridsgave-verdens-bedste-far-med-lysestage.png"
+          }
+        },
+        "product_93dinW": {
+          "type": "product",
+          "settings": {
+            "product": "marabou-hjerte-love-you-bamse",
+            "custom_title": "Hjerte + Love you-bamse"
+          }
+        }
+      },
+      "block_order": [
+        "product_YrCrFc",
+        "product_93dinW"
+      ],
+      "settings": {
+        "add_image_divider": false,
+        "title": "<h2>Søde og sjove slikgaver med budskaber der rammer plet – Skab Smil hos Far 💝</h2><h2></h2>",
+        "cardcolor": "#f6f3f7",
+        "subtitle": "Overrask far med en gave, der både får ham til at smile og nyde de gode sager!\nVælg f.eks. chokoladeæsker, bamser og hilsner i mindeværdige kombinationer – perfekte til en uformel og kærlig Fars Dag.\nGaverne er skabt til at glæde far igen og igen – og minde ham om, at det er tanken (og chokoladen), der tæller. 🍫",
+        "button_link": "/",
+        "button_text": "",
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "mb_padding_top": 20,
+        "mb_padding_bottom": 20
+      }
+    }
+  },
+  "order": [
+    "left-right",
+    "2025_featured_product_3col_g3ArpH",
+    "2022_text_left_right_kEptex",
+    "2022_text_left_right_GU3FAK",
+    "2025_featured_product_3col_rbGG7W",
+    "products_with_text_w9N3Bh"
+  ]
+}

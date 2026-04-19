@@ -1,0 +1,211 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "template-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "1662904099a7f7b3c1": {
+      "type": "2022-textLeftRight",
+      "blocks": {
+        "835b850a-cc1d-4489-9c94-232b12d00d42": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "Favorit Mix og Malaco Snøre",
+            "headline": "Slik, der samler alle!",
+            "content": "<p>Gør enhver anledning ekstra hyggelig med vores Favorit Mix og Malaco Snøre. En herlig kombination af søde sager, perfekt til at dele med dem, du holder af, og sætte prikken over i'et til hver eneste hyggestund.</p>",
+            "button_text": "Se mere",
+            "button_destination": "shopify://collections/favorit-mix-malaco-snore",
+            "image": "shopify://shop_images/Design_uden_navn_18.png",
+            "paddingtop": 40,
+            "paddingbottom": 40,
+            "columngap": 35
+          }
+        },
+        "a8171c46-c319-4bd8-aa37-fd2fd8e73825": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "Favorit Mix og Toms Stænger",
+            "headline": "En klassisk kombination, der vækker minder!",
+            "content": "<p>Perfekt til at skabe hyggelige stunder, hvor alle kan være med. Favorit Mix og Toms Stænger bringer smagen af nostalgi og gode tider frem - En uimodståelig kombination, der samler alle om bordet til enhver hyggestund.</p>",
+            "button_text": "Se mere",
+            "button_destination": "shopify://collections/favorit-mix-toms-staenger-1",
+            "image": "shopify://shop_images/Design_uden_navn_16.png",
+            "paddingtop": 40,
+            "paddingbottom": 40,
+            "columngap": 35
+          }
+        },
+        "54a3ea27-9748-44ea-9659-5fa6b12d6a21": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "Søde præmiebobler til vinderne",
+            "headline": "En unik fejring af top 3!",
+            "content": "<p>Tre festlige champagneflasker fyldt med lækkerier - én til hver plads på podiet - samt 100 trøstepræmier á 50 kr. til næste køb. Perfekt til konkurrencer, firmaevents eller fødselsdage, hvor både store og små sejre skal fejres.</p>",
+            "button_text": "Se mere",
+            "button_destination": "shopify://products/praemiebundle",
+            "image": "shopify://shop_images/Design_uden_navn_17.png",
+            "paddingtop": 40,
+            "paddingbottom": 40,
+            "columngap": 35
+          }
+        },
+        "collection_bHzn8J": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "small-headline": "",
+            "headline": "",
+            "content": "",
+            "button_text": "",
+            "button_destination": "",
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        },
+        "collection_eJBWeX": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "small-headline": "Gavekort - gør alle glade",
+            "headline": "En gave med muligheder!",
+            "content": "<p>Er du i tvivl om, hvad du skal give? Vores gavekort giver modtageren mulighed for selv at vælge deres favoritter. En fleksibel og glædesfyldt gave, der passer til alle begivenheder! </p>",
+            "button_text": "Se mere",
+            "button_destination": "shopify://products/slikekspressen-gavekort",
+            "image": "shopify://shop_images/landing-page-img_gavekort_e34b5302-f394-4453-977e-1e17cf62be25.png",
+            "paddingtop": 40,
+            "paddingbottom": 40,
+            "columngap": 35
+          }
+        },
+        "collection_dkyDPh": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "small-headline": "Forkæl én med en speciel gave",
+            "headline": "Brug vores smarte app!",
+            "content": "<p>I vores app kan du mixe en gave med præcis det slik, modtageren elsker. Tilføj nemt et personligt kort, så gaven bliver endnu mere betænksom. En enkel måde at sende en sød gave på!</p>",
+            "button_text": "Installer vores app",
+            "button_destination": "shopify://pages/app-til-bland-selv",
+            "image": "shopify://shop_images/landing-page-img_app-gift.jpg",
+            "paddingtop": 40,
+            "paddingbottom": 40,
+            "columngap": 35
+          }
+        },
+        "collection_YP9T8f": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "small-headline": "Firma og erhvervsgaver",
+            "headline": "Skræddersyet til jer!",
+            "content": "<p>Lad os hjælpe med at skabe den perfekte løsning til jeres virksomhed. Vi står klar til at matche jeres ønsker. Tag kontakt, og lad os sammen finde den bedste gave, der opfylder jeres behov.</p>",
+            "button_text": "Skriv til os her",
+            "button_destination": "shopify://pages/kontakt-os",
+            "image": "shopify://shop_images/landing-page-img_kurv_m_slik.png",
+            "paddingtop": 40,
+            "paddingbottom": 40,
+            "columngap": 35
+          }
+        }
+      },
+      "block_order": [
+        "835b850a-cc1d-4489-9c94-232b12d00d42",
+        "a8171c46-c319-4bd8-aa37-fd2fd8e73825",
+        "54a3ea27-9748-44ea-9659-5fa6b12d6a21",
+        "collection_bHzn8J",
+        "collection_eJBWeX",
+        "collection_dkyDPh",
+        "collection_YP9T8f"
+      ],
+      "settings": {
+        "page_header": "",
+        "bgcolor": "rgba(0,0,0,0)",
+        "margintop": 60,
+        "marginbottom": 30
+      }
+    },
+    "166290812500d3fec5": {
+      "type": "2022-3col-section",
+      "blocks": {
+        "1662908125db64622c-0": {
+          "type": "collection",
+          "settings": {
+            "headline": "Hjerteæsken",
+            "content": "Her kan du se og købe vores flotte hjerteæske fyldt med bland selv slik.",
+            "button_text": "Se mere",
+            "button_destination": "shopify://products/hjertekasse-med-bland-selv-slik"
+          }
+        },
+        "25139766-cacf-4baf-a37d-e733e32e15ee": {
+          "type": "collection",
+          "settings": {
+            "headline": "Champagneflaskerne",
+            "content": "Du kan selv vælge label til denne flotte flaske fyldt med Bland Selv Slik",
+            "button_text": "Se mere",
+            "button_destination": "shopify://products/champagneflaske"
+          }
+        },
+        "d64ab648-5f26-4df2-b647-341c224da781": {
+          "type": "collection",
+          "settings": {
+            "headline": "Kontakt os",
+            "content": "Vi sidder klar til at hjælpe dig med det du mangler. Skriv til os igennem Messenger, så hjælper vi dig hurtigt",
+            "button_text": "Skriv på Messenger",
+            "button_destination": "https://m.me/101797448678348?ref=w15199615"
+          }
+        }
+      },
+      "block_order": [
+        "1662908125db64622c-0",
+        "25139766-cacf-4baf-a37d-e733e32e15ee",
+        "d64ab648-5f26-4df2-b647-341c224da781"
+      ],
+      "disabled": true,
+      "settings": {
+        "showBackground": true,
+        "bigPadding": true,
+        "block_height": 190
+      }
+    },
+    "166291565275d9be4d": {
+      "type": "2022-fullCol",
+      "disabled": true,
+      "settings": {
+        "small-headline": "Jeres samarbejdspartner",
+        "headline": "Skræddersyede gaveløsninger, der matcher jeres ønsker!",
+        "content": "<p>Hos SlikEkspressen leverer vi unikke slik- og gaveløsninger til virksomheder, tilpasset jeres specifikke behov. <br/><br/>Uanset om gaverne er til ansatte, kunder, familier eller børn, sikrer vi, at alt lever op til jeres forventninger.</p><p>Lad os tage en uforpligtende snak og sammen finde den perfekte løsning til netop jeres virksomhed.<br/><br/>Brug kontaktfunktionen nedenfor, og vi ringer dig op – det hele starter med en samtale!</p>",
+        "button_text": "Kontakt os",
+        "button_destination": "shopify://pages/kontakt-os",
+        "image": "shopify://shop_images/slikkurv_6ec94a02-b13b-4c82-8789-5dc58d1a7d2c.png"
+      }
+    },
+    "1662910935ad22b671": {
+      "type": "2022-socialLinks",
+      "settings": {
+        "headline_social": "Følg SlikEkspressen:",
+        "headline_newsletter": "Nyhedsbrev",
+        "content_newsletter": "Hold dig opdateret om rabatter, nye produkter.",
+        "button_text_newsletter": "Tilmeld",
+        "button_destination_newsletter": "https://m.me/101797448678348?ref=w15249610"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1662904099a7f7b3c1",
+    "166290812500d3fec5",
+    "166291565275d9be4d",
+    "1662910935ad22b671"
+  ]
+}

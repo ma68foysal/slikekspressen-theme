@@ -1,0 +1,391 @@
+<style>
+    #shopify-section-{{section.id}}{
+      padding-top: {{ section.settings.padding_top | default: 20 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | default: 20 }}px;
+    }
+    #shopify-section-{{section.id}} .product-section {
+      padding: 20px;
+      margin: 0 auto;
+      display: flex;
+    }
+    {% if section.settings.add_image_divider %}
+    #shopify-section-{{section.id}}:before{
+      content: '';
+      background-image: url(https://cdn.shopify.com/s/files/1/0555/3461/6756/files/image_937a0937-b89f-4aca-a014-820e3e03bee3.png?v=1746176625);
+      width: 100%;
+      display: block;
+      background-position: center;
+      background-repeat: repeat;
+      height: 66px;
+      background-size: contain;
+    }
+    {% endif %}
+    #shopify-section-{{section.id}} .product-section h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: #000;
+    }
+    
+    #shopify-section-{{section.id}} .productGrid_v2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 0;
+      width: 70%;
+    }
+    #shopify-section-{{ section.id }}  .textpart{
+      display: flex;
+      flex-direction: column !important;
+      align-items: center;
+      justify-content: center;
+      gap: 0px;
+      background-color: #fff;
+      margin-bottom: 0 !important;
+      border-radius: 0 0 15px 15px;
+      padding:  0 10px 10px;
+      line-height: 14px;
+      height: 70px;
+    }
+    #shopify-section-{{section.id}} .text-box{
+      width: 30%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    #shopify-section-{{section.id}} .text-box h2 {
+      text-align: right;
+  }
+    #shopify-section-{{section.id}} .text-box p {
+      text-align: right;
+  }
+    #shopify-section-{{section.id}} .product-card {
+      background-color: {{section.settings.cardcolor}};
+      {% if section.settings.bg_image != blank %}
+      background-image: url({{ section.settings.bg_image | image_url }});
+      {% else %}
+      background-image: url("https://cdn.shopify.com/s/files/1/0555/3461/6756/files/White_Simple_Creative_Quote_Facebook_Post_7_4.png?v=1736963271");
+      {% endif %}
+      border: 1px solid #ddd;
+      border-radius: 15px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-right: 20px;
+      background-size: contain;
+    }
+    
+    #shopify-section-{{section.id}} .product-card img {
+      width: 100%;
+      height: 310px;
+      border-radius: 10px;
+      object-fit: contain;
+      transform: translate(0px, 20px);
+    }
+    
+    #shopify-section-{{section.id}} .product-card h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      color: #6E4695;
+    }
+    
+    #shopify-section-{{section.id}} .product-card p {
+      font-size: 16px;
+      color: #323232;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    
+    #shopify-section-{{section.id}} .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+    }
+    
+    #shopify-section-{{section.id}} .productGrid_v2 .slick-track{
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-end;
+      padding: 10px 0;
+    }
+    #shopify-section-{{section.id}} .productGrid_v2 .slick-list{
+      margin: 0 auto;
+      width: 100%;
+  }
+    #shopify-section-{{section.id}} .slick-dots {
+      text-align: center;
+    }
+     #shopify-section-{{section.id}} .slick-dots li {
+      display: inline-block;
+      vertical-align: top;
+      margin: 0 8px;
+    }
+     #shopify-section-{{section.id}} .slick-dots li button {
+      width: 6px;
+      height: 6px;
+      border: none;
+      cursor: pointer;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 0 transparent;
+      vertical-align: middle;
+      color: #6E4695;
+      background-color: #6E4695;
+      transition: all 0.3s ease;
+      opacity: 0.4;
+      font-size: 0;
+    }
+     #shopify-section-{{section.id}} .slick-dots li button:focus {
+      outline: none;
+    }
+     #shopify-section-{{section.id}} .slick-dots li button:hover {
+      opacity: 1;
+    }
+     #shopify-section-{{section.id}} .slick-dots li.slick-active button {
+      border-color: #2d3042;
+      box-shadow: 0 0 0 2px #fff;
+      opacity: 1;
+    }
+      #shopify-section-{{section.id}} .slick-dots li.slick-active button:before {
+        opacity: 0 !important;
+    }
+      @media (min-width: 1249px) {
+      #shopify-section-{{section.id}} .productGrid_v2 .slick-track{
+      width: 100% !important;
+    }
+}
+    @media (max-width: 768px) {
+    #shopify-section-{{section.id}}{
+      padding-top: {{ section.settings.mb_padding_top | default: 20 }}px !important;
+      padding-bottom: {{ section.settings.mb_padding_bottom | default: 20 }}px !important;
+      overflow: hidden;
+    }  
+      #shopify-section-{{section.id}}:before{
+      background-repeat: no-repeat !important;
+      height: 30px !important;
+      background-size: cover !important;
+    }
+    #shopify-section-{{section.id}} .product-section {
+       flex-direction: column-reverse;
+    }
+      #shopify-section-{{section.id}} .text-box h2 {
+      text-align: left !important;
+      font-size: 28px !important;  
+  }
+    #shopify-section-{{section.id}} .text-box p {
+      text-align: left !important;
+  }
+      #shopify-section-{{section.id}} .productGrid_v2 {
+       width: 100% !important;
+    }
+      #shopify-section-{{section.id}} .text-box{
+       width: 100% !important;
+       align-items: flex-start;
+    }
+      #shopify-section-{{section.id}} .twb-container {
+        width: 90% !important;
+    }
+      #shopify-section-{{section.id}} .product-section h1 {
+        font-size: 28px;
+      }
+    
+      #shopify-section-{{section.id}} .textpart{
+        display: flex;
+        flex-direction: column;
+        background-color: #fff;
+        border-radius: 0 0 15px 15px;
+        gap: 0;
+    }
+    #shopify-section-{{section.id}} .textpart h2{
+        padding-top: 10px;
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+    }
+    
+    #shopify-section-{{section.id}} .textpart p{
+        padding: 10px;
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+    }
+  }
+
+  </style>
+
+<section class="product-section twb-container">
+  <div class="productGrid_v2">
+    {% for block in section.blocks %}
+      <a href="{{ block.settings.product.url }}" class="product-card" aria-label="cus_accessibilitychecker">
+        {% if block.settings.custom_image %}
+          <img src="{{ block.settings.custom_image | img_url: 'medium' }}" alt="{{ block.settings.custom_image.alt | escape }}">
+        {% else %}
+          <img src="{{ block.settings.product.featured_image | img_url: 'medium' }}" alt="{{ block.settings.product.featured_image.alt | escape }}">
+        {% endif %}
+        <div class="textpart">
+          <h2>
+            {% if block.settings.custom_title %}
+              {{ block.settings.custom_title }}
+            {% else %}
+              {{ block.settings.product.title }}
+            {% endif %}
+          </h2>
+          <p>
+            {% if block.settings.product.variants.size > 1 %}
+              Fra {{ block.settings.product.price_min | money }}
+            {% else %}
+              {{ block.settings.product.price | money }}
+            {% endif %}
+          </p>
+
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+  <div class="text-box">
+    {{ section.settings.title }}
+    <p>{{ section.settings.subtitle }} <span class="countdown">{{ section.settings.countdown_text }}</span></p>
+    <a href="{{ section.settings.button_link }}" class="hero-button" aria-label="cus_accessibilitychecker">{{ section.settings.button_text }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "products-with-text",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "add_image_divider",
+      "label": "Add image divider",
+      "default": false
+    },
+    {
+      "type": "richtext",
+      "id": "title",
+      "label": "Title",
+      "default": "<h2>Make someone happy with Mixed Candy gift – Add a personal card</h2>"
+    },
+    {
+      "type": "color",
+      "id": "cardcolor",
+      "label": "Card BG",
+      "default": "#D3B5D1"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background image"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Next candy shipment will be sent in:"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link",
+      "default": "/"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mb_padding_top",
+      "label": "Mobile Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mb_padding_bottom",
+      "label": "Mobile Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "Custom Title"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "products-with-text",
+      "blocks": [
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

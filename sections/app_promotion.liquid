@@ -1,0 +1,169 @@
+<style>
+  /* Styles for the app banner */
+.app-banner {
+    display: none; /* Hidden by default */
+    width: auto;
+    background-color: #8c4aa7;
+    color: white;
+    padding: 16px 10px;
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    position: relative;
+    text-decoration: none;
+}
+
+.app-banner-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 100%;
+}
+
+.banner-icon {
+    width: 48px;
+    margin-right: 10px;
+}
+
+.banner-text {
+    flex: 1;
+}
+.banner-text h4{
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 21px; 
+}
+  .banner-text p{
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 14px;
+    padding-top: 2px;
+}
+.install-btn {
+    background-color: #ffb200;
+    color: white;
+    padding: 8px 20px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 20px;
+    font-size: 11px;
+}
+/* Styling the cross (close) icon */
+.banner-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    margin-right: 10px; /* Added margin to space it from the banner icon */
+}
+
+/* Show only on mobile devices */
+@media only screen and (max-width: 767px) {
+    .app-banner {
+        display: flex;
+    }
+}
+</style>
+
+<a href="https://candyexpressb2c.page.link/welcome" id="app-banner" class="app-banner">
+    <div class="app-banner-content">
+        <button class="banner-close">×</button> <!-- Cross icon placed before the banner icon -->
+        <img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/230x0w_1.png?v=1724043366" alt="App logo" class="banner-icon">
+        <div class="banner-text">
+            <h4>Prøv vores app!</h4>
+            <p>...og bland slik lidt smartere!</p>
+        </div>
+        <p class="install-btn">INSTALLÉR</p>
+    </div>
+</a>
+
+<script>
+// // Dynamically load jQuery
+// var jq = document.createElement('script');
+// jq.src = "https://code.jquery.com/jquery-3.6.4.min.js";
+// jq.onload = function() {
+
+//   jQuery.noConflict();
+//   jQuery(document).ready(function($) {
+
+//     // Cookie functions
+//     function setCookie(name, value, days) {
+//         var expires = "";
+//         if (days) {
+//             var date = new Date();
+//             date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+//             expires = "; expires=" + date.toGMTString();
+//         }
+//         document.cookie = name + "=" + (value || "") + expires + "; path=/";
+//     }
+
+//     function getCookie(name) {
+//         var nameEQ = name + "=";
+//         var ca = document.cookie.split(';');
+//         for (var i = 0; i < ca.length; i++) {
+//             var c = ca[i];
+//             while (c.charAt(0) == ' ') c = c.substring(1, c.length);
+//             if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
+//         }
+//         return null;
+//     }
+
+//     function eraseCookie(name) {
+//         document.cookie = name + '=; Max-Age=-99999999;';
+//     }
+
+//     // Check if the banner has already been shown in the current session
+//     var isMobile = window.matchMedia("(max-width: 767px)").matches;
+//     var bannerShown = getCookie("bannerShown");
+
+//     if (isMobile) {
+//         if (bannerShown === null) {
+//             // Show the banner if the user is on mobile and no session cookie is set
+//             $('#app-banner').css('display', 'flex');
+//             document.body.classList.add('app_promotion');
+//         } else {
+//             // Check if the cookie is expired
+//             var cookieParts = bannerShown.split('|');
+//             var cookieValue = cookieParts[0];
+//             var cookieExpiryDate = new Date(cookieParts[1]);
+            
+//             if (cookieValue === "true" && new Date() < cookieExpiryDate) {
+//                 // Hide the banner if the cookie indicates it has been shown and is not expired
+//                 $('#app-banner').css('display', 'none');
+//                 document.body.classList.remove('app_promotion');
+//             } else {
+//                 // Show the banner if the cookie is expired
+//                 $('#app-banner').css('display', 'flex');
+//                 document.body.classList.add('app_promotion');
+//             }
+//         }
+//     } else {
+//         console.log('Not a mobile device. Banner will not be shown.');
+//     }
+
+//     // Handle cross (close) button click
+//     $('.banner-close').on('click', function() {
+//         $('#app-banner').hide();
+//         document.body.classList.remove('app_promotion');
+        
+//         // Set a cookie with an expiration of 2 days
+//         setCookie("bannerShown", "true|" + new Date(new Date().getTime() + 2*24*60*60*1000).toGMTString(), 2);
+//     });
+
+//     // Scroll event to toggle app_promotion class
+//     var initialClassState = document.body.classList.contains('app_promotion');
+
+//     $(window).on('scroll', function() {
+//         if (initialClassState) {
+//             if ($(this).scrollTop() === 0) {
+//                 document.body.classList.add('app_promotion');
+//             } else {
+//                 document.body.classList.remove('app_promotion');
+//             }
+//         }
+//     });
+
+//   });
+// };
+// document.head.appendChild(jq);
+</script>

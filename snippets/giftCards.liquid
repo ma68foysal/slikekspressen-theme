@@ -1,0 +1,739 @@
+<style>
+    .card-option span{
+    display:  none;
+  }
+   /* step 4 */
+     .card-selection {
+        text-align: center;
+      }
+      
+      .cards-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 20px;
+        padding-bottom: 60px;
+      }
+      
+      .card-option {
+        width: 100%;
+        aspect-ratio: 16/9; /* Maintains 16:9 ratio automatically */
+        background-size: cover; /* Changed from contain to cover for better fitting */
+        background-repeat: no-repeat;
+        background-position: center;
+        text-align: center;
+        border: 2px solid transparent;
+        border-radius: 10px;
+        margin-top: 15px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        transition: border-color 0.3s ease;
+        cursor: pointer;
+      }
+      
+      .card-option.selected {
+        border-color: #6200ea; /* Color for the default selected card */
+      }
+      
+      .card-option:hover {
+        border-color: #6200ea;
+      }
+      
+      .card-option img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+      
+      .card-option p {
+        display: flex;
+        height: 100%;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        line-height: 120%;
+        max-width: 180px;
+        margin: 0 auto;
+        color: #6E4695;
+      }
+.upload-option{
+        position: relative;
+      }
+      .uploadImages {
+        width: 43px;
+        height: 43px;
+        position: absolute;
+        left: 25px;
+        bottom: 80px;
+      }
+    .uploadImages{
+        display: flex;
+        gap: 10px;
+        justify-contect: center;
+      }
+      .uploadImages img{
+        max-width: 62px;
+      }
+      .upload-option .uploadtexts {
+        display: flex;
+        height: 100%;
+        max-width: 210px !important;
+        color: #6E4695 !important;
+        line-height: 120%;
+        flex-direction: column;
+        justify-content: flex-end !important;
+        margin: 0 !important;
+        align-items: flex-start;
+        transform: translate(25px, -20px);
+        gap: 10px;
+    }
+
+  #cropper-container {
+      border-radius: 10px;
+    }
+
+    .imagePreview {
+        display:none; 
+        flex-direction:column; 
+        position:relative;
+        /* width: 100%; */
+        height: 300px;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        text-align: center;
+        border: 2px solid transparent;
+        border-radius: 10px;
+        margin-top: 60px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        transition: border-color 0.3s ease;
+        cursor: pointer;
+    }
+
+    #closePreview {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: calc(50% - 1px); 
+      background-color: #ffad05;
+      color: white;
+      border-right: 2px solid white;
+      /* border-radius: 6px; */
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+
+    #closePreview:hover {
+      background-color: #6E4695;
+    }
+
+    #closePreviewactive {
+      background-color: #6E4695;
+    }
+    
+    #uploadButton {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: calc(50% - 1px);
+      height: 20px;
+      padding: 5px 12px;
+      background-color: #ffad05;
+      color: white;
+      border-left: 2px solid white;
+      /* border-radius: 6px; */
+      cursor: pointer;
+    }
+
+    #uploadButton:hover {
+      background-color: #6E4695;
+    }
+
+    #uploadButton:active {
+      background-color: #6E4695;
+    }
+     #imagePreviewModal.modal {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0,0,0,0.4);
+      }
+
+      #imagePreviewModal .modal-content {
+        background-color: #fefefe;
+        margin: 15% auto;
+        padding: 20px;
+        border: 1px solid #888;
+        width: 80%;
+        max-width: 600px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+
+      #imagePreviewModal #imageContainer {
+        width: 100%;
+        height: 300px;
+        margin-bottom: 20px; /* Add space between image container and buttons */
+        position: relative;
+      }
+
+      #imagePreviewModal .button-container {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        margin-top: 20px; /* Add space above the buttons */
+      }
+
+      #imagePreviewModal #closePreview,
+      #imagePreviewModal #uploadButton {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #ffad05;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+        width: 48%; /* Adjust width to create space between buttons */
+      }
+
+      #imagePreviewModal #closePreview:hover,
+      #imagePreviewModal #uploadButton:hover {
+        background-color: #6E4695;
+      }
+
+      #imagePreviewModal #uploadButton {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #imagePreviewModal #closePreview {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Remove absolute positioning for these buttons */
+      #closePreview,
+      #uploadButton {
+        position: static;
+        width: auto;
+        height: auto;
+      }
+
+    /*loading */
+    .gift_loading {
+        height: 100%;
+        width: 100%;
+        position: absolute;
+        background: #f1f0f03d;
+        opacity: 100;
+        z-index: 1000;
+        top: 0;
+    }
+
+    .gift_loading:after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        z-index: 1;
+        width: 40px;
+        height: 40px;
+        margin: 0 auto;
+        border: 6px solid #f3f3f3;
+        border-radius: 50%;
+        border-top: 6px solid #d795ff;
+        -webkit-animation: spin 2.5s linear infinite;
+        animation: spin 2.5s linear infinite;
+    }
+
+    @-webkit-keyframes spin {
+    0% { -webkit-transform: rotate(0deg); }
+    100% { -webkit-transform: rotate(360deg); }
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+/* Add animation to "page content" */
+    .animate-bottom {
+        position: relative;
+        -webkit-animation-name: animatebottom;
+        -webkit-animation-duration: 1s;
+        animation-name: animatebottom;
+        animation-duration: 1s
+    }
+
+    @-webkit-keyframes animatebottom {
+        from { bottom:-100px; opacity:0 } 
+        to { bottom:0px; opacity:1 }
+    }
+
+    @keyframes animatebottom { 
+        from{ bottom:-100px; opacity:0 } 
+        to{ bottom:0; opacity:1 }
+    }
+  .addcandytitle1 {
+    color: #000;
+    font-size: 26px;
+    margin-top: 30px;
+    font-weight: 600;
+    text-align: left;
+  }
+   @media only screen and (max-width: 767px){
+  .card-option {
+      margin-top: 0px !important;
+      min-width: 0;
+      min-height: 0;
+  }
+  .cards-wrapper {
+      grid-template-columns: 1fr 1fr !important;
+      padding: 0 20px;
+  }
+  .card-option p {
+      font-size: 16px !important;
+  }
+  .cards-wrapper {
+      grid-template-columns: 1fr 1fr !important;
+      padding: 0 20px;
+  }
+  .card-option p {
+      font-size: 20px !important;
+  }
+  .upload-option p {
+      font-size: 20px !important;
+      transform: translate(0px, -28px);
+  }
+  .uploadImages {
+      width: 30px !important;
+      height: 30px !important;
+      position: relative !important;
+      top: 14px !important;
+      left: 10px !important;
+  }
+.upload-option .uploadtexts {
+    transform: translate(10px, -40px) !important;
+    gap: 0px !important;
+}
+  .card-option span {
+      font-size: 20px !important;
+      margin-top: 40px !important;
+  }
+  #success-modal{
+    max-width: 90%;
+    margin: 0 auto;
+  }
+  .cards-wrapper {
+    grid-template-columns: 1fr 1fr !important;
+    padding: 0px 0px 0;
+  }
+.pp_modal__contents {
+    padding: 0px 0px 40px !important;
+}
+  .pp_modal__inner {
+    max-width: 85%;
+}
+  .addcandytitle1 {
+    font-size: 22px !important;
+    padding: 0 10px;
+}
+
+   }
+  @media only screen and (min-width: 768px) and (max-width: 1400px){
+    .card-option {
+        margin-top: 10px !important;
+  }
+  }
+
+  @media only screen and (min-width: 500px){
+     .uploadImagesToptext{
+        font-size: 16px !important;
+        font-weight: 700;
+        margin-top: 0 !important; 
+     }
+      .uploadImagesbottomtext{
+          font-size: 14px !important;
+          font-weight: 500 !important;
+          margin-top: 0 !important;
+          height: auto !important;
+       }
+       }
+       @media only screen and (max-width: 499px){
+        .uploadImagesbottomtext {
+          font-size: 11px !important;
+          text-align: left;
+          max-width: 156px;
+          line-height: 100%;
+      }
+        .uploadImagesToptext{
+          font-weight: 700;
+          margin-top: 0 !important;
+          font-size: 13px;
+          line-height: 100%;
+       }
+         .uploadImages {
+          top: 14px !important;
+        }
+       }
+
+
+  @media only screen and (max-width: 380px){
+    .uploadImages {
+      top: 0px !important;
+    }
+  }
+
+</style>
+ <div class="card-selection">
+              <h3 class="addcandytitle1">Vælg et kort som skal sendes med gaven?</h3>
+              <div class="cards-wrapper" id="image-gallery">
+                  
+                  <!-- Upload from gallery card -->
+                  <div class="card-option upload-option handleRadioClick" id="uploadNewFile">
+                    <label for="upload">
+                      <div class="uploadImages">
+                        <img class="upload-icon" src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/upload-ikon-cloud-orange-lilla.png?v=1745402316" >
+                      </div>  
+                      <div class="uploadtexts">
+                        <div class="uploadImagesToptext">Brug dit eget billede</div>
+                        <div class="uploadImagesbottomtext">Du kan uploade dit eget billede</div>
+                      </div>
+                    </label>
+                    <input type="file" id="upload" style="display:none;" />
+                  </div>
+                
+                  <!-- Image preview modal -->
+                  <div id="imagePreviewModal" class="modal">
+                    <div class="modal-content">
+                      <div id="imageContainer">
+                        <img id="previewImage" style="max-width: 100%; display:none; margin-bottom: 10px;" />
+                        <img id="croppedImage" style="display: none; max-width: 100%; height: 90%; border-radius: 10px;" width="100%" height="250px" />
+                      </div>
+                      <div id="loader" style="display: none;">Loading...</div>
+                      <span> Vælg den sektion af billedet der skal printes</span>
+                      <div class="button-container">
+                        <a id="closePreview" style="margin-right: 10px;">
+                          <img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/ikon-reset-pil.png?v=1745483204" width="20px" height="20px" style="margin-right: 5px;" />
+                          <span>Slet foto</span>
+                        </a>
+                        <a id="uploadButton" style="margin-left: 10px;">
+                          <img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/teenyicons_upload-solid.svg?v=1729055180" width="20px" height="20px" style="margin-right: 5px;" />
+                          <span>Upload foto</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                
+                  <!-- Cropped Image preview -->
+                
+                </div>
+              </div>
+
+<script>
+      let cropper;
+      let croppedBase64Image = null;
+      const modal = document.getElementById('imagePreviewModal');
+      const uploadNewFile = document.getElementById('uploadNewFile');
+
+      // Open modal when file is selected
+      document.getElementById('upload').addEventListener('change', function(event) {
+        var file = event.target.files[0];
+
+        //check if the file size is greater than 5mb
+        if (file.size > 5 * 1024 * 1024) {
+          alert("File size is too large. Please upload a file smaller than 5MB.");
+          return;
+        }
+
+        if (file) {
+          var reader = new FileReader();
+
+          modal.style.display = 'block';
+          var imageContainer = document.getElementById('imageContainer');
+
+          reader.onload = function(e) {
+            var previewImage = document.getElementById('previewImage');
+            previewImage.src = e.target.result;
+            previewImage.style.display = 'block';
+
+            if (cropper) {
+              cropper.destroy();
+            }
+
+            cropper = new Cropper(previewImage, {
+              aspectRatio: 16 / 9,
+              viewMode: 1,
+            });
+
+            document.querySelector('.button-container').style.display = 'flex';
+          };
+
+          reader.readAsDataURL(file);
+        }
+      });
+
+      // Close modal and reset when closePreview is clicked
+      document.getElementById('closePreview').addEventListener('click', function() {
+        modal.style.display = 'none';
+        resetImagePreview();
+      });
+
+     
+
+      // Handle upload button click
+      document.getElementById('uploadButton').addEventListener('click', function() {
+        var croppedCanvas = cropper.getCroppedCanvas();
+        croppedBase64Image = croppedCanvas.toDataURL('image/png');
+
+        if (!croppedBase64Image) {
+          alert("Please crop the image first.");
+          return;
+        }
+        
+        const showLoader = (show, doc = content_items) => {
+          console.log("doc",{doc});
+          if (doc.querySelector(".gift_loading") == null && show) {
+            const elm = document.createElement("div");
+            elm.classList.add("gift_loading");
+            doc.prepend(elm);
+          } else {
+            doc.querySelectorAll(".gift_loading").forEach((e) => e.remove());
+          }
+        };
+       
+        showLoader(true, document.getElementById('imagePreviewModal'));
+
+
+        fetch('https://api.candyexpress.com/api/v1/message-card-image/create?currency_code=DKK', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ image: croppedBase64Image }),
+        })
+        .then(response => response.json())
+        .then(data => {
+          
+          const imageUrl = data.data.image;
+          localStorage.setItem('uploadedImageUrl', imageUrl);
+          
+          if(imageUrl) {
+            document.getElementById('pp_gift_card_url').value = imageUrl;
+            document.getElementById('pp_gift_card_url').src= imageUrl;
+            const imageGallery = document.getElementById('image-gallery');
+
+            //remove all the uploaded-card div from the imageGallery
+            const uploadedCards = imageGallery.querySelectorAll('.uploaded-card');
+            uploadedCards.forEach(element => {
+              element.remove();
+            });
+
+            // Set the value of the element with id card_url
+            $('#card_url').val(imageUrl);
+
+            //remove selected class from all children of imageGallery
+            imageGallery.querySelectorAll('.selected').forEach(element => {
+              element.classList.remove('selected');
+            });
+
+            const cardDiv = document.createElement('div');
+            cardDiv.classList.add('card-option', 'pp_handleRadioClick', 'uploaded-card');  // Add 'card-option' and 'pp_handleRadioClick' class to the div
+
+          
+            // Set the image as the background (without modifying the original URL)
+            cardDiv.style.backgroundImage = `url(${imageUrl})`;
+
+            // Add data-image-url attribute with 'https:' prefixed
+            const secureUrl = imageUrl.startsWith('https:') ? imageUrl : `https:${imageUrl}`;
+            cardDiv.setAttribute('data-image-url', secureUrl);
+
+            const priceElement = document.createElement('span');
+            priceElement.textContent = data.data.price + 'kr';  // Display the price
+
+            // Append the price element to the card div
+            cardDiv.appendChild(priceElement);
+            cardDiv.classList.add('selected');
+//push the cardDiv in the third position of the imageGallery and make it selected
+            imageGallery.insertBefore(cardDiv, imageGallery.children[2]);
+                
+            modal.style.display = 'none';
+          }
+          showLoader(false, document.getElementById('imagePreviewModal'));
+        })
+        .catch(error => {
+          console.error('Error uploading the image:', error);
+          showLoader(false, document.getElementById('imagePreviewModal'));
+        });
+
+        
+          $('.card-option').removeClass('selected');
+          $(this).addClass('selected');
+          $('body').addClass('card-selected');
+
+          const imageUrl = $(this).attr('data-image-url');
+          if (imageUrl) {
+            $('#selectedCard').attr('src', imageUrl);
+            $('#pp_gift_card_url').attr('value', imageUrl);
+            $('#pp_gift_card_url').attr('src', imageUrl);
+            console.log('imageUrl', imageUrl);
+          }
+
+        //remove the loader
+        
+        // showLoader(false, document.getElementById('imagePreviewModal'));
+      });
+
+     
+
+      function resetUpload() {
+        uploadNewFile.classList.remove('cropped-image-visible');
+        const container = uploadNewFile.querySelector('.cropped-image-container');
+        if (container) {
+          container.remove();
+        }
+        resetImagePreview();
+      }
+
+      function resetImagePreview() {
+        document.getElementById('previewImage').src = '';
+        document.getElementById('croppedImage').style.display = 'none';
+        document.getElementById('croppedImage').src = '';
+        document.getElementById('upload').value = '';
+        
+        if (cropper) {
+          cropper.destroy();
+        }
+        croppedBase64Image = null;
+
+        document.querySelector('.button-container').style.display = 'none';
+      }
+
+      // Close modal if clicked outside the content
+      window.onclick = function(event) {
+        if (event.target == modal) {
+          //modal.style.display = 'none';
+          $('body').removeClass('card-selected');
+          resetImagePreview();
+          $("#imagePreviewModal").hide();
+        }
+      }
+
+           // new step 4 card selection
+      
+      // Gift card fetch
+// Gift card fetch
+fetch('https://api.candyexpress.com/api/v1/message-card-image/all?country_code=dk&language_code=da')
+    .then(response => response.json())  // Convert response to JSON
+    .then(data => {
+        // Access the 'data' array from the response object
+        const items = data.data;
+
+        const imageGallery = document.getElementById('image-gallery');
+
+        // Loop through the array and add image elements as background images
+        items.forEach(item => {
+            if (item.is_active) {  // Check if the item is active
+                const cardDiv = document.createElement('div');
+                cardDiv.classList.add('card-option', 'pp_handleRadioClick', 'designedCard');  // Add 'card-option' and 'pp_handleRadioClick' class to the div
+
+                // Original image URL
+                const imageUrl = item.image;
+
+                // Set the image as the background (without modifying the original URL)
+                cardDiv.style.backgroundImage = `url(${imageUrl})`;
+
+                // Add data-image-url attribute with 'https:' prefixed
+                const secureUrl = imageUrl.startsWith('https:') ? imageUrl : `https:${imageUrl}`;
+                cardDiv.setAttribute('data-image-url', secureUrl);
+
+                const priceElement = document.createElement('span');
+                priceElement.textContent = item.price + 'kr';  // Display the price
+
+                // Append the price element to the card div
+                cardDiv.appendChild(priceElement);
+
+                // Append the card div to the image gallery
+                imageGallery.appendChild(cardDiv);
+            }
+        });
+    })
+    .catch(error => {
+        console.error('Error fetching data:', error);
+    });
+
+// $(document).ready(function() {
+//     // Use event delegation for dynamically created .card-option elements
+//     $('#image-gallery').on('click', '.pp_handleRadioClick', function() {
+        
+//         document.getElementById('closePreview').click();
+//       // Get the data-image-url from the clicked card
+//       var imageUrl = $(this).data('image-url');
+
+//       // Set the value of the element with id card_url
+//       $('#card_url').val(imageUrl);
+      
+//     });
+
+//     $('#image-gallery').on('click', '.card-option:not(.pp_handleRadioClick)', function() {
+//         // Call the removeordernote function for non-api cards (like "Continue without card")
+//         removeordernote();
+//         $('body').addClass('msgcarselected');
+//     });
+
+  
+// });          
+
+                  
+      $(document).ready(function() {
+        const uploadedImageUrl = localStorage.getItem('uploadedImageUrl');
+        
+        if (uploadedImageUrl) {
+          $('#selectedCard').attr('src', uploadedImageUrl);
+        }
+
+        $('#image-gallery').on('click', '.designedCard', function() {
+          $('.card-option').removeClass('selected');
+          $(this).addClass('selected');
+          $('body').addClass('card-selected');
+
+          const imageUrl = $(this).attr('data-image-url');
+          if (imageUrl) {
+            $('#selectedCard').attr('src', imageUrl);
+          }
+        });
+
+        $('#image-gallery').on('click', '.uploaded-card', function() {
+          $('.card-option').removeClass('selected');
+          $(this).addClass('selected');
+          $('body').addClass('card-selected');
+
+          const imageUrl = $(this).attr('data-image-url');
+          if (imageUrl) {
+            $('#selectedCard').attr('src', imageUrl);
+          }
+        });
+
+        localStorage.removeItem('uploadedImageUrl');
+      });
+
+        $(document).on('click', '.pp_handleRadioClick', function () {
+          // Get the data-image-url attribute of the clicked card
+          const imageUrl = $(this).data('image-url');
+          
+          // Update the value of the hidden input field
+          $('#pp_gift_card_url').val(imageUrl);
+          $('#pp_gift_card_price').val(30);
+      });
+
+    </script>

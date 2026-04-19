@@ -1,0 +1,2385 @@
+{{ 'new-custom.css' | asset_url | stylesheet_tag }}
+<!-- Quill core styles and scripts -->
+<link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+<script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+
+<!-- Emoji support for Quill -->
+<link href="https://cdn.jsdelivr.net/npm/quill-emoji/dist/quill-emoji.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/quill-emoji/dist/quill-emoji.js"></script>
+
+<style>
+  .forDa{
+    display: none;
+  }
+  .forEn{
+    display: none;
+  }
+  [lang="da"] .forDa{
+    display: block !important;
+  }
+  [lang="en"] .forEn{
+    display: block !important;
+  }
+  .toggle_shipping_protection{
+    width: 100%;
+    margin-bottom: 20px;
+  }
+  .main_shipping_protection {
+    display: flex;
+    align-items: center;
+    padding-top: 22px;
+  }
+  .main_shipping_protection .switch-container{
+    width: 100%;
+    padding-left: 10px;
+  }
+  #giftMessageContainer{
+    width: 95%;
+  }
+
+.pp_redesign_v3 .re-variant-option-content {
+    width: 90% !important;
+}
+  /* Styling for No card */
+  .no_card_option span {
+    background-color: #f0f0f0;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-right: 15px;
+  }
+
+  /* Styling for Card option */
+  .switch-container {
+    position: relative;
+    gap: 20px;
+  }
+.switch-track{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+  .switch-track img{
+    width: 100%;
+    height: 100%;
+  }
+  .option-label {
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Checkbox design */
+  .switch-checkbox {
+     width: 1.3em;
+    height: 1.3em;
+    background-color: white;
+    border-radius: 50%;
+    vertical-align: middle;
+    border: 2px solid #FFAD05;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+    cursor: pointer;
+  }
+.gift-message{
+    flex-direction: column;
+    gap: 5px;
+}
+  .toggle_shipping_protection h2{    
+    display: block;
+    font-size: 20px;
+    color: #000;
+    margin-bottom: 10px;
+    font-weight: 600;
+    padding-bottom: 0;
+  }
+  .prepacked_blandSelv h2{
+    font-size: 26px;
+    z-index: 11;
+    width: 100%;
+    text-align: center;
+    color: #fff;
+  }
+   @media only screen and (max-width: 767px) {
+     .switch-track{
+        padding: 20px 0;
+    }
+
+  .shipping_protection_flex {
+    width: 95% !important;
+    padding: 8px 18px;
+  }
+  .toggle_shipping_protection h2 {
+    font-size: 16px !important;
+    padding-bottom: 0px !important;
+    margin-bottom: 0px !important;
+    text-align: left;
+    padding-left: 10px;
+}
+ .search-box {
+    padding: 2px 12px !important;
+    font-size: 10px !important;
+    position: absolute;
+    top: 8px;
+    right: 0;
+    z-index: 11111;
+}
+  .main_shipping_protection .switch-container {
+    padding-left: unset !important;
+}
+  .chooseSelfMix .switch-track {
+    gap: 10px !important;
+}
+ .switch-track {
+    padding: 0px !important;
+}
+  .chooseSelfMix .option-label {
+    padding: 10px !important;
+}
+  #giftMessageContainer {
+    width: 90% !important;
+}
+   }
+ 
+  .v_description ul li{
+    display: flex;
+    gap: 6px;
+  }
+  .product-detailv3{
+    max-width: 100% !Important;
+  }
+  .gift-message label{
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+  }
+  .noteText{
+    color: #6E4695 !important;
+  }
+  .cart-notes{
+    border-radius: 4px;
+    min-height: 80px;
+  }
+  .addingCard #toggleSwitch{
+    transform: translate(0px, -10px);
+  }
+  .chooseSelfMix .switch-track {
+    gap: 6px;
+    width: auto !important;
+}
+
+  .chooseSelfMix .option-label{
+    border: 1px solid #FFAD05;
+    width: auto !important;
+    padding: 10px 40px;
+    border-radius: 10px;
+  }
+  .sticky .submit-wrapper{
+    max-width: 100% !important;
+  }
+  .v_description img{
+    object-fit: contain;
+  }
+  @media only screen and (max-width: 767px) {
+  [for="CartNoteDrawer"]{
+    margin-left: 0 !important;
+  }
+  .mclose-button {
+    padding: 10px 10px 12px !important;
+    font-size: 12px;
+  }
+  .pp_addcandybarPara {
+    font-size: 12px !important;
+}  
+    .v_description ul li:nth-last-child(1),
+    .v_description ul li:nth-last-child(2) {
+        display: none;
+    }
+  }
+
+
+/* form v3 */
+
+
+.layer {
+  background: rgba(0, 0, 0, 0.2);
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  transition: opacity 1s linear, visibility 1s linear, z-index 1s linear;
+  z-index: 99;
+}
+
+.layer.is-open {
+  z-index: 999;
+  opacity: 1;
+  visibility: visible;
+}
+
+.layer.is-open .pp_modal {
+  opacity: 1;
+  visibility: visible;
+}
+.pp_modal__button-wrap {
+  position: absolute;
+  background: #6E4695;
+  padding: 10px 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  z-index: 999;
+  justify-content: center;
+  gap: 10px;
+}
+
+.mclose-button {
+  position: relative;
+  background: orange;
+  border: 1px solid #ffa500;
+  border-radius: 50%;
+  padding: 10px 30px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s ease-in-out;
+  color: #fff;
+  font-weight: 600;
+}
+.js-mclose-button_selfmix{
+  opacity: 0.8;
+  pointer-events: none;
+}  
+.js-mclose-button{
+  opacity: 0.8;
+  pointer-events: none;
+}  
+.msgcarselected.card-selected .js-mclose-button{
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}  
+.candy-over .js-mclose-button_selfmix{
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+.candy-over .pp_modal__content [data-qty-plus]{
+  opacity: 0.5;
+  pointer-events: none;
+}
+.candy-over .pp_modal__content .candyBoxBuyButton.candyBoxBuyButtonPnM{
+  opacity: 0.5;
+  pointer-events: none;
+}
+.mclose-button:hover {
+  background: #fff;
+  color: #000;
+}
+.pp_modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin-right: auto;
+  margin-left: auto;
+  width: 80%;
+  min-width: 440px;
+  transition: visibility 0.7s linear, opacity 0.7s linear;
+}
+.js-pp_modal_selfmix .pp_modal{
+  opacity: 0;
+  visibility: hidden;
+}
+.js-pp_modal_selfmix{
+  background: rgba(0, 0, 0, 0.2);
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1slinear, visibility 1slinear, z-index 1slinear;
+}
+.pp_modal__inner {
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+  background: #fff;
+  box-shadow: 3px 4px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 13px;
+  display: block;
+  padding: 21px 8px 21px;
+  height: auto;
+}
+
+.pp_modal__content {
+  padding-top: 45px;
+  padding-bottom: 23px;
+}
+
+.pp_modal__button-area {
+  max-width: 843px;
+  margin-right: auto;
+  margin-left: auto;
+  margin-top: 17px;
+  padding-top: 15px;
+}
+.pp_cards{
+  display: flex;
+  align-items: center;
+}
+.pp_modal__contents{
+  max-height: 75vh;
+  overflow: scroll;
+  overflow-x: hidden;
+  padding: 20px;
+  min-height: 75vh;
+}
+  .candyBoxBuyButton{
+    cursor: pointer;
+  }
+
+  .editCandies{
+    text-decoration: underline;
+    cursor: pointer;
+    display: none;
+  }
+  .product-detailv3 .submit-wrapper {
+    margin-left: 0 !important;
+}
+  .product-detailv3 .candyBoxBuyButton{
+    border-radius: 10px !important;
+  }
+  .editCandies img{
+    max-width: 30px;
+  }
+  #cusMessageCard{
+    display: none;
+  }
+  @media (max-width: 375px) {
+    .product-detailv3V3 {
+        max-width: 100% !important;
+    }
+    .pp_modal__inner {
+        max-width: 76% !important;
+    }
+}
+
+   /* pp_redesign_v1 */
+    .pp_redesign_v1 .productImage{
+      width: 50% !important;
+    }
+    .pp_redesign_v1 .productContent {
+      padding-left: 0px !important;
+      width: 50% !important;
+      height: auto;
+  }
+     .productContent::-webkit-scrollbar {
+      width: 0px;
+  }
+    .productContent::-webkit-scrollbar-thumb {
+      background: #e9dae8;
+      border-radius: 10px;
+  }
+    .pp_redesign_v1 .topContentProduct {
+      justify-content: space-between;
+      width: 100% !important;
+      gap: 50px;
+    }
+    .productBoxContent{
+      background: #FFF3DA;
+    }
+    .productBoxContent-items {
+      max-width: 1130px;
+      margin: 0 auto;
+      padding-bootom: 50px;
+    }
+    .productBoxContentHeadline{
+      max-width: 1130px;
+      margin: 0 auto;
+    }.productBoxContent{
+      padding: 80px 0;
+    }
+    .se_img-box {
+      display: flex;
+      justify-content: space-evenly;
+      box-sizing: border-box;
+
+    }
+    .video-with-text{
+      display: flex;
+      padding-top: 40px;
+      justify-content: space-between;
+      gap: 60px;
+    }
+    .se_content {
+      text-align: center;
+      padding: 5px;
+      box-sizing: border-box;
+      flex: 0 0 25%;
+      font-size: 12px;
+    }
+    .se_content img {
+      max-width: 100%;
+      height: auto;
+      margin: 8px auto;
+      min-height: 59px;
+    }
+    .se_banner-img{
+      max-width: 50%;
+    }
+    .se_banner-img img{
+      max-width: 100%;
+    }
+
+    .se_title{
+        font-weight: 700;
+        font-size: 14px;
+    }
+    .se_title-bottom{
+        font-size: 12px;
+    }
+
+
+    .text-se_content{
+        font-size: 16px;
+        padding: 5px;
+
+    }
+
+    .video-se_content {
+        position: relative;
+        max-width: 50%;
+        max-height: 425px;
+
+    }
+
+    .se_video {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+
+    }
+
+    .se_play-button {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        cursor: pointer;
+        opacity: 0;
+    }
+    .video-se_content:hover .se_play-button{
+      opacity: 1;
+    }
+  .video-se_content i{
+    color: #ED9F44;
+    font-size: 40px;
+  }
+  .pp_redesign_v1 .se_prod-description{
+      padding-top: 100px ;
+    }
+    .pp_redesign_v1 .productBoxContentHeadline{
+    padding-bottom: 30px;
+  }
+    .christmas_top_img{
+      width: 100%;
+    }
+
+  .pp_redesign_v1 .sticky {
+      padding: 16px 0;
+    }
+  .pp_redesign_v1 .sticky .product-card__title{
+      display: none !important;
+  }
+  .pp_redesign_v1 .sticky .pp_productv3{
+      width: 100%;
+      gap: 10px;
+  }
+   .pp_redesign_v1 .candyBoxBuyButton{
+      padding: 11px 16px !important;
+    }
+    .pp_redesign_v1 .sticky #AddToCartText-custom{
+      font-size: 14px !important;
+    }
+
+  .pp_redesign_v1 .productLabel{
+      color: #fdac2b;
+      font-weight: 700;
+  }
+    .var__pop-text span{
+  	position: absolute;
+  	transform: translate(0px, 0px);
+  	left: 0;
+  	display: flex;
+  	color: #fff;
+  	font-size: 8px;
+  	border-radius: 8px 0px 0px;
+  	background: #9458FF;
+  	width: 16%;
+  	height: 22px;
+  	font-weight: 600;
+  	justify-content: center;
+  	align-items: center;
+  	line-height: 130%;
+  }
+  .var__inner{
+  	display: flex;
+  	align-items: center;
+  	gap: 15px;
+  }
+  .var__inner__info{
+  	display: flex;
+  	justify-content: space-between;
+  	width: 100%;
+  	padding: 10px;
+  	align-items: center;
+  	gap: 10px;
+  }
+  .var__info__left{
+  	display: flex;
+  	flex-direction: column;
+  	width: 65%;
+  }
+  .var__inner__check{
+  	display: block !important;
+  	border-radius: 50%;
+  	position: absolute;
+  	left: 24px;
+  	top: 25px;
+  }
+  .var__inner__img{
+  	width: 100px;
+  	height: auto;
+  }
+  .prod-variants input{
+  	appearance: none;
+  }
+  .prod-variants label{
+  	width: 100%;
+  	font-size: 16px;
+  	text-transform: inherit;
+  	margin-bottom: 10px;
+  	display: block;
+  	padding: 0px 15px;
+  	position: relative;
+  	border: 2px solid #D6D6D6;
+  	border-radius: 5px;
+  	cursor: pointer;
+  }
+  .var__save{
+  	background: #C62315;
+  	padding: 4px;
+  	font-weight: 600;
+  	color: #fff;
+  	font-size: 12px;
+  	border-radius: 6px;
+  	text-align: center;
+  }
+  .var__title{
+  	color: #4d4d4d;
+  	font-size: 16px;
+  	font-weight: 700;
+  }
+  .var__title.var__price{
+  	color: #C62315;
+  	font-size: 18px;
+  	font-weight: 700;
+  }
+  .var__save.var__comp{
+  	text-decoration: line-through;
+  }
+  span.var__title__ship{
+  	font-size: 16px;
+  	color: #000;
+  }
+  .prod-variants input:checked+label{
+  	border: 2px solid #C62315;
+  	border-radius: 10px;
+  }
+  span.popular_text{
+  	position: absolute;
+  	right: -29px;
+  	top: -9px;
+  	display: block;
+  	z-index: 9999999;
+  	width: 90px;
+  }
+  .prod-variants input{
+  	appearance: none;
+  	height: 0;
+  	width: 0;
+  	overflow: hidden;
+  	position: absolute;
+  }
+    .re-delivery-info{
+      padding: 5px 0;
+    }
+    .re-delivery-info .twb-text-white{
+      color: #6E4695 !important;
+    }
+    .re-delivery-info .time-countdown{
+      color: #FFAD05 !important;
+    }
+    .v_description::before{
+      content: "";
+      display: block;
+      width: 100%;
+      height: 1px;
+      background-color: #6E4695;
+      margin-bottom: 10px;
+    }
+    #shopify-section-{{ section.id  }} .pp_redesign_v1 .candyBoxBuyButton{
+      width: 50% !important;
+      margin: 0 !important;
+      font-size: 15px !important;
+    }
+    .pp_redesign_v1 .pp_productv3{
+      width: 100%;
+    }
+    #shopify-section-{{ section.id  }} .pp_redesign_v1 .product-card__btn-wrapper{
+      width: 36%;
+      margin-bottom: 16px;
+    }
+    #shopify-section-{{ section.id  }} .submit-wrapper{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pp_redesign_v1 .product-detailv3 .submit-wrapper{
+      width: 100%;
+    }
+    .re_v1_container .productPriceContent {
+      margin-bottom: 10px !important;;
+  }
+    .pp_redesign_v1 .productImage img{
+      max-height: 100%;
+      background: #D3B5D180;
+      width: 100%;
+      border-radius: 10px;
+      object-fit: contain;
+     }
+    .pp_redesign_v1 .productImage {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      background-color: {{section.settings.bgcolor}};
+      border-radius: 10px;
+    }
+  .upsell_mb{
+    display: none;
+  }
+  @media screen and (max-width: 767px){
+    #shopify-section-{{ section.id  }} .pp_total-price{
+      display: none;
+    }
+    #shopify-section-{{ section.id  }} .pp_redesign_v1 .candyBoxBuyButton{
+      width: 54% !important;
+      margin: 0 !important;
+    }
+    #shopify-section-{{ section.id  }} .pp_redesign_v1 .product-card__btn-wrapper{
+      width: 30%;
+      margin-bottom: 0 !important;
+      margin-top: 6px;
+    }
+    #shopify-section-{{ section.id  }} .jss-qty__wrapper{
+      height: 30px !important;
+    }
+    .product-card__qty-wrapper button {
+      height: 22px !important;
+      width: 22px !important;
+    }
+    .product-card__qty-wrapper div {
+      font-size: 16px !important;
+    }
+    #shopify-section-{{ section.id  }} #AddToCartformv3{
+      font-size: 14px !important;
+      height: 30px !important;
+    }
+  	span.var__title__ship{
+  		font-size: 10px !important;
+  	}
+  	 .var__title{
+  		color: #4d4d4d;
+  		font-size: 10px !important;
+  	}
+  	 .var__title.var__price{
+  		font-size: 14px !important;
+  	}
+  	 .var__save{
+  		font-size: 10px !important;
+  	}
+  	 .var__pop-text span{
+  		width: 20% !important;
+  	}
+   .pp_productv3.block-flex > div {
+        width: 92% !important;
+    }
+   .pp_productv3.block-flex [type=submit] {
+        width: 92% !important;
+    }
+    .pp_productv3{
+        justify-content: center !important;
+    }
+  }
+  @media only screen and (min-width: 768px) and (max-width: 990px){
+  .pp_redesign_v1 .topContentProduct {
+    gap: 0 !important;
+}
+  .pp_redesign_v1 .topContentProduct{
+    flex-direction: column;
+    align-items: center;
+  }
+  .pp_redesign_v1 .productContent {
+    width: 70% !important;
+    padding: 20px 0;
+} 
+  .pp_redesign_v1 .productImage {
+    width: 70% !important;
+} 
+    .upsell_desc{
+      display: none;
+    }
+    .upsell_mb{
+      display: block !important;
+      max-width: 90%;
+    }
+  }
+  @media only screen and (min-width: 991px) and (max-width: 1599px)  {
+  .pp_redesign_v1 .productImage img {
+    max-height: 350px !important;
+    margin-bottom: 20px;
+  }
+  .pp_redesign_v1 .productImage {
+    max-height: 500px;
+  }
+   .pp_redesign_v1 .type-style-h2-bold {
+    font-size: 26px !important;
+}
+  .re-variant-option-content h2 {
+    font-size: 14px !important;
+}
+  .re-variant-option-content p {
+    font-size: 18px !important;
+}
+    .chooseSelfMix .option-label {
+    padding: 10px 20px !important;
+}
+    .page-container {
+      padding: 0 20px !important;
+    }
+   .upsell__checkbox .product-image {
+    max-height: 120px;
+}
+  }
+  @media screen and (width: 767.2px){
+  	span.var__title__ship{
+  		font-size: 10px !important;
+  	}
+  	 .var__title{
+  		color: #4d4d4d;
+  		font-size: 10px !important;
+  	}
+  	 .var__title.var__price{
+  		font-size: 14px !important;
+  	}
+  	 .var__save{
+  		font-size: 10px !important;
+  	}
+  	 .var__pop-text span{
+  		width: 20% !important;
+  	}
+
+  }
+
+
+    /* For desktop screen */
+    @media only screen and (min-width: 1024px) {
+
+
+    .se_img-box{
+        max-width: 100%;
+        margin-top: 60px;
+    }
+    .se_content {
+        text-align: center;
+        padding: 5px;
+        box-sizing: border-box;
+        flex: 0 0 25%;
+        font-size: 12px;
+    }
+
+    .text-se_content{
+        max-width: 75%;
+
+    }
+    }
+
+    /* For tablet */
+    @media only screen and (min-width: 768px) and (max-width: 1023px) {
+        .text-se_content{
+        max-width: 50%;
+    }
+
+    .se_video {
+        width: 100%;
+        height: 285px;
+        display: block;
+        object-fit: cover;
+    }
+
+    .se_img-box {
+        max-width: 100%;
+    }
+
+    }
+
+    /* For mobile */
+@media only screen and (max-width: 767px) {
+    .upsell_desc{
+      display: none;
+    }
+    .upsell_mb{
+      display: block !important;
+      max-width: 90%;
+    }
+    .upsell__bundle {
+      width: 90% !important;
+      margin: 0 auto;
+  }
+  .pp_redesign_v1 .productImage img {
+      width: 92% !important;
+  }
+   .se_img-box {
+      display: flex;
+      margin: 0 ;
+      max-width: 100%;
+      overflow: scroll;
+  }
+    .se_content {
+      flex: 0 0 50% !important;
+  }
+    .video-with-text {
+      gap: 30px !important;
+      flex-direction: column;
+  }
+    .video-se_content {
+      max-width: 80% !important;
+      margin: 0 auto;
+  }
+    .pp_redesign_v1 .productImage{
+      width: 100% !important;
+    }
+    .pp_redesign_v1 .productContent{
+      width: 100% !important;
+      height: unset !Important;
+      overflow: hidden !important;
+    }
+    .pp_redesign_v1 #AddToCartText-custom{
+      font-size: 13px !important;
+    }
+    .pp_redesign_v1 .productBoxContentHeadline {
+      padding-bottom: 0 !important;
+      padding-left: 30px;
+  }
+    .product-detailv3 select[class^=variant__input] {
+      width: 87% !important;
+  }
+    .pp_redesign_v1 .productImage {
+      margin: 20px 0 !important;
+  }
+    .se_img-box {
+      justify-content: flex-start !important;
+      padding-bottom: 10px;
+  }
+    .pp_redesign_v1 .se_prod-description {
+      padding-top: 20px !important;
+  }
+    .pp_redesign_v1 .productLabel{
+      text-align: center;
+      }
+    .pp_redesign_v1 .productBoxContent {
+      padding-bottom: 50px !important;
+  }
+    .christmas_top_img {
+      height: 100px;
+      object-fit: cover;
+  }
+    .pp_redesign_v1 .topContentProduct {
+      width: 100% !important;
+      margin-top: 0 !important;
+  }
+    .pp_redesign_v1 .productBoxContent-items{
+      display: grid !important;
+      grid-template-columns: 1fr 1fr;
+      text-align: center;
+      justify-items: center;
+    }
+    .pp_redesign_v1 .variant__input-custom option{
+      font-size: 16px;
+      padding-left: 10px;
+    }
+    .product-detailv3 select[class^=variant__input]{
+      font-size: 16px !important;
+      }
+    .productContentHeadline {
+       font-size: 22px !important;
+      }
+    .re-delivery-info {
+      font-size: 12px;
+      display: flex;
+      width: 100%;
+      align-items: flex-start;
+  }
+    .productPriceContent {
+      margin-bottom: 10px !important;
+  }
+    .product-detailv3{
+      margin-top: 0 !Important;
+      margin-bottom: 0 !Important;
+      }
+     #selectedProductImage{
+      max-height: 150px;
+      margin: 0 auto;
+     }
+    .pp_redesign_v1 .sticky .pp_productv3 {
+      padding: 0;
+  }
+    .pp_redesign_v1 .sticky {
+      padding: 10px 0 14px !important;
+    }
+    .pp_redesign_v1 .sticky .product-card__btn-wrapper{
+      height: 40px !Important;
+    }
+    .product-detailv3 .product-card__qty-wrapper {
+      height: 30px !important;
+      margin-top: 0px !important;
+  }
+    .pp_redesign_v1 .candyBoxBuyButton {
+      padding: 4px 8px !important;
+  }
+    .re_v1_container{
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+    .re_v1_container .productContentHeadline{
+      padding-left: 14px !important;
+      padding-right: 14px !important;
+    }
+    .re_v1_container .re-delivery-info{
+      padding-left: 14px !important;
+      padding-right: 14px !important;
+    }
+    .re_v1_container .productPriceContent{
+      padding-left: 14px !important;
+      padding-right: 14px !important;
+    }
+    .re_v1_container .product-card__title{
+      padding-left: 14px !important;
+      padding-right: 14px !important;
+      margin-bottom: 0 !important;
+    }
+    .re_v1_container .v_description{
+      padding-left: 14px !important;
+      padding-right: 14px !important;
+    }
+    .re_v1_container .variant-wrapper{
+      padding-left: 14px;
+    }
+    .sticky .pp_productv3.block-flex>div:first-child {
+      padding: 0 !important;
+    }
+  
+  #shopify-section-{{ section.id }} .pp_redesign_v3 .submit-wrapper{
+    padding: 0 14px;
+  }
+    }
+
+
+  html.drawer_locked .drawer_overlay {
+    opacity: .8;
+    z-index: 999;
+}
+  .pp_total-price{
+    padding: 0 4px;
+  }
+</style>
+{% assign today_day = 'now' | date: '%a' %}
+{% assign time_hour = 'now' | date: '%H' %}
+<span id="dis_variantPrice" style="display: none;">{{ product.price | money }}</span>
+<span id="dis_upsellPrice" style="display: none;"></span>
+<span id="dis_cardPrice" style="display: none;"></span>
+{% capture timer %}
+  <div class="x announcement-link-text type-style-p-regular twb-flex twb-flex-col twb-items-center md:twb-items-start">
+    {% if section.settings.holidaytext != blank %}
+      <span class="twb-text-white">{{ section.settings.holidaytext }}</span>
+    {% elsif today_day == 'Fri' and time_hour >= '14' %}
+      <span class="twb-text-white">{{ section.settings.weekendtext }}</span>
+    {% elsif today_day == 'Sat' %}
+      <span class="twb-text-white">{{ section.settings.weekendtext }}</span>
+    {% elsif today_day == 'Sun' and time_hour < '14' %}
+      <span class="twb-text-white">{{ section.settings.weekendtext }}</span>
+    {% elsif section.settings.order_before != blank %}
+      <div>
+        <span class="twb-text-white"  style="{% if section.settings.enablefontchange %} color: {{ section.settings.fontchange }} !important; {% endif %}">{{ section.settings.order_before }}</span>
+        <span class="time-countdown twb-text-brand-green" data-time></span>
+      </div>
+    {% endif %}
+  </div>
+{% endcapture %}
+{%- assign current_variant = product.selected_or_first_available_variant %}
+{% if section.settings.addtopimage %}
+  <img class="christmas_top_img" src="{{ section.settings.image | img_url: 'master' }}" alt="{{ section.settings.image.alt | escape }}">
+{% endif %}
+<div class="section-container pp_redesign_v1 pp_redesign_v3"  style="margin: 0 auto; {% if section.settings.bgimagelarge != blank %}background-image: url({{ section.settings.bgimagelarge | img_url: 'master' }});background-size: cover; background-repeat: no-repeat; background-position: bottom;padding: 60px 0;{% endif %}">
+  <div class="page-container re_v1_container">
+    <div class="topContentProduct flex" {% if section.settings.bgimagelarge != blank %} style="margin-top: 0 !important;" {% else %} style="margin-top: 20px;"{% endif %}>
+      <div class="productImage">
+        <img id="selectedProductImage" src="{{ product | image_url: width: 600 }}" alt="Selected-product-image">
+        {% assign upsellProduct = product.metafields.custom.upsell_product.value %}
+
+        {% if section.settings.showUpsell and upsellProduct and upsellProduct.available %}
+          <div class="upsell_desc">
+            {% render 'toggleUpsell' %}
+          </div>
+        {% endif %}
+
+      </div>
+      <div class="productContent" {% if product.variants.size == 1 %}pp_defVariant_data-weight="{{ product.variants.first.weight }}" {% endif %}>
+        <h1 class="productContentHeadline type-style-h2-bold" style="{% if section.settings.enablefontchange %} color: {{ section.settings.fontchange }} !important; {% endif %}">
+          {{ product.title }}
+        </h1>
+        <div class="re-delivery-info"  style="{% if section.settings.enablefontchange %} color: {{ section.settings.fontchange }} !important; {% endif %}">
+          {{ timer }}
+        </div>
+        <div class="productPriceContent">
+          <span class="productPrice type-style-h2-bold" id="productPrice">
+            {% if product.variants.size > 1 %}
+              Fra {{ product.price_min | money }}
+            {% else %}
+              {{ product.price | money }}
+            {% endif %}
+          </span>
+
+        </div>
+
+
+        <!-- USP -->
+        {% if section.settings.showUSP %}  
+          <div class="v_description" style="{% if section.settings.enablefontchange %} color: {{ section.settings.fontchange }} !important; {% endif %}">
+            <ul>  
+            {% assign default_variant = product.variants.first %}
+            
+            {% if default_variant %}
+              {% if default_variant.metafields.custom.selling_point_1 != blank %}
+                <li><img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/tjek-ikon-gul.png?v=1745482932" alt="Gult flueben-ikon med sort baggrund – symbol på godkendelse eller færdiggørelse.">
+                  <span id="selling_point1">{{ default_variant.metafields.custom.selling_point_1 }}</span>
+                </li>
+              {% endif %}
+            
+              {% if default_variant.metafields.custom.selling_point_2 != blank %}
+                <li><img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/tjek-ikon-gul.png?v=1745482932" alt="Gult flueben-ikon med sort baggrund – symbol på godkendelse eller færdiggørelse.">
+                  <span id="selling_point2">{{ default_variant.metafields.custom.selling_point_2 }}</span>
+                </li>
+              {% endif %}
+            
+              {% if default_variant.metafields.custom.selling_point_3 != blank %}
+                <li><img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/tjek-ikon-gul.png?v=1745482932" alt="Gult flueben-ikon med sort baggrund – symbol på godkendelse eller færdiggørelse.">
+                  <span id="selling_point3">{{ default_variant.metafields.custom.selling_point_3 }}</span>
+                </li>
+              {% endif %}
+            
+              {% if default_variant.metafields.custom.selling_point_4 != blank %}
+                <li><img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/tjek-ikon-gul.png?v=1745482932" alt="Gult flueben-ikon med sort baggrund – symbol på godkendelse eller færdiggørelse.">
+                  <span id="selling_point4">{{ default_variant.metafields.custom.selling_point_4 }}</span>
+                </li>
+              {% endif %}
+            {% endif %}
+             </ul>
+          </div>  
+         {% endif %}
+
+{%- form 'product', product, id: form_id, class: 'product-single__form' -%}
+      {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            {%- liquid
+              if settings.product_color_swatches
+                assign is_color = false
+                assign color_option_index = 0
+                assign swatch_trigger = 'products.general.color_swatch_trigger' | t | downcase
+                assign color_option_index = forloop.index0
+                assign downcased_option = option.name | downcase
+                if downcased_option contains swatch_trigger
+                  assign is_color = true
+                elsif swatch_trigger == 'color' and downcased_option contains 'colour'
+                  assign is_color = true
+                endif
+              endif
+            -%}
+      	<div class="product-detailv3V3">
+            <div class="product-card__title type-style-h3-bold"> Vælg variant </div>
+      
+              {%- render 'pp_variants_v3',
+                section_id: section_id,
+                option: option,
+                forloop: forloop
+              -%}
+      
+      	</div>
+          {%- endfor -%}
+        {%- endunless -%}
+        <select name="id" id="ProductSelect-custom" class="product-single__variants no-js" data-variant-select>
+          {%- for variant in product.variants -%}
+          {%- if variant.available -%}
+          <option id="noVar_pId" {% if variant == product.selected_or_first_available_variant %}
+                  selected="selected"{% endif %}
+                  value="{{ variant.id }}">
+            {{ variant.title }} - {{ variant.price | money_with_currency }}
+          </option>
+          {%- else -%}
+          <option disabled="disabled">
+            {{ variant.title }} - {{ 'products.product.sold_out' | t }}
+          </option>
+          {%- endif -%}
+          {%- endfor -%}
+        </select>
+  
+       <!-- properties  -->
+        {% assign first_variant = product.variants.first %}
+        <input type="hidden" id="allergies" name="properties[_bag_type]" value="gift">
+        <input type="hidden" id="p_pName" name="properties[Name]" value="{{ product.title }}">
+        <input type="hidden" id="p_id" name="properties[ID]" value="">
+        <input type="hidden" id="p_amount" name="properties[Amount]" value="1">
+        <input type="hidden" id="is_gift" name="properties[_is_gift]" value="true">
+        <input type="hidden" id="giftMessageHidden" name="properties[_Note]">
+        <input type="hidden" id="pp_Gift_LineItems" name="properties[_Gift_LineItems]" value='{"Gift_LineItems":[{"name":"Standard miks","id":47068579856715,"weight":{{ first_variant.weight }},"quantity":1}]}'>
+        
+        {%- if product.variants.size > 1 -%}
+          {% if first_variant.featured_image %}
+            <input type="hidden" id="pp_vImgUrl" name="properties[_image_url]" value="https:{{ first_variant.featured_image.src | img_url: 'master' }}">
+         {% else %} 
+            <input type="hidden" id="pp_vImgUrl" name="properties[_image_url]" value="https:{{ product.featured_image.src | img_url: 'master' }}"> 
+        {% endif %}
+          <!-- If the product has variants -->
+          <input type="hidden" id="pp_variant_title" name="properties[_variant_title]" value="{{ product.variants.first.title }}">
+          <input type="hidden" id="pp_variant_id" name="properties[_variant_id]" value="{{ product.variants.first.id }}">
+        {%- else -%}
+          {% if first_variant.featured_image %}
+            <input type="hidden" id="pp_vImgUrl" name="properties[_image_url]" value=" ">
+         {% else %} 
+            <input type="hidden" id="pp_vImgUrl" name="properties[_image_url]" value=" "> 
+        {% endif %}
+          <!-- If the product has no variants -->
+          <input type="hidden" id="pp_variant_title" name="properties[_variant_title]" value=" ">
+          <input type="hidden" id="pp_variant_id" name="properties[_variant_id]" value=" ">
+        {%- endif -%}
+  
+        <input type="hidden" id="pp_gift_card_url" name="properties[_gift_card_url]" value=" ">
+        <input type="hidden" id="pp_gift_card_price" name="properties[_gift_card_price]" value=" ">
+        {% comment %}<input type="hidden" id="customLabel" name="properties[_custom_label]" />{% endcomment %}
+        <input type="hidden" id="pp_defVariant_id" name="" value="{{ product.variants.first.id }}">
+
+      {% if section.settings.showCard %}
+        <!-- message card   -->
+        {% render 'product-addons-gm',
+          product_addon : section.settings.product_addon,
+          addon_bg : section.settings.addon_bg,
+          checkbox_active_color : section.settings.checkbox_active_color,
+          checkbox_size : section.settings.checkbox_size,
+          image_size : section.settings.image_size,
+          image_size_mb : section.settings.image_size_mb,
+          image_type : section.settings.image_type,
+          title_size : section.settings.title_size,
+          title_size_mb : section.settings.title_size_mb,
+          font_weight : section.settings.font_weight,
+          price_size : section.settings.price_size,
+          price_size_mb : section.settings.price_size_mb,
+          free_gift_info : section.settings.free_gift_info,
+          title_color : section.settings.title_color,
+          price_color : section.settings.price_color,
+          price_opacity : section.settings.price_opacity
+        %}
+      {% endif %}  
+      
+        <div id="cusMessageCard"><span id="cusMessageCardVname">{{ product.title }}</span></div>
+
+        
+        <!-- self mixing -->
+        {% if section.settings.showSelfMixing %}
+        <div class="toggle_shipping_protection chooseSelfMix">
+          <h2>{{ section.settings.mixingblockTitle }}</h2>
+          <div class="switch-container pp_cards">
+            <label class="switch-track pp_standardMix">
+              <input type="checkbox" id="toggleSwitch checkStandard" class="switch-checkbox" checked>
+              <span class="option-label">Favorit slikmix</span>
+            </label>
+            <label class="switch-track js-pp_modal-button_selfmix">
+              <input type="checkbox" id="toggleSwitch" class="switch-checkbox checkSelf">
+              <span class="option-label">Bland selv</span>
+            </label>
+            <label class=" editCandies"><img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/edit.png?v=1737528482"  alt="edit-candies"></label>
+    
+            <div class="layer js-pp_modal_selfmix">
+              <div class="pp_modal">
+                <div class="pp_modal__inner">
+            
+                  <div class="pp_modal__button-wrap">
+                    <div class="mclose-button js-mclose-button-standard">
+                      Annuller
+                    </div>
+                    <div class="mclose-button js-mclose-button_selfmix">
+                      Gem og luk
+                    </div>
+                  </div>
+            
+                  <div class="pp_modal__contents">
+                    <div class="pp_modal__content">
+                      
+                    {% render 'self_mixing' %}
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+    
+          </div>
+        </div>
+        {% endif %}
+        {% assign upsellProduct = product.metafields.custom.upsell_product.value %}
+
+        {% if section.settings.showUpsell and upsellProduct and upsellProduct.available %}
+          <div class="upsell_mb">
+            {% render 'toggleUpsell_mobile' %}
+          </div>
+        {% endif %}
+
+         <!-- Submit Button -->
+        <div class="submit-wrapper">
+          <div class="product-card__btn-wrapper relative mt-auto">
+            <div class="jss-qty__wrapper product-card__qty-wrapper absolute top-0 mt-0 left-0 w-full flex items-center border-2 border-orange bg-light rounded-radius is--visible" data-qty-wrapper="" data-qty-id="47068579856715">
+              <button class="rounded-radius jss-qty__adjust--minus" data-qty-minus=""><img src="{{ 'minus.png' | asset_url }}" alt="minus"></button>
+              <div class="jss-qty__wrapper_text flex items-center justify-center flex-auto flex-col xl:flex-row text-dark text-[20px] sm:text-lg text-center sm:text-left font-bold font-heading tracking-wide uppercase rounded-md">
+                <span></span>
+                <span>
+                  <span class="js-qty__num_text mx-[3px]"> 1 </span> stk.
+                </span>
+              </div>
+              <button class="rounded-radius jss-qty__adjust--plus" data-qty-plus=""><img src="{{ 'plus.png' | asset_url }}" alt="plus"></button>
+            </div>
+          </div>
+          <button
+            type="button"
+
+            id="AddToCartformv3"
+            class="candyBoxBuyButton btn bg-orange btn--full {% if enable_dynamic_buttons and product.selling_plan_groups == empty %} btn--secondary{% endif %}"
+            {% unless current_variant.available %} disabled="disabled"{% endunless %}
+          >
+            Tilføj til kurv <strong class="pp_total-price"></strong> DKK
+          </button>
+          <input type="hidden" name="quantity" class="js-qty__num" value="1"/>
+        </div>
+{%- endform -%}
+        <!-- Gift Message Modal (Initially Hidden) -->
+        <div class="layer js-pp_modal" style="display: none;">
+          <div class="pp_modal">
+            <div class="pp_modal__inner">
+              <div class="pp_modal__button-wrap">
+                <div class="mclose-button js-mclose-button-nocard">Fortsæt uden kort</div>
+                <div class="mclose-button js-mclose-button">Gem dit kort og fortsæt</div>
+              </div>
+              <div class="pp_modal__contents">
+                <div class="pp_modal__content">
+                  <div id="giftMessageContainer" class="gift-message">
+                    <label for="CartNoteDrawer">
+                      <span class="noteText">Besked på kortet</span>
+                      <span id="characterCount">0 af 500 karakterer</span>
+                    </label>
+                    <div id="quill-editor" class="input-full cart-notes" style="height: 100px;"></div>
+                  </div>
+                  {% render 'giftCards' %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+     {% comment %}   {%- render 'product-form-v3', section_id: section_id, product: product, current_variant: current_variant -%} {% endcomment %}
+      </div>
+  
+      <div class="clear"></div>
+    </div>
+   
+  </div>
+  {% if hasBox == true %}
+    <div class="productBoxContent">
+      <div class="productBoxContentHeadline type-style-h3-bold v">Slikket i dette produkt er:</div>
+      <div class="productBoxContent-items">{{ productBoxesHTML }}</div>
+    </div>
+  {% endif -%}
+  '
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+  $(document).ready(function () {
+    // Get the value from the attribute
+    var selectedDefWeightfordefVar = $('[pp_defVariant_data-weight]').attr('pp_defVariant_data-weight');
+
+    // Check if the attribute exists and has a value
+    if (selectedDefWeightfordefVar) {
+        // Set the value in localStorage
+        localStorage.setItem('ppv3_selectedWeight', selectedDefWeightfordefVar);
+    }
+});  
+window.onload = function () {
+    function handleAddToCart() {
+        const mainProductId = document.getElementById('ProductSelect-custom').value; // Get main product variant ID
+        const quantity = Number(document.querySelector('.js-qty__num').value) || 1;
+
+        // Retrieve property values from hidden fields
+        const properties = {
+            _bag_type: document.getElementById('allergies').value,
+            Name: document.getElementById('p_pName').value,
+            ID: document.getElementById('p_id').value,
+            Amount: document.getElementById('p_amount').value,
+            _is_gift: document.getElementById('is_gift').value,
+            _Note: document.getElementById('giftMessageHidden').value,
+            _Gift_LineItems: document.getElementById('pp_Gift_LineItems').value,
+            _image_url: document.getElementById('pp_vImgUrl').value,
+            _variant_title: document.getElementById('pp_variant_title').value,
+            _variant_id: document.getElementById('pp_variant_id').value,
+            _gift_card_url: document.getElementById('pp_gift_card_url').value,
+            _gift_card_price: document.getElementById('pp_gift_card_price').value
+        };
+
+        console.log("Properties Object:", properties);
+
+        // Collect checked addon product IDs with properties
+        const addonProducts = [];
+        let addExtraMainProduct = false;
+
+        document.querySelectorAll('.product-addon-checkbox:checked').forEach(checkbox => {
+            const addonId = checkbox.getAttribute('data-product-id');
+            if (addonId) {
+                addonProducts.push({
+                    id: addonId,
+                    quantity: 1,
+                    properties: { ...properties } // Ensure properties are copied
+                });
+                addExtraMainProduct = true; // Flag to add extra main product
+            } else {
+                console.warn("Missing data-product-id on addon checkbox", checkbox);
+            }
+        });
+
+        // Upsell products are completely handled by their own toggle system
+        // AddToCartformv3 should not interfere with them at all
+
+        console.log("Addon Products Array:", addonProducts);
+
+        // Create the cart data array with properties
+        const cartData = [{
+            id: mainProductId,
+            quantity: quantity,
+            properties: { ...properties }
+        }];
+
+        if (addonProducts.length > 0) {
+            cartData.push(...addonProducts);
+        }
+
+        console.log("Final Cart Data:", cartData);
+
+        // Add main product first, then addon products separately to avoid conflicts
+        async function addProductsSequentially() {
+            try {
+                // Debug: Check cart before adding main product
+                const cartBefore = await fetch('/cart.js').then(r => r.json());
+                console.log('Cart before adding main product:', cartBefore);
+
+                // Add main product
+                const mainResponse = await fetch('/cart/add.js', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id: mainProductId,
+                        quantity: quantity,
+                        properties: { ...properties }
+                    })
+                });
+                const mainData = await mainResponse.json();
+                console.log('Main product added:', mainData);
+
+                // Debug: Check cart after adding main product
+                const cartAfter = await fetch('/cart.js').then(r => r.json());
+                console.log('Cart after adding main product:', cartAfter);
+
+                // Add addon products if any
+                for (const addon of addonProducts) {
+                    const addonResponse = await fetch('/cart/add.js', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            id: addon.id,
+                            quantity: addon.quantity,
+                            properties: addon.properties
+                        })
+                    });
+                    const addonData = await addonResponse.json();
+                    console.log('Addon product added:', addonData);
+                }
+
+                return { success: true };
+            } catch (error) {
+                console.error('Error adding products:', error);
+                return { success: false, error };
+            }
+        }
+
+        addProductsSequentially().then(result => {
+            if (result.success) {
+                console.log('All products added successfully');
+
+                // Update cart count
+                let $cart = $("[data-cart-count]");
+                let currentCount = parseInt($cart.attr("data-cart-count")) || 0;
+                let qtyInput = document.querySelector(".js-qty__num");
+                let quantity = parseInt(qtyInput ? qtyInput.value : 1, 10) || 1;
+                $cart.attr("data-cart-count", currentCount + quantity);
+
+                // Trigger the cart drawer properly - this will fetch latest cart and render
+                setTimeout(() => {
+                    const cartTrigger = document.querySelector('[data-cart-count]') ||
+                                      document.querySelector('[href="/cart"]') ||
+                                      document.querySelector('[data-floating-cart]');
+                    if (cartTrigger) {
+                        cartTrigger.click();
+                    }
+                }, 500);
+
+                // Reset UI state (this is where we re-enable the checkbox unchecking)
+                setTimeout(() => {
+                    // Uncheck upsell checkboxes
+                    $('#upsell').prop('checked', false).parent().removeClass('checked');
+                    $('#mb_upsell').prop('checked', false).parent().removeClass('checked');
+
+                    // Reset other UI elements
+                    const $nocardoptionCheckbox = $('.removeGift');
+                    const $checkcardCheckbox = $('.click_gift');
+                    $nocardoptionCheckbox.prop('checked', true);
+                    $checkcardCheckbox.prop('checked', false);
+                    $('.nocardoption').css('pointer-events', 'none');
+
+                    // Clear gift card and price fields
+                    $('body').removeClass('msgcarselected card-selected');
+                    $('#pp_gift_card_url').val(null);
+                    $('#pp_gift_card_price').val(null);
+                    $('#giftMessageHidden').val(null);
+                    $('.gift-trigger').prop('checked', false);
+
+                    const cardPriceElement = document.getElementById('dis_cardPrice');
+                    const upsellPriceElement = document.getElementById("dis_upsellPrice");
+                    cardPriceElement.textContent = "0";
+                    upsellPriceElement.textContent = "0";
+
+                    // Reset quantity to 1
+                    let resetQtyInput = document.querySelector(".js-qty__num");
+                    let resetQtyText = document.querySelector(".js-qty__num_text");
+                    let resetPAmount = document.getElementById("p_amount");
+                    if (resetQtyInput) resetQtyInput.value = 1;
+                    if (resetQtyText) resetQtyText.textContent = "1";
+                    if (resetPAmount) resetPAmount.value = 1;
+
+                    updateTotalPrice();
+                }, 1000);
+            } else {
+                console.error('Failed to add products:', result.error);
+            }
+        });
+    }
+
+    // Attach event listener AFTER function is defined
+    const atcButton = document.getElementById('AddToCartformv3');
+    if (atcButton) {
+        atcButton.addEventListener('click', handleAddToCart);
+    } else {
+        console.error("AddToCart button not found!");
+    }
+
+    // Show/hide gift message modal when upsell checkbox is checked
+    document.querySelectorAll('.gift-trigger').forEach(checkbox => {
+        checkbox.addEventListener('change', function () {
+            const modal = document.querySelector('.js-pp_modal');
+            const cardPriceElement = document.getElementById('dis_cardPrice');
+            if (document.querySelectorAll('.gift-trigger:checked').length > 0) {
+                modal.style.display = 'block';
+                cardPriceElement.textContent = "3000.00";
+            } else {
+                modal.style.display = 'none';
+                $('#pp_gift_card_url').val(null);
+                $('#pp_gift_card_price').val(null);
+                cardPriceElement.textContent = "0";
+            }
+        });
+    });
+
+    // Close modal when clicking "Fortsæt uden kort"
+    document.querySelector('.js-mclose-button-nocard').addEventListener('click', function () {
+        document.querySelector('.js-pp_modal').style.display = 'none';
+        $('#pp_gift_card_url').val(null);
+        $('#pp_gift_card_price').val(null);
+        $('.gift-trigger').prop('checked', false).trigger('change');
+        const cardPriceElement = document.getElementById('dis_cardPrice');
+        cardPriceElement.textContent = "0";
+        $('#giftMessageHidden').val(null); // Clear the textarea as well
+        $('html').css('overflow', 'auto');
+    });
+
+    // Close modal when clicking "Gem dit kort og fortsæt"
+    // document.querySelector('.js-mclose-button').addEventListener('click', function () {
+    //     document.querySelector('.js-pp_modal').style.display = 'none';
+    // });
+};
+
+      // card choose modal
+        document.addEventListener("DOMContentLoaded", function () {
+          const pp_modal = document.querySelector('.js-pp_modal');
+          const pp_modalmclose = document.querySelector('.js-mclose-button');
+        
+          if (pp_modalmclose && pp_modal) {
+            pp_modalmclose.addEventListener('click', () => {
+              pp_modal.classList.remove('is-open');
+              $('.js-pp_modal').css('display', 'none');
+              $('html').css('overflow', 'auto');
+        
+              const uploadedImageUrl = localStorage.getItem('uploadedImageUrl');
+        
+              if (uploadedImageUrl) {
+                document.getElementById('pp_gift_card_url').value = uploadedImageUrl;
+                document.getElementById('pp_gift_card_price').value = 30;
+              }
+        
+              const $nocardoptionCheckbox = $('.removeGift');
+              const $checkcardCheckbox = $('.click_gift');
+              $nocardoptionCheckbox.prop('checked', false);
+              $checkcardCheckbox.prop('checked', true);
+              $('.nocardoption').css('pointer-events', 'auto');
+              $('.js-pp_modal-button').css('pointer-events', 'false');
+            });
+          } else {
+            console.warn('Modal close button or modal not found');
+          }
+        });
+
+</script>
+
+<script>
+var targetElements = document.querySelectorAll("#AddToCartformv3");
+
+if (targetElements.length > 0) {
+  targetElements.forEach(function (element) {
+    element.addEventListener("click", function () {
+      // Add a 5-second delay
+      setTimeout(function () {
+        const $nocardoptionCheckbox = $('.removeGift');
+        const $checkcardCheckbox = $('.click_gift');
+        
+        // Set the checkbox states
+        $nocardoptionCheckbox.prop('checked', true);
+        $checkcardCheckbox.prop('checked', false);
+        
+        // Enable pointer events for standard mix and disable for self mix
+        $('.nocardoption').css('pointer-events', 'none');
+
+        // Uncheck the standard mix checkbox
+        const $standardMixCheckbox = $('.pp_standardMix .switch-checkbox');
+        const $selfMixCheckbox = $('.js-pp_modal-button_selfmix .switch-checkbox');
+        $standardMixCheckbox.prop('checked', true);
+        $selfMixCheckbox.prop('checked', false);
+        // Enable pointer events for standard mix and disable for self mix
+        $('.pp_standardMix').css('pointer-events', 'none');
+        $('.js-pp_modal-button_selfmix').css('pointer-events', 'auto');
+        
+      }, 5000); // 5 seconds delay
+    });
+  });
+}
+
+
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    var urlParams = new URLSearchParams(window.location.search);
+    var variantId = urlParams.get('variant');
+    var productPrice = document.getElementById('productPrice');
+
+    // Function to update the price based on the variant ID
+    function updatePrice(variantId) {
+      var selectedVariant = product.variants.find(function(variant) {
+        return variant.id == variantId;
+      });
+
+      if (selectedVariant) {
+        productPrice.textContent = selectedVariant.price | money;
+      }
+    }
+
+    // Initial update based on URL parameter
+    if (variantId) {
+      updatePrice(variantId);
+    }
+
+    // Listen for changes in the URL
+    window.addEventListener('popstate', function() {
+      var newUrlParams = new URLSearchParams(window.location.search);
+      var newVariantId = newUrlParams.get('variant');
+
+      if (newVariantId) {
+        updatePrice(newVariantId);
+      }
+    });
+  });
+
+
+  // button price update
+    document.addEventListener("DOMContentLoaded", function () {
+        // Check for changes every 500ms (adjust timing as needed)
+        setInterval(updateTotalPrice, 500);
+    });
+
+  
+    function getPriceFromElement(id) {
+        let element = document.getElementById(id);
+        if (element && element.textContent.trim() !== "") {
+            let price = parseFloat(element.textContent.replace(/[^\d.]/g, "")) || 0;
+            return price / 100; // Convert cents to dollars
+        }
+        return 0;
+    }
+
+    function updateTotalPrice() {
+        let variantPrice = getPriceFromElement("dis_variantPrice");
+        let upsellPrice = getPriceFromElement("dis_upsellPrice");
+        let cardPrice = getPriceFromElement("dis_cardPrice");
+
+        // Get the current quantity
+        let qtyInput = document.querySelector(".js-qty__num");
+        let quantity = parseInt(qtyInput ? qtyInput.value : 1, 10) || 1;
+
+        // Multiply variant price by quantity
+        let totalPrice = (variantPrice * quantity) + upsellPrice + cardPrice;
+        document.querySelector(".pp_total-price").textContent = totalPrice.toFixed(2);
+    }
+
+  document.addEventListener('DOMContentLoaded', function () {
+  // Get all the checkboxes
+  const nocardOptionCheckbox = document.querySelector('.nocardoption .switch-checkbox');
+  const giftOptionCheckbox = document.querySelector('.click_gift');
+
+  // Default select the nocardoption checkbox
+  if (nocardOptionCheckbox) {
+    nocardOptionCheckbox.checked = true;
+  }
+
+  // Add event listener for the nocardoption checkbox
+  if (nocardOptionCheckbox) {
+    nocardOptionCheckbox.addEventListener('change', function () {
+      if (nocardOptionCheckbox.checked) {
+        // Uncheck the gift option checkbox
+        if (giftOptionCheckbox) {
+          giftOptionCheckbox.checked = false;
+        }
+        $('#pp_gift_card_url').val(null);
+        $('#pp_gift_card_price').val(null);
+        $('html').css('overflow', 'auto');
+      }
+    });
+  }
+
+  // Add event listener for the gift option checkbox
+  if (giftOptionCheckbox) {
+    giftOptionCheckbox.addEventListener('change', function () {
+      if (giftOptionCheckbox.checked) {
+        // Uncheck the nocardoption checkbox
+        if (nocardOptionCheckbox) {
+          nocardOptionCheckbox.checked = false;
+        }
+        $('#pp_gift_card_url').val(null);
+        $('#pp_gift_card_price').val(null);
+      }
+    });
+  }
+});
+
+
+  
+  // Load jQuery
+  var jqmsg = document.createElement('script');
+  jqmsg.src = "https://code.jquery.com/jquery-3.6.4.min.js";
+  jqmsg.onload = function() {
+    jQuery.noConflict();
+    jQuery(document).ready(function($) {
+      
+      // Initialize Quill editor
+      var quill = new Quill('#quill-editor', {
+        theme: 'snow',
+        placeholder: 'Skriv den hilsen der skal på kortet',
+        modules: {
+          toolbar: [
+            ['bold', 'italic', 'underline'],
+            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+            ['link'],
+          ]
+        }
+      });
+
+      // Update hidden input and count characters
+      quill.on('text-change', function() {
+        var plainText = quill.getText(); // Get plain text (not HTML)
+        var characterCount = plainText.trim().length; // Trim to ignore whitespace
+        $('#characterCount').text(characterCount + ' af 500 karakterer');
+
+         // Add or remove class based on whether input is empty
+          if (characterCount > 0) {
+            $('body').addClass('msgcarselected'); // Add class if text is present
+          } else {
+            $('body').removeClass('msgcarselected'); // Remove class if text is empty
+          }
+
+        // Limit to 100 characters
+        if (characterCount > 500) {
+          var truncatedText = plainText.trim().slice(0, 500);
+          quill.setText(truncatedText); // Truncate the text
+          $('#characterCount').text('500 af 500 karakterer');
+        }
+
+        // Set the hidden input with HTML content
+        document.getElementById('giftMessageHidden').value = quill.root.innerHTML;
+      });
+       // Clear the Quill editor and reset character count when "nextcardPage" is clicked
+      window.clearQuillEditor = function() {
+        quill.setText(''); // Clear Quill editor content
+          $('#characterCount').text('0 af 500 tegn'); // Reset character count
+          $('#giftMessageHidden').val(null); // Clear the textarea as well
+        };
+
+      // Set the hidden input with formatted content before form submission
+      var form = $('form');
+      form.on('submit', function() {
+        var formattedMessage = quill.root.innerHTML;
+        $('#giftMessageHidden').val(formattedMessage); // Set the hidden input's value
+      });
+
+        // choose selfmix modal
+        const pp_modal_selfmix = document.querySelector('.js-pp_modal_selfmix');
+        const pp_modalButton_selfmix = document.querySelector('.js-pp_modal-button_selfmix');
+      
+      
+        const pp_modalmclose_selfmix = document.querySelector('.js-mclose-button_selfmix');
+
+        // Show/hide gift message modal when upsell checkbox is checked
+        document.querySelectorAll('.gift-trigger').forEach(checkbox => {
+            checkbox.addEventListener('change', function () {
+                const modal = document.querySelector('.js-pp_modal');
+                const cardPriceElement = document.getElementById('dis_cardPrice');
+                if (document.querySelectorAll('.gift-trigger:checked').length > 0) {
+                    modal.classList.add('is-open');
+                    $('html').css('overflow', 'hidden');
+                    $('.pp_handleRadioClick').removeClass('selected'); 
+                    $('.uploaded-card').remove();
+                    localStorage.removeItem('uploadedImageUrl');
+                    $('body').removeClass('msgcarselected card-selected');
+                    clearQuillEditor();
+                } else {
+                    modal.style.display = 'none';
+                    $('#pp_gift_card_url').val(null);
+                    $('#pp_gift_card_price').val(null);
+                    $('#giftMessageHidden').val(null); // Clear the textarea as well
+                    cardPriceElement.textContent = "0";
+                }
+            });
+        });
+      
+        pp_modalButton_selfmix.addEventListener('click', () => {
+          console.log('self clicked');
+          pp_modal_selfmix.classList.add('is-open');
+          localStorage.removeItem('prepacked_candybag');
+          // Remove the "candy-over" class from the body
+          document.body.classList.remove('candy-over');
+          // Reset candyBoxBuySection visibility
+          document.querySelectorAll('.candyBoxBuySection-clicked').forEach(element => {
+              element.style.display = 'none';
+          });
+          document.querySelectorAll('.candyBoxBuySection').forEach(element => {
+              element.style.display = 'block';
+          });
+        });
+      
+        pp_modalmclose_selfmix.addEventListener('click', () => {
+          pp_modal_selfmix.classList.remove('is-open');
+          $('html').css('overflow', 'auto');
+          document.querySelectorAll('.editCandies').forEach(element => {
+              element.style.display = 'block';
+          });
+        });
+      
+        const pp_modalmclose_standard = document.querySelector('.js-mclose-button-standard');
+        pp_modalmclose_standard.addEventListener('click', () => {
+          pp_modal_selfmix.classList.remove('is-open');
+          $('html').css('overflow', 'auto');
+          $('#pp_progresstargetcandy').val(0);
+          const selectedWeight = localStorage.getItem('ppv3_selectedWeight') || '0';
+          $('#pp_targeycandyweightvisible').text(selectedWeight);
+          
+          localStorage.removeItem('prepacked_candybag');
+          $('.editCandies').css('display', 'none');
+        });
+      
+        const pp_editCandies = document.querySelector('.editCandies');
+        pp_editCandies.addEventListener('click', () => {
+          pp_modal_selfmix.classList.add('is-open');
+        });
+      
+        //self mix click function
+        $(document).ready(function () {
+            // Get the checkboxes
+            const $standardMixCheckbox = $('.pp_standardMix .switch-checkbox');
+            const $selfMixCheckbox = $('.js-pp_modal-button_selfmix .switch-checkbox');
+        
+            // By default, check the standardMix checkbox and disable pointer events
+            $standardMixCheckbox.prop('checked', true).css('pointer-events', 'none');
+        
+            // Add event listener for the standardMix checkbox
+            $standardMixCheckbox.on('change', function () {
+                if ($(this).is(':checked')) {
+                    // Uncheck and enable the other checkbox
+                    $selfMixCheckbox.prop('checked', false);
+                    // Disable pointer events for this checkbox
+                    $('.pp_standardMix').css('pointer-events', 'none');
+                    $('.js-pp_modal-button_selfmix').css('pointer-events', 'auto');
+                    $('.editCandies').css('display', 'none');
+                    $('html').css('overflow', 'auto');
+                    // Get the selected weight from the span element
+                    var selectedWeight = localStorage.getItem('ppv3_selectedWeight');
+                    $('#pp_progresstargetcandy').val(0);
+                    $('#pp_targeycandyweightvisible').text(selectedWeight);
+                    console.log(selectedWeight);
+                    var giftLineItemsInput = document.getElementById('pp_Gift_LineItems');
+                    if (giftLineItemsInput) {
+                        giftLineItemsInput.value = JSON.stringify({
+                            Gift_LineItems: [
+                                {
+                                    name: "Standard miks",
+                                    id: 47068579856715,
+                                    weight: selectedWeight,
+                                    quantity: 1
+                                }
+                            ]
+                        });
+                    }
+                }
+            });
+        
+        
+          // Add event listener for the selfMix checkbox
+          $selfMixCheckbox.on('change', function () {
+              if ($(this).is(':checked')) {
+                  // Uncheck and enable the other checkbox
+                  $standardMixCheckbox.prop('checked', false);
+                  // Disable pointer events for this checkbox
+                  $('.js-pp_modal-button_selfmix').css('pointer-events', 'none');
+                  $('.pp_standardMix').css('pointer-events', 'auto');
+                  $('html').css('overflow', 'hidden');
+              }
+          });
+        
+          // Handle the click on the close button for standard mix
+          $(document).on('click', '.nocardoption', function () {
+              // Uncheck the standard mix checkbox
+              const $nocardoptionCheckbox = $('.removeGift');
+              const $checkcardCheckbox = $('.click_gift');
+              $nocardoptionCheckbox.prop('checked', true);
+              $checkcardCheckbox.prop('checked', false);
+              // Enable pointer events for standard mix and disable for self mix
+              $('.nocardoption').css('pointer-events', 'none');
+          });
+        
+          $(document).on('click', '.js-mclose-button_selfmix', function () {
+              const propcandybag = JSON.parse(localStorage.getItem('prepacked_candybag')) || { items: [] };
+        
+              // Prepare Gift_LineItems format
+              const giftLineItems = propcandybag.items.map(item => ({
+                  name: item.title,
+                  id: item.id,
+                  weight: item.weight,
+                  quantity: item.amount
+              }));
+        
+              const giftLineItemsData = { Gift_LineItems: giftLineItems };
+        
+              // Update the hidden input field
+              $('#pp_Gift_LineItems').val(JSON.stringify(giftLineItemsData));
+              console.log('Updated Gift_LineItems:', giftLineItemsData);
+          });
+        });   
+    });
+  };
+  document.body.appendChild(jqmsg);
+
+
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Function to generate a random ID in the format 9dc6-63f7-4d29
+    function generateRandomId() {
+      return (
+        generateRandomSegment(4) +
+        "-" +
+        generateRandomSegment(4) +
+        "-" +
+        generateRandomSegment(4)
+      );
+    }
+
+    function generateRandomSegment(length) {
+      return [...Array(length)]
+        .map(() => Math.floor(Math.random() * 16).toString(16))
+        .join("");
+    }
+
+    // Function to update the hidden input with a new random ID
+    function updateRandomId() {
+      var pIdInput = document.getElementById("p_id");
+      if (pIdInput) {
+        var randomId = generateRandomId();
+        pIdInput.value = randomId;
+      }
+    }
+
+    // Generate a random ID on page load
+    updateRandomId();
+
+     var addToCartButton = document.getElementById("AddToCartformv3");
+    if (addToCartButton) {
+        addToCartButton.addEventListener("click", function () {
+            // $('.cart-link').trigger('click');
+            let $cart = $("[data-cart-count]");
+            let currentCount = parseInt($cart.attr("data-cart-count")) || 0;
+            $cart.attr("data-cart-count", currentCount + 1);
+    
+            // Optional: Keep the existing 2000ms delay for the updateRandomId function
+            setTimeout(updateRandomId, 2000);
+
+            setTimeout(function () {
+            // Uncheck the standard mix checkbox
+            $('.cart-link').trigger('click');
+            $('#drawer-cart').addClass('opened');
+            $('html').addClass('drawer_locked');
+            // Ensure the overlay is added to the body
+            if ($('.drawer_overlay').length === 0) {
+                $('body').append('<div class="drawer_overlay"></div>');
+                console.log("Drawer overlay added");
+            }
+            const $nocardoptionCheckbox = $('.removeGift');
+            const $checkcardCheckbox = $('.click_gift');
+            $nocardoptionCheckbox.prop('checked', true);
+            $checkcardCheckbox.prop('checked', false);
+            // Enable pointer events for standard mix and disable for self mix
+            $('.nocardoption').css('pointer-events', 'none');
+            $('.js-pp_modal-button').css('pointer-events', 'auto');
+
+            // Clear the gift card URL and price fields
+            $('body').removeClass('msgcarselected card-selected');
+            $('#pp_gift_card_url').val(null);
+            $('#pp_gift_card_url').removeAttr('src');
+            $('#pp_gift_card_price').val(null);
+            $('#giftMessageHidden').val(null);
+            $('#pp_progresstargetcandy').val(0);
+            $('.gift-trigger').prop('checked', false).trigger('change');
+            $(".editCandies").hide();
+            const cardPriceElement = document.getElementById('dis_cardPrice');
+            cardPriceElement.textContent = "0";
+            var upsellPriceElement = document.getElementById("dis_upsellPrice");
+            upsellPriceElement.textContent = "0";
+
+            // TODO: Temporarily disabled to test quantity preservation issue
+            // Uncheck upsell checkboxes without triggering change events
+            // $('#upsell').prop('checked', false).parent().removeClass('checked');
+            // $('#mb_upsell').prop('checked', false).parent().removeClass('checked');
+
+            updateTotalPrice();
+           
+            // Get the selected weight from localStorage
+            var selectedWeight = localStorage.getItem('ppv3_selectedWeight');
+            $('#pp_targeycandyweightvisible').text(selectedWeight);
+            console.log('selectedWeight', selectedWeight);
+
+            // Update the gift line items input field
+            var giftLineItemsInput = document.getElementById('pp_Gift_LineItems');
+            if (giftLineItemsInput) {
+                giftLineItemsInput.value = JSON.stringify({
+                    Gift_LineItems: [
+                        {
+                            name: "Standard miks",
+                            id: 47068579856715,
+                            weight: selectedWeight,
+                            quantity: 1
+                        }
+                    ]
+                });
+            }
+
+            // Remove the last product ID from localStorage only if more than 1 exists
+            let storedData = localStorage.getItem("ppv3_products");
+        
+            if (storedData) {
+                try {
+                    let parsedData = JSON.parse(storedData);
+                    let productIds = parsedData.items ? parsedData.items.split(',') : []; // Convert to array
+        
+                    if (productIds.length > 1) { 
+                        productIds.pop(); // Remove the last ID
+                        
+                        // Update localStorage
+                        localStorage.setItem("ppv3_products", JSON.stringify({ items: productIds.join(',') }));
+                    }
+        
+                } catch (e) {
+                    console.error("Error parsing localStorage data:", e);
+                }
+            }
+           
+         }, 1000); // 1000ms delay  
+          
+        });
+    }
+    
+  });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    // Select the hidden inputs and adjustment buttons
+    var pAmountInput = document.getElementById("p_amount");
+    var qtyInput = document.querySelector(".js-qty__num");
+    var qtyText = document.querySelector(".js-qty__num_text");
+    var plusButton = document.querySelector("[data-qty-plus]");
+    var minusButton = document.querySelector("[data-qty-minus]");
+
+    // Ensure the inputs start as numbers
+    if (pAmountInput) {
+      pAmountInput.value = parseInt(pAmountInput.value, 10) || 1;
+    }
+    if (qtyInput) {
+      qtyInput.value = parseInt(qtyInput.value, 10) || 1;
+    }
+    if (qtyText) {
+      qtyText.textContent = qtyInput ? qtyInput.value : "1";
+    }
+
+    // Function to update the amount value and price
+    function updateAmount(change) {
+      let currentAmount = parseInt(qtyInput.value, 10) || 1;
+      let newAmount = currentAmount + change;
+
+      // Ensure the value does not go below 1
+      if (newAmount < 1) {
+        newAmount = 1;
+      }
+
+      // Update all quantity fields
+      if (qtyInput) qtyInput.value = newAmount;
+      if (qtyText) qtyText.textContent = newAmount;
+      if (pAmountInput) pAmountInput.value = newAmount;
+
+      // Update price display
+      updateProductPrice(newAmount);
+
+      // Debugging: log the updated value
+      console.log("Updated Quantity: ", newAmount);
+    }
+
+    // Function to update product price based on quantity
+    function updateProductPrice(quantity) {
+      var productPriceElement = document.getElementById("productPrice");
+      var variantPriceElement = document.getElementById("dis_variantPrice");
+
+      if (productPriceElement && variantPriceElement) {
+        // Get the base price from the variant price element
+        let basePrice = parseFloat(variantPriceElement.textContent.replace(/[^\d.]/g, "")) || 0;
+        let totalPrice = (basePrice / 100) * quantity;
+
+        // Update the displayed product price
+        productPriceElement.textContent = totalPrice.toFixed(2) + " DKK";
+      }
+
+      // Update the total price in the button
+      updateTotalPrice();
+    }
+
+    // Add event listeners to the buttons
+    if (plusButton) {
+      plusButton.addEventListener("click", function (e) {
+        e.preventDefault();
+        updateAmount(1); // Increment by 1
+      });
+    }
+
+    if (minusButton) {
+      minusButton.addEventListener("click", function (e) {
+        e.preventDefault();
+        updateAmount(-1); // Decrement by 1
+      });
+    }
+
+    // Initialize price on load
+    updateProductPrice(parseInt(qtyInput ? qtyInput.value : 1, 10));
+  });
+
+</script>
+{% schema %}
+{
+  "name": "Product temp-mixing",
+  "tag": "section",
+  "class": "pp_v2_sec_top",
+  "settings": [
+      {
+        "type": "checkbox",
+        "id": "addtopimage",
+        "label": "Add top image"
+      },
+      {
+        "type": "checkbox",
+        "id": "showUSP",
+        "label": "Show USP",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "showCard",
+        "label": "Show Card",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "cardTitle",
+        "label": "Card block title",
+        "default": "Want to add a card?"
+      },
+      {
+        "type": "checkbox",
+        "id": "showSelfMixing",
+        "label": "Show Self Mixing",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "mixingblockTitle",
+        "label": "Self mixing block title",
+        "default": "Select Candy"
+      },
+      {
+        "type": "checkbox",
+        "id": "showUpsell",
+        "label": "Show Upsell",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "addLabel",
+        "label": "Show input field for label",
+        "default": false
+      },
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Image top"
+      },
+      {
+          "type": "color",
+          "id": "bgcolor",
+          "label": "Main product background color"
+      },
+      {
+        "type": "header",
+        "content": "Delivery info under title"
+      },
+      {
+        "type": "text",
+        "id": "order_before",
+        "label": "Before timer text",
+        "default": "Bestil indenfor"
+      },
+      {
+        "type": "richtext",
+        "id": "weekendtext",
+        "label": "Weekend text"
+      },
+      {
+        "type": "richtext",
+        "id": "holidaytext",
+        "label": "Holiday text"
+      },
+              {
+          "type": "product_list",
+          "id": "product_addon",
+          "label": "Select product addons"
+        },
+        {
+          "type": "color",
+          "id": "addon_bg",
+          "label": "Background color",
+          "default": "#f0f8ff"
+        },
+        {
+         "type": "color",
+          "id": "checkbox_active_color",
+          "label": "Active checkbox color",
+          "default": "#000"
+        },
+         {
+          "type": "range",
+          "id": "checkbox_size",
+          "label": "Checkbox size",
+          "min": 10,
+          "max": 40,
+          "step": 2,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "type": "range",
+          "id": "image_size",
+          "label": "Image size",
+          "min": 32,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "default": 64
+        },
+        {
+          "type": "range",
+          "id": "image_size_mb",
+          "label": "Image size mobile",
+          "min": 32,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "default": 56
+        },
+        {
+          "type": "select",
+          "id": "image_type",
+          "label": "Product image type",
+          "options": [
+            {
+              "value": "5",
+              "label": "Square"
+            },
+            {
+              "value": "50",
+              "label": "Circle"
+            }
+          ],
+          "default": "5"
+        },
+        {
+          "type": "range",
+          "id": "title_size",
+          "label": "Title font size",
+          "min": 10,
+          "max": 30,
+          "step": 2,
+          "unit": "px",
+          "default": 14
+        },
+         {
+          "type": "range",
+          "id": "title_size_mb",
+          "label": "Title font size mobile",
+          "min": 10,
+          "max": 30,
+          "step": 2,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "type": "select",
+          "id": "font_weight",
+          "label": "Font boldness",
+          "options": [
+            {
+              "value": "normal",
+              "label": "Normal"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "bold",
+              "label": "Bold"
+            }
+          ],
+          "default": "bold"
+        },
+         {
+          "type": "range",
+          "id": "price_size",
+          "label": "Price font size",
+          "min": 10,
+          "max": 30,
+          "step": 2,
+          "unit": "px",
+          "default": 12
+        },
+         {
+          "type": "range",
+          "id": "price_size_mb",
+          "label": "Price font size mobile",
+          "min": 10,
+          "max": 30,
+          "step": 2,
+          "unit": "px",
+          "default": 10
+        },
+         {
+          "type": "text",
+          "id": "free_gift_info",
+          "label": "Free product info",
+          "info": "Buy x get y free needs to be setup first",
+          "default": "🐀𐁉𘁃laim free gift"     
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Title color",
+          "default": "#000"
+        },
+        {
+          "type": "color",
+          "id": "price_color",
+          "label": "Price color",
+          "default": "#000"
+        },
+        {
+          "type": "range",
+          "id": "price_opacity",
+          "label": "Price color transparency",
+          "min": 0.1,
+          "max": 1,
+          "step": 0.1,
+          "default": 0.7
+        }
+  ],
+  "presets": [
+    {
+      "name": "Product temp-mixing"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,87 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "template-page",
+      "disabled": true,
+      "settings": {
+      }
+    },
+    "2022_app_section_w3RtnT": {
+      "type": "2022-app-section",
+      "settings": {
+        "headline": "Danmarks hyggeligste app til hele familien!",
+        "small-headline": "Din helt egen slikbutik fyldt med lækkerier - altid lige ved hånden.",
+        "content": "<p>Med vores app kan hele familien gemme deres egne favoritmix, og børnene kan nemt blande deres eget slik direkte fra telefonen. Skab sjove og søde øjeblikke sammen, og lad slikket blive en del af hyggen!</p><p>Hent app'en her:</p>",
+        "button_1_text": "App store",
+        "button_1_destination": "https://apps.apple.com/us/app/slikekspressen-bland-selv-slik/id1607462953",
+        "button_2_text": "google play",
+        "button_2_destination": "https://play.google.com/store/apps/details?id=dk.blandselvslik.slikekspressen",
+        "image": "shopify://shop_images/image_app_2.png"
+      }
+    },
+    "2022_3col_section_TM3ih6": {
+      "type": "2022-3col-section",
+      "blocks": {
+        "collection_jeKPFh": {
+          "type": "collection",
+          "settings": {
+            "headline": "Børnene blander selv",
+            "content": "Du vælger beløbet og så kan dine børn nemt blande deres eget slik fra deres egen telefon.",
+            "button_text": "",
+            "button_destination": ""
+          }
+        },
+        "collection_MCfhtr": {
+          "type": "collection",
+          "settings": {
+            "headline": "Kæmpe udvalg",
+            "content": "Med over 400 forskellige slikvarianter, er der altid noget for enhver smag.",
+            "button_text": "",
+            "button_destination": ""
+          }
+        },
+        "collection_RVTqLw": {
+          "type": "collection",
+          "settings": {
+            "headline": "Nemt at genbestille",
+            "content": "Med få klik kan du genbestille familiens tidligere ordre med alles yndlingsslik – nemt og bekvemt.",
+            "button_text": "",
+            "button_destination": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_jeKPFh",
+        "collection_MCfhtr",
+        "collection_RVTqLw"
+      ],
+      "settings": {
+        "showBackground": false,
+        "bigPadding": false,
+        "block_height": 100
+      }
+    },
+    "2022_subcontent_zTEwHr": {
+      "type": "2022-subcontent",
+      "settings": {
+        "headline": "Bland Selv Slik app fra SlikEkspressen!",
+        "content": "<p><strong>Danmarks sjoveste og nemmeste app til hele familien</strong> </p><p>🍬<strong>Vores app<br/></strong>Med vores Bland Selv Slik app har du altid Danmarks største sortiment lige ved hånden! Vi har over 400 forskellige slikvarianter, som du frit kan vælge imellem. Det har aldrig været nemmere at mixe din egen slikpose, uanset hvor du er.</p><p>🍬<strong>Gem familiens favoritter</strong><br/>Hele familien kan være med! Inviter dine familiemedlemmer til at blande deres egne favoritter direkte fra deres telefon. I kan gemme jeres mix, så det er nemt at genbestille præcis det, I bedst kan lide – hver gang.</p><p>🍬 <strong>Børnene kan mixe selv</strong><br/>Gør det ekstra sjovt for børnene! Du kan invitere dem til at mixe deres eget slik og give dem et beløb at handle for. Når de er med i appen, kan de udforske vores store udvalg og skabe deres eget mix – en sjov og underholdende oplevelse for de små!</p><p>🍬 <strong>Frisk slik fra fabrikken</strong><br/>Hos SlikEkspressen får du kun helt frisk slik, direkte fra fabrikken. Vi garanterer at vores slik er af høj kvalitet, fuld af smag og lige til at nyde.</p><p>🍬 <strong>Vi sender med ekspresfart</strong><br/>Vi pakker og sender ordrer alle hverdage kl. 14.00. Vi leverer i hele Danmark, så du kan få dit yndlingsslik hurtigt og nemt – uanset om du er hjemme eller på weekendtur i sommerhuset.</p><p>🍬 <strong>Brug appen på arbejdspladsen</strong><br/>Vores Bland Selv Slik app er også perfekt til arbejdspladsen! Inviter dine kolleger til at mixe deres egne slikposer, og gør det til en hyggelig afslutning på ugen.</p><p>🍬 <strong>Inviter venner og familie</strong><br/>Inviter din partner, ven eller kollega til at mixe deres eget slik. Det er en sjov måde at skabe hyggelige øjeblikke sammen – uanset om det er hjemme eller på jobbet.</p><p>Vores Bland Selv Slik app gør det nemt og sjovt at mixe slik til hele familien – og alle andre!</p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "2022_app_section_w3RtnT",
+    "2022_3col_section_TM3ih6",
+    "2022_subcontent_zTEwHr"
+  ]
+}

@@ -1,0 +1,139 @@
+<style>
+   #shopify-section-{{section.id}}{
+    position: relative;
+  }
+  #shopify-section-{{section.id}}::before{
+    content: '';
+    background-image: url(https://cdn.shopify.com/s/files/1/0555/3461/6756/files/Image_8.png?v=1726727094);
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 242px;
+    position: absolute;
+    left: 6%;
+    top: 10%;
+    height: 247px;
+    object-fit: contain;
+    z-index: 1;
+  }
+  .giftflow-banner{
+    position: relative;
+  }
+  .giftflow-banner img{
+    width: 100%;
+    height: auto;
+  }
+  .banner-textarea{
+    position: absolute;
+    top: 24%;
+    left: 50%;
+    right: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    text-align: center;
+  }
+  .banner-textarea h2{
+    color: #6E4695;
+    font-size: 48px;
+    font-weight: 700;
+  }
+  .banner-textarea p{
+    color: #000;
+    font-size: 22px;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 30px 0 40px;
+  }
+  .banner-textarea a{
+    padding: 14px 50px !important;
+  }
+  .mb_bg_image{
+    display: none;
+  }
+  @media screen and (max-width: 767px){
+    .bg_image{
+      display: none;
+    }
+    .mb_bg_image{
+      display: block !important;
+    }
+    .banner-textarea h2{
+      font-size: 24px !important;
+    }
+    .banner-textarea p{
+      font-size: 14px !important;
+      padding: 6px 0 10px !important;
+      max-width: 230px !important;
+    }
+    .banner-textarea a{
+      font-size: 14px !important;
+      padding: 6px 20px !important;
+    }
+    .banner-textarea {
+      top: 28% !important;
+      max-width: 322px;
+  }
+     #shopify-section-{{section.id}}::before{
+      width: 121px !important;
+      left: unset !important;
+      right: 20px;
+      top: 0 !important;
+      transform: translate(0px, -140px);
+      height: 123px !important;
+      z-index: 1;
+  }
+  }
+</style>
+<div class="giftflow-banner">
+  <img class="bg_image" src="{{ section.settings.bg_image | img_url: 'master' }}">
+  <img class="mb_bg_image" src="{{ section.settings.mb_bg_image | img_url: 'master' }}">
+  <div class="banner-textarea">
+    <h2>{{ section.settings.title }}</h2>
+    <p>{{ section.settings.subtitle }}</p>
+    <a class="type-style-button-text twb-rounded-3xl md:twb-rounded-4xl twb-text-center twb-text-white twb-bg-brand-orange twb-uppercase twb-p-1 md:twb-p-4 twb-w-2/3 md:twb-w-1/3" href="{{ section.settings.btnurl }}">{{ section.settings.btntext }}</a>
+  </div>
+</div>  
+{% schema %}
+{
+  "name": "Giftflow banner",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mb_bg_image",
+      "label": "Background image for mobile"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "btntext",
+      "label": "Button"
+    },
+    {
+      "type": "url",
+      "id": "btnurl",
+      "label": "URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Giftflow banner"
+    }
+  ]
+}
+{% endschema %}

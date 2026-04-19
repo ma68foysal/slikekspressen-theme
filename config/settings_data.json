@@ -1,0 +1,5235 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": {
+    "color_body_bg": "#ffffff",
+    "color_body_text": "#323232",
+    "color_price": "#323232",
+    "color_savings_text": "#C20000",
+    "color_borders": "#e8e8e1",
+    "color_button": "#ff94c3",
+    "color_button_text": "#481864",
+    "color_cart_dot": "#ed8a33",
+    "color_small_image_bg": "#ffffff",
+    "color_large_image_bg": "#0f0f0f",
+    "color_header": "#f6f3f7",
+    "color_header_text": "#323232",
+    "color_announcement": "#481864",
+    "color_announcement_text": "#ffffff",
+    "color_footer": "#ffffff",
+    "color_footer_text": "#323232",
+    "color_drawer_background": "#ffffff",
+    "color_drawer_text": "#323232",
+    "color_drawer_border": "#e8e8e1",
+    "color_drawer_button": "#111111",
+    "color_drawer_button_text": "#ffffff",
+    "color_modal_overlays": "#e6e6e6",
+    "color_image_overlay": "#000000",
+    "color_image_overlay_text_shadow": 20,
+    "type_header_font_family": "tiemann_n4",
+    "type_header_spacing": "0",
+    "type_header_base_size": 38,
+    "type_header_line_height": 1,
+    "type_header_capitalize": false,
+    "type_headers_align_text": true,
+    "type_base_font_family": "futura_n4",
+    "type_base_spacing": "25",
+    "type_base_size": 16,
+    "type_base_line_height": 1.6,
+    "type_body_align_text": true,
+    "type_navigation_style": "body",
+    "type_navigation_size": 16,
+    "type_navigation_capitalize": false,
+    "type_product_style": "body",
+    "type_collection_font": "body",
+    "type_collection_size": 18,
+    "button_style": "round-slight",
+    "icon_weight": "4px",
+    "icon_linecaps": "round",
+    "vendor_enable": true,
+    "quick_shop_enable": true,
+    "quick_shop_text": "Quick view",
+    "product_grid_image_size": "natural",
+    "product_hover_image": true,
+    "sku_enable": false,
+    "quantity_enable": false,
+    "variant_labels_enable": false,
+    "variant_type": "button",
+    "enable_payment_button": false,
+    "inventory_enable": true,
+    "surface_pickup_enable": false,
+    "product_zoom_enable": false,
+    "product_color_swatches": true,
+    "collection_color_swatches": true,
+    "product_content_1": "leveringsbetingelser",
+    "product_contact": false,
+    "collection_grid_style": "overlaid-box",
+    "collection_grid_shape": "square",
+    "collection_grid_image": "product",
+    "collection_grid_text_align": "center",
+    "collection_grid_tint": "#000000",
+    "collection_grid_opacity": 10,
+    "collection_grid_gutter": true,
+    "cart_type": "drawer",
+    "purchase_limit": 12900,
+    "cart_icon": "bag-minimal",
+    "cart_additional_buttons": false,
+    "cart_notes_enable": false,
+    "cart_terms_conditions_enable": true,
+    "cart_terms_conditions_link": "shopify://pages/handelsbetingelser",
+    "free_product_handle": "",
+    "minimum_cart_amount": 299,
+    "gift_popup_title": "Du har fået et gratis klodsmajor spil",
+    "gift_popup_message": "Spillet er lagt i din kurv",
+    "shipping_price": 4900,
+    "free_shipping_limit": 34900,
+    "social_facebook_link": "https://www.facebook.com/SlikEkspressen-101797448678348",
+    "social_pinterest_link": "",
+    "social_instagram_link": "https://www.instagram.com/slikekspressen/",
+    "social_tiktok_link": "https://www.tiktok.com/@slikekspressen?",
+    "social_youtube_link": "https://www.youtube.com/channel/UCJuUQxMvwC8Nk_lfFuVVLkA",
+    "share_facebook": true,
+    "share_twitter": true,
+    "share_pinterest": true,
+    "favicon": "shopify://shop_images/Favicon3.png",
+    "search_enable": false,
+    "show_breadcrumbs": false,
+    "checkout_logo_position": "left",
+    "checkout_logo_size": "small",
+    "checkout_body_background_color": "#ffffff",
+    "checkout_input_background_color_mode": "white",
+    "checkout_sidebar_background_color": "#fafafa",
+    "checkout_accent_color": "#111111",
+    "checkout_button_color": "#111111",
+    "checkout_error_color": "#ff6d6d",
+    "breadcrumb": false,
+    "sections": {
+      "header": {
+        "type": "header",
+        "blocks": {
+          "1524770014057": {
+            "type": "logo",
+            "settings": {
+              "logo": "shopify://shop_images/Mask_Group.png",
+              "desktop_logo_width": 140,
+              "mobile_logo_width": 110
+            }
+          },
+          "1524770292306": {
+            "type": "announcement",
+            "settings": {}
+          }
+        },
+        "block_order": [
+          "1524770014057",
+          "1524770292306"
+        ],
+        "custom_css": [
+          ".header__heading-logo {max-height: 220px; object-fit: contain;}"
+        ],
+        "settings": {
+          "text": "Hassle-free returns",
+          "link_text": "30-day postage paid returns",
+          "link": "",
+          "order_before": "🍬 Vi pakker dit slik med kærlighed - næste afsendelse om",
+          "weekendtext": "<p>🍬 Bestil nu – vi sender din ordre på mandag!</p>",
+          "holidaytext": "",
+          "show_countdown": true,
+          "limitHrs": 14,
+          "main_menu_link_list": "main-menu",
+          "logo": "shopify://shop_images/footer_logo.svg",
+          "desktop_logo_width": 210,
+          "mobile_logo_width": 120,
+          "mobile_menu_background": "shopify://shop_images/mobile-menu-background-image.png"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "blocks": {
+          "113a6195-4f7f-4b39-beb1-9638f582f430": {
+            "type": "column",
+            "settings": {
+              "nav_title": "Shop",
+              "nav_menu": "footer_shop",
+              "text": ""
+            }
+          },
+          "dfb63aae-44d6-4bef-9c26-92994a5664bf": {
+            "type": "column",
+            "settings": {
+              "nav_title": "Praktisk",
+              "nav_menu": "footer_praktisk_temp",
+              "text": ""
+            }
+          },
+          "8def200f-8e18-4321-973d-1ae66e472dba": {
+            "type": "column",
+            "settings": {
+              "nav_title": "Links",
+              "nav_menu": "footer_links",
+              "text": ""
+            }
+          },
+          "30065fbc-f1ee-4497-aa7c-d430035326f2": {
+            "type": "column",
+            "settings": {
+              "nav_title": "Kontakt",
+              "nav_menu": "",
+              "text": "<p>SlikEkspressen ApS</p><p>Vallensbækvej 18D</p><p>2605 Brøndby<br/><a href=\"https://m.me/101797448678348?ref=w15199615\" target=\"_blank\" title=\"Klik for at få support\">Klik for Support</a></p>"
+            }
+          }
+        },
+        "block_order": [
+          "113a6195-4f7f-4b39-beb1-9638f582f430",
+          "dfb63aae-44d6-4bef-9c26-92994a5664bf",
+          "8def200f-8e18-4321-973d-1ae66e472dba",
+          "30065fbc-f1ee-4497-aa7c-d430035326f2"
+        ],
+        "settings": {
+          "logo_svg": "footer_logo.svg",
+          "logo_width": 145,
+          "logo_width_mobile": 130,
+          "to_top": "to-top.svg"
+        }
+      },
+      "collection-template": {
+        "type": "collection-template",
+        "settings": {
+          "description_position": "top",
+          "subcollection_style": "above",
+          "subcollections_per_row": 5,
+          "enable_collection_count": true,
+          "per_row": 4,
+          "rows_per_page": 7,
+          "mobile_flush_grid": false
+        }
+      },
+      "product-template": {
+        "type": "product-template",
+        "settings": {
+          "description_style": "default",
+          "social_enable": false,
+          "image_position": "left",
+          "image_size": "small",
+          "thumbnail_position": "beside",
+          "thumbnail_arrows": false,
+          "mobile_layout": "partial",
+          "enable_video_looping": true,
+          "product_video_style": "muted"
+        }
+      },
+      "article-template": {
+        "type": "article-template",
+        "settings": {
+          "blog_show_tags": true,
+          "blog_show_date": true,
+          "blog_show_comments": true,
+          "blog_show_author": false,
+          "social_sharing_blog": true
+        }
+      },
+      "blog-template": {
+        "type": "blog-template",
+        "settings": {
+          "blog_show_tag_filter": true,
+          "blog_show_rss": false,
+          "blog_show_tags": true,
+          "blog_show_date": true,
+          "blog_show_comments": true,
+          "blog_show_author": false,
+          "blog_show_excerpt": false,
+          "blog_image_size": "wide"
+        }
+      },
+      "product-sections-template": {
+        "type": "product-sections-template",
+        "blocks": {
+          "sections-1592408474529": {
+            "type": "text-and-image",
+            "settings": {
+              "image": "",
+              "image_width": 500,
+              "subtitle": "Improved",
+              "button_label": "Optional button",
+              "button_link": "",
+              "layout": "right"
+            }
+          },
+          "sections-1592410313636": {
+            "type": "background-image-text",
+            "settings": {
+              "subtitle": "Why choose us?",
+              "title": "Explain your brand philosophy",
+              "text": "<p>Use this section to explain your company philosophy or standards. Showcase lifestyle photography for added emphasis. This content will appear on all products.</p>",
+              "button_label": "",
+              "button_link": "",
+              "image": "",
+              "alignment": "center",
+              "layout": "right",
+              "height": 650,
+              "parallax": true
+            }
+          },
+          "sections-1592408476245": {
+            "type": "testimonials",
+            "settings": {
+              "title": "Testimonials",
+              "align_text": "center",
+              "round_images": false,
+              "testimonial_1": "<p>Add customer reviews and testimonials to showcase your store&rsquo;s happy customers and to provide social proof.</p>",
+              "image_1": "",
+              "author_1": "Author's name",
+              "testimonial_2": "<p>Add customer reviews and testimonials to showcase your store&rsquo;s happy customers and to provide social proof.</p>",
+              "image_2": "",
+              "author_2": "Author's name"
+            }
+          },
+          "sections-1592410272428": {
+            "type": "image-hero",
+            "settings": {
+              "parallax": true,
+              "title": "Two line\ntitle image",
+              "title_size": 80,
+              "subheading": "And optional subtext",
+              "link": "",
+              "link_text": "Optional button",
+              "link_2": "",
+              "link_text_2": "",
+              "color_accent": "#ffffff",
+              "text_align": "vertical-center horizontal-center",
+              "image": "",
+              "focal_point": "center center",
+              "section_height": "650px",
+              "mobile_height": "auto"
+            }
+          },
+          "sections-1592410318615": {
+            "type": "text-and-image",
+            "settings": {
+              "image": "",
+              "image_width": 500,
+              "subtitle": "Improved",
+              "button_label": "Optional button",
+              "button_link": "",
+              "layout": "left"
+            }
+          }
+        },
+        "block_order": [
+          "sections-1592410313636",
+          "sections-1592408476245",
+          "sections-1592408474529",
+          "sections-1592410318615",
+          "sections-1592410272428"
+        ],
+        "settings": {}
+      },
+      "product-story-sections": {
+        "type": "product-story-sections",
+        "settings": {}
+      },
+      "newsletter-popup": {
+        "type": "newsletter-popup",
+        "settings": {
+          "mode": "disabled",
+          "popup_seconds": 5,
+          "popup_days": 30,
+          "popup_title": "Sign up and save",
+          "popup_text": "<p>Entice customers to sign up for your mailing list with discounts or exclusive offers. Include an image for extra impact.</p>",
+          "close_text": "No thanks",
+          "enable_newsletter": true,
+          "button_label": "Optional button",
+          "button_link": "",
+          "enable_button": false
+        }
+      },
+      "footer-promotions": {
+        "type": "footer-promotions",
+        "settings": {
+          "hide_homepage": true,
+          "image_size": "wide"
+        }
+      },
+      "bland-selv-slik-template": {
+        "type": "bland-selv-slik-template",
+        "blocks": {
+          "f63ae2e9-0184-4bc1-8349-f282abbff97a": {
+            "type": "filter_type",
+            "disabled": true,
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "Paaske",
+              "filter_name": "Påskeslik"
+            }
+          },
+          "56fc78db-7910-42ca-8765-c0f55cdbed65": {
+            "type": "filter_type",
+            "disabled": true,
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "new",
+              "filter_name": "Nyheder"
+            }
+          },
+          "544a2fc1-5d61-46c0-92b8-9fba75cbbe6f": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "winegum",
+              "filter_name": "Vingummi"
+            }
+          },
+          "5cc5cf40-fa7a-4e43-a749-79bd87ad743a": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "licorice",
+              "filter_name": "Lakrids"
+            }
+          },
+          "4b04c7b8-4339-457f-b9a5-9168cc57c91f": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "foam",
+              "filter_name": "Skum"
+            }
+          },
+          "420e1f43-c98e-4fd2-bdb7-62c3a6af6e14": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "caramel",
+              "filter_name": "Karamel"
+            }
+          },
+          "efd3365a-17b4-4481-9847-7b42cc54139f": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "sour",
+              "filter_name": "Surt slik"
+            }
+          },
+          "d9b868ba-a249-47af-b2e4-67dc40bd842e": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "chocolate",
+              "filter_name": "Chokolade"
+            }
+          },
+          "d358b947-08d9-4538-9ae3-1e34156f9140": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "sugarfree",
+              "filter_name": "Sukkerfrit"
+            }
+          },
+          "445f5ffd-feac-4987-8541-edcf22731ffe": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "Palmeoliefri",
+              "filter_name": "Fri for Palmeolie"
+            }
+          },
+          "aadfd691-367b-4cd6-9913-9d049432ac28": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "Naturlige farver",
+              "filter_name": "Fri for kunstig farvestoffer"
+            }
+          },
+          "b558cfa9-4b03-4448-b245-864872519a3b": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "Naturlig smag",
+              "filter_name": "Fri for kunstige smagstoffer"
+            }
+          },
+          "3438ea7c-f7be-4607-8cf9-420f4c0bb4ee": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "Vegansk slik",
+              "filter_name": "Vegansk slik"
+            }
+          },
+          "483ffba3-04d6-4b30-be2d-1752bbdff785": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "kids",
+              "filter_name": "Mest til børn"
+            }
+          },
+          "68eec806-1cee-4b46-a8ba-29571d6c124c": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "Voksne",
+              "filter_name": "Mest til voksne"
+            }
+          },
+          "42fb738c-a227-4393-aa7a-3162919bd7ea": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "candy",
+              "filter_name": "Bolsjer"
+            }
+          },
+          "b2a4ca7b-cd74-445e-be3f-98f91d14a09c": {
+            "type": "filter_type",
+            "disabled": true,
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "Gelatinefri",
+              "filter_name": "Gelatinefrit"
+            }
+          },
+          "b37ce17a-e5f9-48eb-b003-fe4c6aee42a9": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "wrapped",
+              "filter_name": "Indpakket slik"
+            }
+          },
+          "83dc2251-536a-4095-ab56-026880981fd3": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "sticks",
+              "filter_name": "Stænger"
+            }
+          },
+          "6904530a-0d3f-427e-aa6e-3cfe6044022f": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "pastil",
+              "filter_name": "Pastiller"
+            }
+          }
+        },
+        "block_order": [
+          "f63ae2e9-0184-4bc1-8349-f282abbff97a",
+          "56fc78db-7910-42ca-8765-c0f55cdbed65",
+          "544a2fc1-5d61-46c0-92b8-9fba75cbbe6f",
+          "5cc5cf40-fa7a-4e43-a749-79bd87ad743a",
+          "4b04c7b8-4339-457f-b9a5-9168cc57c91f",
+          "420e1f43-c98e-4fd2-bdb7-62c3a6af6e14",
+          "efd3365a-17b4-4481-9847-7b42cc54139f",
+          "d9b868ba-a249-47af-b2e4-67dc40bd842e",
+          "d358b947-08d9-4538-9ae3-1e34156f9140",
+          "445f5ffd-feac-4987-8541-edcf22731ffe",
+          "aadfd691-367b-4cd6-9913-9d049432ac28",
+          "b558cfa9-4b03-4448-b245-864872519a3b",
+          "3438ea7c-f7be-4607-8cf9-420f4c0bb4ee",
+          "483ffba3-04d6-4b30-be2d-1752bbdff785",
+          "68eec806-1cee-4b46-a8ba-29571d6c124c",
+          "42fb738c-a227-4393-aa7a-3162919bd7ea",
+          "b2a4ca7b-cd74-445e-be3f-98f91d14a09c",
+          "b37ce17a-e5f9-48eb-b003-fe4c6aee42a9",
+          "83dc2251-536a-4095-ab56-026880981fd3",
+          "6904530a-0d3f-427e-aa6e-3cfe6044022f"
+        ],
+        "settings": {
+          "title": "<p><strong>Bland i dag </strong>— <br/>Få det bragt med ekspresfart.</p>",
+          "paginate": 24,
+          "price_limit": 25,
+          "autoload": "automaticly"
+        }
+      },
+      "page-contact-template": {
+        "type": "page-contact-template",
+        "blocks": {
+          "f63abff3-51f4-4ae8-a9b4-aedfad8d3835": {
+            "type": "text-and-image",
+            "settings": {
+              "image": "shopify://shop_images/contact-page-img.png",
+              "image_width": 500,
+              "subtitle": "Hvis du ikke har Messenger kan du bruge kontakt formularen her nedenfor",
+              "title": "Vi sidder klar til at hjælpe",
+              "text": "<p>På dette link kan du få svar og hjælp igennem Facebook Messenger</p>",
+              "button_label": "Link til support chat",
+              "button_link": "https://m.me/101797448678348?ref=w15199615",
+              "layout": "down"
+            }
+          },
+          "page-contact-template-0": {
+            "type": "contact-form",
+            "settings": {
+              "title": "",
+              "show_phone": false,
+              "narrow_column": true
+            }
+          }
+        },
+        "block_order": [
+          "f63abff3-51f4-4ae8-a9b4-aedfad8d3835",
+          "page-contact-template-0"
+        ],
+        "settings": {
+          "page_title_enable": true,
+          "page_content_enable": true,
+          "overlaid_header": true
+        }
+      },
+      "cart-template": {
+        "type": "cart-template",
+        "settings": {
+          "purchase_limit": 129,
+          "coll": "shopify://collections/bland-selv-slik2",
+          "coll_cta_text": "BLAND EN POSE MERE",
+          "candy_bag_image": "shopify://shop_images/slik-boette_clipped_rev_1.png"
+        }
+      },
+      "collection-template-new": {
+        "type": "collection-template-new",
+        "blocks": {
+          "97e53356-5092-4f0e-8ad8-3e036104f4c7": {
+            "type": "filter_type",
+            "settings": {
+              "type": "tags",
+              "filter_id": "voksne",
+              "filter_image": "shopify://shop_images/12_adolescents.png",
+              "filter_name": "Mest til voksne"
+            }
+          },
+          "9227bf1b-f20e-47c6-b1e3-c827c0ecd35e": {
+            "type": "filter_type",
+            "settings": {
+              "type": "tags",
+              "filter_id": "børn",
+              "filter_image": "shopify://shop_images/child-icon-png-13.png",
+              "filter_name": "Mest til børn"
+            }
+          }
+        },
+        "block_order": [
+          "97e53356-5092-4f0e-8ad8-3e036104f4c7",
+          "9227bf1b-f20e-47c6-b1e3-c827c0ecd35e"
+        ],
+        "settings": {
+          "title": "",
+          "paginate": 24
+        }
+      },
+      "header-new": {
+        "type": "header-new",
+        "settings": {
+          "show_countdown": true,
+          "limitHrs": 14,
+          "topbar_background": "#c8efbf",
+          "topbar_color": "#481864",
+          "topbar_color_accent": "#000000",
+          "header_background": "#ffffff",
+          "navigation": "main-menu",
+          "navigation_links_color": "#000000",
+          "logo1": "logo1.svg",
+          "logo1_width": 260,
+          "logo1_width_mobile": 110,
+          "logo2": "candy-king-logo.svg",
+          "logo2_width": 175,
+          "mobile_menu_icon_color": "#622287"
+        }
+      },
+      "page-b2b-landing": {
+        "type": "page-b2b-landing",
+        "settings": {
+          "topHeadline": "Den søde juletid",
+          "headline": "<p>Årstiden for <strong>firmajulagaver</strong></p>",
+          "content": "<p>Vi hjælper jer med at gøre firmajulegaven ekstra sød, så den matcher den søde jule tid.</p>",
+          "content-small": "<p>Send os blot en excel-fil med adresser, så sørger vi for en gave, der er lidt udover det sædvanlige</p>",
+          "button-text": "Kontakt os",
+          "button-url": ""
+        }
+      },
+      "b2b-landing-top": {
+        "type": "b2b-landing-top",
+        "blocks": {
+          "51176ae6-8d80-4288-8ff2-f177d368f8f5": {
+            "type": "collection",
+            "settings": {
+              "headline": "Slik på kontoret",
+              "content": "Vi sender i praktiske bøtter, som i kan tage frem  når det passer"
+            }
+          },
+          "5e5af3b8-7a9b-4716-a7d4-b054c90d66aa": {
+            "type": "collection",
+            "settings": {
+              "headline": "Til events",
+              "content": "Vi pakker fra 10 kroners poser og opefter"
+            }
+          },
+          "ebbc85a4-2e3b-4b50-809d-63ef20b4b8ec": {
+            "type": "collection",
+            "settings": {
+              "headline": "Giv gavekort",
+              "content": "Vi sender et gavekort til dine ansatte, så de selv kan blande slik når de har lyst"
+            }
+          }
+        },
+        "block_order": [
+          "51176ae6-8d80-4288-8ff2-f177d368f8f5",
+          "5e5af3b8-7a9b-4716-a7d4-b054c90d66aa",
+          "ebbc85a4-2e3b-4b50-809d-63ef20b4b8ec"
+        ],
+        "settings": {
+          "topHeadline": "Er du en virksomhed?",
+          "headline": "<p>Vi hjælper med </p><p><strong>Gaveideer</strong></p>",
+          "content": "<p>Se alle mulighederne på denne side for hvordan du kan sende gaver til kunder eller ansatte</p>",
+          "content-small": "<p>Vi sender også direkte hjem til dine ansatte eller til jeres kontor</p>",
+          "button-text": "Kontakt os",
+          "button-url": "shopify://pages/kontakt-os",
+          "image": "shopify://shop_images/IMG.png"
+        }
+      },
+      "b2b-landing-section-1": {
+        "type": "b2b-landing-section-1",
+        "settings": {
+          "topHeadline": "Årets firmajulegave",
+          "headline": "<p>Champagneflasker med besked på etiketten.</p>",
+          "content": "<p>Giv en anderledes gave til dine ansatte, som de kan nye med deres familer en hyggelige aften. Champagneflasken med Bland Slev Slik er sjov og kan bruges til mange formål.</p>",
+          "button-text": "Bestil her",
+          "button-url": ""
+        }
+      },
+      "b2b-landing-stars": {
+        "type": "b2b-landing-stars",
+        "blocks": {
+          "35e62e6d-ffc0-46c1-ba17-b1bbf93139f5": {
+            "type": "collection",
+            "settings": {
+              "headline": "Super lækkert og frisk slik",
+              "stars": 5,
+              "name": "Frede W"
+            }
+          },
+          "a82d78cc-c2d3-4362-933b-8d6a3c21bb5d": {
+            "type": "collection",
+            "settings": {
+              "headline": "Super kundeservice",
+              "stars": 5,
+              "name": "Trine Larsen"
+            }
+          },
+          "54690884-18dd-49fe-b707-939f6e6f7939": {
+            "type": "collection",
+            "settings": {
+              "headline": "Godt og lækkert slik",
+              "stars": 5,
+              "name": "Bertram Sandholm"
+            }
+          }
+        },
+        "block_order": [
+          "35e62e6d-ffc0-46c1-ba17-b1bbf93139f5",
+          "a82d78cc-c2d3-4362-933b-8d6a3c21bb5d",
+          "54690884-18dd-49fe-b707-939f6e6f7939"
+        ],
+        "settings": {
+          "headline": "Stjerneregn"
+        }
+      },
+      "b2b-landing-section-2": {
+        "type": "b2b-landing-section-2",
+        "settings": {}
+      },
+      "b2b-landing-section-3": {
+        "type": "b2b-landing-section-3",
+        "settings": {}
+      },
+      "b2b-landing-call-to-actions": {
+        "type": "b2b-landing-call-to-actions",
+        "blocks": {
+          "6778bd85-153f-41cc-8f6c-98652701ada9": {
+            "type": "collection",
+            "settings": {
+              "mageLeft": true,
+              "smallSection": true,
+              "fullWidth": false,
+              "topHeadline": "Årets Firmagave",
+              "headline": "<p>Champagneflasker <br/><strong>med besked på etiketten</strong>. </p>",
+              "content": "<p>Giv en anderledes gave til dine ansatte, som de kan nyde med deres familier en <strong>hyggelig aften</strong>. Champagneflasken med Bland Selv Slik er sjov og kan bruges til mange formål.</p>",
+              "content-small": "",
+              "button-text": "Bestil her",
+              "buttonUrl": "shopify://products/champagneflaske",
+              "image": "shopify://shop_images/flasker_1f5200f0-1ebd-4f11-9f80-e5a3c0a5fc0d.png"
+            }
+          },
+          "3ba57510-ca9b-4266-9990-19e9744e82e5": {
+            "type": "collection",
+            "settings": {
+              "mageLeft": false,
+              "smallSection": true,
+              "fullWidth": false,
+              "topHeadline": "Personlige hilsner",
+              "headline": "<p>Skræddersyede labels<br/><strong>med jeres egne budskaber</strong></p>",
+              "content": "<p>Vi laver mange <strong>skræddersyede løsninger</strong> med slik. </p><p><br/>Tag kontakt til os hvis du skal have hjælp til anderledes firmagaver som ALLE vil elske.<br/></p>",
+              "content-small": "",
+              "button-text": "Kontakt os",
+              "buttonUrl": "shopify://pages/kontakt-os",
+              "image": "shopify://shop_images/IMG.png"
+            }
+          },
+          "3cacbfea-bcd8-46dc-afa0-ac222b203df4": {
+            "type": "collection",
+            "settings": {
+              "mageLeft": true,
+              "smallSection": true,
+              "fullWidth": false,
+              "topHeadline": "Store ordrer",
+              "headline": "<p>Vi pakker slikposer <br/><strong>fra 10 kr. og opefter</strong></p>",
+              "content": "<p>Hvis du har behov som er relateret til børneevents eller andre <strong>arrangementer</strong> hvor du gerne vil bruge slikposer, så tag kontakt til os.</p>",
+              "content-small": "",
+              "button-text": "Kontakt os",
+              "buttonUrl": "shopify://pages/kontakt-os",
+              "image": "shopify://shop_images/pose_3b7db14d-601e-4566-ad36-c80e3c87ce60.png"
+            }
+          },
+          "dfc39e8c-e110-463c-b3be-d9796286084d": {
+            "type": "collection",
+            "settings": {
+              "mageLeft": false,
+              "smallSection": true,
+              "fullWidth": false,
+              "topHeadline": "Firmakurve med slik",
+              "headline": "<p>Pakning <strong>og distribution</strong></p>",
+              "content": "<p>Vi står gerne for logistik, hvis du ønsker at sende alle dine firmakunder en kurv med diverse slik<br/></p>",
+              "content-small": "",
+              "button-text": "Kontakt os",
+              "buttonUrl": "shopify://pages/kontakt-os",
+              "image": "shopify://shop_images/kurv.png"
+            }
+          },
+          "ed7ac1fa-d569-4165-a919-58a73a9c93d2": {
+            "type": "collection",
+            "settings": {
+              "mageLeft": true,
+              "smallSection": false,
+              "fullWidth": true,
+              "topHeadline": "Jeres B2B samarbejdspartner",
+              "headline": "<p>Kontakt os for en snak om jeres <strong>skræddersyede løsninger</strong></p>",
+              "content": "<p>I kan kontakte  vores erhvervsafdeling ved at skrive en email til <strong>team@slikekspressen.dk</strong><br/><br/>Eller ring direkte til 30 96 09 49, hvis du har spørgsmål<br/><br/></p>",
+              "content-small": "",
+              "button-text": "",
+              "buttonUrl": "",
+              "image": "shopify://shop_images/guySmile.png"
+            }
+          }
+        },
+        "block_order": [
+          "6778bd85-153f-41cc-8f6c-98652701ada9",
+          "3ba57510-ca9b-4266-9990-19e9744e82e5",
+          "3cacbfea-bcd8-46dc-afa0-ac222b203df4",
+          "dfc39e8c-e110-463c-b3be-d9796286084d",
+          "ed7ac1fa-d569-4165-a919-58a73a9c93d2"
+        ],
+        "settings": {}
+      },
+      "product-template-new": {
+        "type": "product-template-new",
+        "settings": {}
+      },
+      "2022-bland-selv-slik-template": {
+        "type": "2022-bland-selv-slik-template",
+        "blocks": {
+          "3564f054-3d16-4455-843e-d54a297e3872": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "selected",
+              "filter_name": "Tilbud"
+            }
+          },
+          "a23080b3-5031-4c55-8d96-14b05741cc44": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "new",
+              "filter_name": "Nyheder"
+            }
+          },
+          "7d5dfa89-72fa-49ea-99cc-4b17114b5e93": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "easter",
+              "filter_name": "Påske"
+            }
+          },
+          "a502789e-369d-4ac0-b696-ea51ce599825": {
+            "type": "filter_type",
+            "disabled": true,
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "christmas",
+              "filter_name": "Jul"
+            }
+          },
+          "849ebd41-237b-45cc-b1d3-5dbcee425534": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "winegum",
+              "filter_name": "Vingummi"
+            }
+          },
+          "e6a2331e-01c1-45f9-8195-300dca35fbe5": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "licorice",
+              "filter_name": "Lakrids"
+            }
+          },
+          "b4849386-4e08-433c-9905-5080863480cb": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "chocolate",
+              "filter_name": "Chokolade"
+            }
+          },
+          "d2c6ed5c-bc53-44df-b437-c48e32782941": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "caramel",
+              "filter_name": "Karamel"
+            }
+          },
+          "11c8d274-7e56-453c-8a58-0da175af04db": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "foam",
+              "filter_name": "Skum"
+            }
+          },
+          "1f6eb9fc-232a-4b9b-9544-9e07e3aa3653": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "licoricemix",
+              "filter_name": "Lakrids Kombi"
+            }
+          },
+          "74c83e4c-6163-4dfe-b6a3-00fe1e0e80f1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "foammix",
+              "filter_name": "Skum Kombi"
+            }
+          },
+          "b36a6f66-904d-4122-986b-c0dbd12e11da": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "sour",
+              "filter_name": "Surt slik"
+            }
+          },
+          "cf76748a-3356-4042-8b6f-e241f31cf6ba": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "withsugar",
+              "filter_name": "Med sukker"
+            }
+          },
+          "cd933686-ff15-4be5-a1dc-8ea6cdb434f6": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "fudge",
+              "filter_name": "Fudge"
+            }
+          },
+          "f0810a42-1d18-4e85-82fe-4af373b6fb58": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "sticks",
+              "filter_name": "Stænger"
+            }
+          },
+          "04e26a10-2c1a-47ac-8896-1e1e344f99a2": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "wrapped",
+              "filter_name": "Indpakket slik"
+            }
+          },
+          "d01d1f5c-b6a1-4b1f-8798-8f62c0cd3515": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "pastil",
+              "filter_name": "Pastiller"
+            }
+          },
+          "0c4e0f5e-8736-4d0e-ad4c-a5cf7302005e": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "candy",
+              "filter_name": "Bolsjer"
+            }
+          },
+          "98a212a6-0533-4649-a6a9-78f0b923d8b1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "lollipop",
+              "filter_name": "Slikkepinde"
+            }
+          },
+          "3e6e0174-e73f-4f03-942a-b463645acc37": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "sugarfree",
+              "filter_name": "Sukkerfrit"
+            }
+          },
+          "cc85ec36-56a4-46b1-8dad-fb069a5d1b79": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "Palmeoliefri",
+              "filter_name": "Fri for Palmeolie"
+            }
+          },
+          "35b20a81-676b-44dc-a7d7-b1d4b620a0a7": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "naturlige_farver",
+              "filter_name": "Fri for kunstige farvestoffer"
+            }
+          },
+          "5db62baa-fe00-486a-865b-6b5a8ed9c1fb": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "naturlig_smag",
+              "filter_name": "Fri for kunstige smagstoffer"
+            }
+          },
+          "filter_type_WyE4Xz": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "allergenfree",
+              "filter_name": "Fri for Gluten og andre allergener"
+            }
+          },
+          "186ab990-572f-4b51-b8d5-dfb5c790c4ff": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "vegan",
+              "filter_name": "Vegansk slik"
+            }
+          },
+          "d06bc26e-688d-4fa7-b49f-fddd1798a8c6": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "kids",
+              "filter_name": "Mest til børn"
+            }
+          },
+          "b53aec1a-aa15-4ccb-a891-c1f8ebfbbedb": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "adults",
+              "filter_name": "Mest til voksne"
+            }
+          },
+          "aaa47bc3-549c-4806-9909-025a91c7c697": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "gelatinfree",
+              "filter_name": "Gelatinefrit"
+            }
+          },
+          "2ba1279f-4bbb-4988-a67e-38639c555859": {
+            "type": "filter_type",
+            "disabled": true,
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "fudge",
+              "filter_name": "Fudge"
+            }
+          },
+          "65fdfd4b-fabe-4326-9cf6-540632106ef9": {
+            "type": "filter_type",
+            "disabled": true,
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "halloween",
+              "filter_name": "Halloween"
+            }
+          }
+        },
+        "block_order": [
+          "3564f054-3d16-4455-843e-d54a297e3872",
+          "a23080b3-5031-4c55-8d96-14b05741cc44",
+          "7d5dfa89-72fa-49ea-99cc-4b17114b5e93",
+          "a502789e-369d-4ac0-b696-ea51ce599825",
+          "849ebd41-237b-45cc-b1d3-5dbcee425534",
+          "e6a2331e-01c1-45f9-8195-300dca35fbe5",
+          "b4849386-4e08-433c-9905-5080863480cb",
+          "d2c6ed5c-bc53-44df-b437-c48e32782941",
+          "11c8d274-7e56-453c-8a58-0da175af04db",
+          "1f6eb9fc-232a-4b9b-9544-9e07e3aa3653",
+          "74c83e4c-6163-4dfe-b6a3-00fe1e0e80f1",
+          "b36a6f66-904d-4122-986b-c0dbd12e11da",
+          "cf76748a-3356-4042-8b6f-e241f31cf6ba",
+          "cd933686-ff15-4be5-a1dc-8ea6cdb434f6",
+          "f0810a42-1d18-4e85-82fe-4af373b6fb58",
+          "04e26a10-2c1a-47ac-8896-1e1e344f99a2",
+          "d01d1f5c-b6a1-4b1f-8798-8f62c0cd3515",
+          "0c4e0f5e-8736-4d0e-ad4c-a5cf7302005e",
+          "98a212a6-0533-4649-a6a9-78f0b923d8b1",
+          "3e6e0174-e73f-4f03-942a-b463645acc37",
+          "cc85ec36-56a4-46b1-8dad-fb069a5d1b79",
+          "35b20a81-676b-44dc-a7d7-b1d4b620a0a7",
+          "5db62baa-fe00-486a-865b-6b5a8ed9c1fb",
+          "filter_type_WyE4Xz",
+          "186ab990-572f-4b51-b8d5-dfb5c790c4ff",
+          "d06bc26e-688d-4fa7-b49f-fddd1798a8c6",
+          "b53aec1a-aa15-4ccb-a891-c1f8ebfbbedb",
+          "aaa47bc3-549c-4806-9909-025a91c7c697",
+          "2ba1279f-4bbb-4988-a67e-38639c555859",
+          "65fdfd4b-fabe-4326-9cf6-540632106ef9"
+        ],
+        "custom_css": [],
+        "settings": {
+          "title": "<p><strong>Bland i dag </strong>— Få det bragt med ekspresfart.</p>",
+          "paginate": 600,
+          "price_limit": 25,
+          "width_item": 275,
+          "autoload": "automaticly"
+        }
+      },
+      "2022-Black-friday-mp-template": {
+        "type": "2022-Black-friday-mp-template",
+        "blocks": {
+          "e7a812f2-6e7e-4bcc-9500-a7755071a803": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "selected",
+              "filter_name": "Dagens tilbud"
+            }
+          },
+          "72624577-59ad-4650-a34b-7ecf9fd80445": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "new",
+              "filter_name": "Nyheder"
+            }
+          },
+          "af85f643-ca45-47ea-8217-6f17b841047d": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "christmas",
+              "filter_name": "Jul"
+            }
+          },
+          "c032f759-a226-4195-888f-409065ebec14": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "winegum",
+              "filter_name": "Vingummi"
+            }
+          },
+          "0265406f-8230-467a-80ef-4dddb0c2ea61": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "licorice",
+              "filter_name": "Lakrids"
+            }
+          },
+          "a3eb7298-ce81-4fb6-b026-e067df1df2b7": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "foam",
+              "filter_name": "Skum"
+            }
+          },
+          "04dd1c70-074b-45bd-8dee-71b15deef67c": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "caramel",
+              "filter_name": "Karamel"
+            }
+          },
+          "55d523b6-77f2-463b-9f81-5e8700cd0795": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "sour",
+              "filter_name": "Surt slik"
+            }
+          },
+          "e95ad24c-21ff-474e-b7f8-032a7fa02d95": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "chocolate",
+              "filter_name": "Chokolade"
+            }
+          },
+          "59754a5f-16af-4315-9362-270aea9873fe": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "sugarfree",
+              "filter_name": "Sukkerfrit"
+            }
+          },
+          "3e6c3daf-f5e2-4e5a-b7fd-e21ffe2986f9": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "Palmeoliefri",
+              "filter_name": "Fri for Palmeolie"
+            }
+          },
+          "dd40a00d-cd81-4cd7-ac41-9718cf7a702f": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "Naturlige farver",
+              "filter_name": "Fri for kunstig farvestoffer"
+            }
+          },
+          "ff5d12be-4a50-4681-8159-9f922e4b048f": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "Naturlig smag",
+              "filter_name": "Fri for kunstige smagstoffer"
+            }
+          },
+          "687daea6-313b-4a46-b39f-78f0efa59545": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "vegan",
+              "filter_name": "Vegansk slik"
+            }
+          },
+          "e2f16dea-ad44-4a69-9857-93ab90f74066": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "kids",
+              "filter_name": "Mest til børn"
+            }
+          },
+          "242cdc63-4528-441d-9061-c5d00f5df83f": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "Voksne",
+              "filter_name": "Mest til voksne"
+            }
+          },
+          "40cbfbb2-2444-4e29-b411-072c58fc1fcf": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "candy",
+              "filter_name": "Bolsjer"
+            }
+          },
+          "047a55d4-8d62-4250-a52b-cdede7067b79": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "wrapped",
+              "filter_name": "Indpakket slik"
+            }
+          },
+          "41befac3-18a0-49a9-b720-9e745ac01afb": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "sticks",
+              "filter_name": "Stænger"
+            }
+          },
+          "2f81dd77-2e41-47c2-81df-c1b0c39fe1a6": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "pastil",
+              "filter_name": "Pastiller"
+            }
+          },
+          "5baee90c-4cbc-4412-a9f8-d23729761dd1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "licoricemix",
+              "filter_name": "Lakrids Kombi"
+            }
+          },
+          "f5d52390-b898-4b23-b835-c2a510ae5d36": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "foammix",
+              "filter_name": "Skum Kombi"
+            }
+          },
+          "c1868b52-282e-48cd-9a39-88beaed65ec5": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "withsugar",
+              "filter_name": "Med sukker"
+            }
+          },
+          "c3f66340-a75d-4e0c-8b7a-cc08e1b13cdb": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "lollipop",
+              "filter_name": "Slikkepinde"
+            }
+          },
+          "c57cfdad-dbef-43a8-8262-be1944c0fbdd": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "fudge",
+              "filter_name": "Fudge"
+            }
+          }
+        },
+        "block_order": [
+          "e7a812f2-6e7e-4bcc-9500-a7755071a803",
+          "72624577-59ad-4650-a34b-7ecf9fd80445",
+          "af85f643-ca45-47ea-8217-6f17b841047d",
+          "c032f759-a226-4195-888f-409065ebec14",
+          "0265406f-8230-467a-80ef-4dddb0c2ea61",
+          "a3eb7298-ce81-4fb6-b026-e067df1df2b7",
+          "04dd1c70-074b-45bd-8dee-71b15deef67c",
+          "55d523b6-77f2-463b-9f81-5e8700cd0795",
+          "e95ad24c-21ff-474e-b7f8-032a7fa02d95",
+          "59754a5f-16af-4315-9362-270aea9873fe",
+          "3e6c3daf-f5e2-4e5a-b7fd-e21ffe2986f9",
+          "dd40a00d-cd81-4cd7-ac41-9718cf7a702f",
+          "ff5d12be-4a50-4681-8159-9f922e4b048f",
+          "687daea6-313b-4a46-b39f-78f0efa59545",
+          "e2f16dea-ad44-4a69-9857-93ab90f74066",
+          "242cdc63-4528-441d-9061-c5d00f5df83f",
+          "40cbfbb2-2444-4e29-b411-072c58fc1fcf",
+          "047a55d4-8d62-4250-a52b-cdede7067b79",
+          "41befac3-18a0-49a9-b720-9e745ac01afb",
+          "2f81dd77-2e41-47c2-81df-c1b0c39fe1a6",
+          "5baee90c-4cbc-4412-a9f8-d23729761dd1",
+          "f5d52390-b898-4b23-b835-c2a510ae5d36",
+          "c1868b52-282e-48cd-9a39-88beaed65ec5",
+          "c3f66340-a75d-4e0c-8b7a-cc08e1b13cdb",
+          "c57cfdad-dbef-43a8-8262-be1944c0fbdd"
+        ],
+        "settings": {
+          "title": "<p><strong>Black friday tilbud </strong>— Vi har ekstra gode tilbud </p>",
+          "title2": "Bland videre 👇👇👇 Her er alle de andre produkter du kan blande i din pose",
+          "paginate": 24,
+          "price_limit": 25,
+          "width_item": 275,
+          "autoload": "automaticly"
+        }
+      },
+      "champagneflaske_christmas": {
+        "type": "champagneflaske_christmas",
+        "settings": {
+          "show_desc": true,
+          "image": "shopify://shop_images/Design_uden_navn_21.png",
+          "addvideo": false,
+          "video": "https://cdn.shopify.com/videos/c/o/v/d8083c7f227b4e95a8246d60dc0f585a.mp4"
+        }
+      },
+      "new_template_with_mixing": {
+        "type": "new_template_with_mixing",
+        "settings": {
+          "contents": "Indhold: 750 gram"
+        }
+      },
+      "pick_n_mix_temp1": {
+        "type": "pick_n_mix_temp1",
+        "settings": {
+          "featured_product": "anthon-berg-mini",
+          "collection_handle": "bland-selv-slik",
+          "title": "<p><strong>Her kan du blande videre  </strong>👇Bland dit perfekte slikmix 👇</p>",
+          "title2": "",
+          "paginate": 600,
+          "price_limit": 25,
+          "width_item": 275,
+          "autoload": "automaticly",
+          "accordion_title": "Klik for slik info"
+        }
+      },
+      "sec_404": {
+        "type": "sec_404",
+        "settings": {
+          "header": "<p>Vi fandt desværre ikke det slik du kom efter</p>",
+          "bodyText": "<p>Det slik som du er kommet efter ser ud til at være udsolgt!</p><p>Klik her nedenfor for at se mere end 400 andre produkter  👇🏻👇🏻👇🏻</p>",
+          "bUrl": "shopify://collections/bland-selv-slik2",
+          "bText": "Se vores 400 forskellige produkter 😋"
+        }
+      },
+      "newMixingTemp1": {
+        "type": "newMixingTemp1",
+        "blocks": {
+          "filter_type_Mktzgc": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "type",
+              "filter_id": "selected",
+              "filter_name": "Tilbud"
+            }
+          },
+          "filter_type_d8EJ9w": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "new",
+              "filter_name": "Nyheder"
+            }
+          },
+          "filter_type_f3KLtP": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "winegum",
+              "filter_name": "Vingummi"
+            }
+          },
+          "filter_type_QUCFKK": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "licorice",
+              "filter_name": "Lakrids"
+            }
+          },
+          "filter_type_Hgnf88": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "chocolate",
+              "filter_name": "Chokolade"
+            }
+          },
+          "filter_type_t4QPXK": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "caramel",
+              "filter_name": "Karamel"
+            }
+          },
+          "filter_type_yGhMiP": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "foam",
+              "filter_name": "Skum"
+            }
+          },
+          "filter_type_LYUzVd": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "licoricemix",
+              "filter_name": "Lakrids Kombi"
+            }
+          },
+          "filter_type_Dzmi7w": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "foammix",
+              "filter_name": "Skum Kombi"
+            }
+          },
+          "filter_type_PmDyhY": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "sour",
+              "filter_name": "Surt slik"
+            }
+          },
+          "filter_type_84JJnr": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "withsugar",
+              "filter_name": "Med sukker"
+            }
+          },
+          "filter_type_a93799": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "fudge",
+              "filter_name": "Fudge"
+            }
+          },
+          "filter_type_iQ3FVB": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "sticks",
+              "filter_name": "Stænger"
+            }
+          },
+          "filter_type_8dRakE": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "wrapped",
+              "filter_name": "Indpakket slik"
+            }
+          },
+          "filter_type_8tLUQ4": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "pastil",
+              "filter_name": "Pastiller"
+            }
+          },
+          "filter_type_kfgB68": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "lollipop",
+              "filter_name": "Slikkepinde"
+            }
+          },
+          "filter_type_BPqRcP": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "candy",
+              "filter_name": "Bolsjer"
+            }
+          },
+          "filter_type_RVPkhC": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "type",
+              "filter_id": "",
+              "filter_name": ""
+            }
+          },
+          "filter_type_xAnVXM": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "sugarfree",
+              "filter_name": "Sukkerfrit"
+            }
+          },
+          "filter_type_FdbUaU": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "type",
+              "filter_id": "Palmeoliefri",
+              "filter_name": "Fri for Palmeolie"
+            }
+          },
+          "filter_type_MgWiat": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "type",
+              "filter_id": "naturlige_farver",
+              "filter_name": ""
+            }
+          },
+          "filter_type_eAdGmf": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "naturlig_smag",
+              "filter_name": "Fri for kunstige smagstoffer"
+            }
+          },
+          "filter_type_8Jk3dA": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "vegan",
+              "filter_name": "Vegansk slik"
+            }
+          },
+          "filter_type_F3zJ8n": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "kids",
+              "filter_name": "Mest til børn"
+            }
+          },
+          "filter_type_CAG7GB": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "adults",
+              "filter_name": "Mest til voksne"
+            }
+          },
+          "filter_type_37RBin": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "gelatinfree",
+              "filter_name": "Gelatinefrit"
+            }
+          }
+        },
+        "block_order": [
+          "filter_type_Mktzgc",
+          "filter_type_d8EJ9w",
+          "filter_type_f3KLtP",
+          "filter_type_QUCFKK",
+          "filter_type_Hgnf88",
+          "filter_type_t4QPXK",
+          "filter_type_yGhMiP",
+          "filter_type_LYUzVd",
+          "filter_type_Dzmi7w",
+          "filter_type_PmDyhY",
+          "filter_type_84JJnr",
+          "filter_type_a93799",
+          "filter_type_iQ3FVB",
+          "filter_type_8dRakE",
+          "filter_type_8tLUQ4",
+          "filter_type_kfgB68",
+          "filter_type_BPqRcP",
+          "filter_type_RVPkhC",
+          "filter_type_xAnVXM",
+          "filter_type_FdbUaU",
+          "filter_type_MgWiat",
+          "filter_type_eAdGmf",
+          "filter_type_8Jk3dA",
+          "filter_type_F3zJ8n",
+          "filter_type_CAG7GB",
+          "filter_type_37RBin"
+        ],
+        "settings": {
+          "featured_product": "",
+          "collection_handle": "bland-selv-slik2",
+          "title": "<p><strong>Bland i dag</strong>— Få det bragt med ekspresfart.</p>",
+          "title2": "",
+          "paginate": 400,
+          "price_limit": 25,
+          "width_item": 275,
+          "autoload": "automaticly",
+          "accordion_title": ""
+        }
+      },
+      "double-collections": {
+        "type": "double-collections",
+        "settings": {
+          "title": "",
+          "paginate": 600,
+          "price_limit": 0,
+          "width_item": 275,
+          "autoload": "automaticly",
+          "step1_title": "Vælg den gave du ønsker",
+          "step1btn_title": "NÆSTE - VÆLG SLIK",
+          "step2_title": "Bland slik 👇👇👇",
+          "step2_targetfirsttext": "Miks",
+          "step2_targetlasttext": "g. mere slik i gaven",
+          "step2_randombtntext": "....eller fyld resten op med favoritmiks",
+          "step2_removebtntext": "Fjern favoritmiks",
+          "step2_nextbtntext": "NÆSTE - TILFØJ KORT",
+          "step3_nohandwrittentext": "Nej tak til kort",
+          "step3_nohandwrittenprice": "Gratis",
+          "step3_handwrittentext": "Personligt kort",
+          "msgoncardtext": "Besked på kortet",
+          "messageoncard": "shopify://shop_images/Positive_Quote_Minimal_Card_Instagram_Post2_1.png"
+        }
+      },
+      "product-slider": {
+        "type": "product-slider",
+        "settings": {
+          "title": "Endnu flere søde overraskelser med kærlighed 💝",
+          "text1": "Find den perfekte gave, der spreder smil og varme!",
+          "text2": "Udforsk vores udvalg af hjerteæsker, farverige slikbøtter, bamser og måske den populære Explosion Box – alle fyldt med søde fristelser og kærlige budskaber. En betænksom og hyggelig måde at forkæle én, du holder af – uanset anledning. Alle gaver kan sendes med et personligt kort og leveres direkte til døren.",
+          "products": "gaver"
+        }
+      },
+      "bland-selv-slik_bagNbowl": {
+        "type": "bland-selv-slik_bagNbowl",
+        "blocks": {
+          "filter_type_T7gR6y": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "selected",
+              "filter_name": "Tilbud"
+            }
+          },
+          "filter_type_TfTGiR": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "new",
+              "filter_name": "Nyheder"
+            }
+          },
+          "filter_type_ETiYM7": {
+            "type": "filter_type",
+            "disabled": true,
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "easter",
+              "filter_name": "Påske"
+            }
+          },
+          "filter_type_77wVa6": {
+            "type": "filter_type",
+            "disabled": true,
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "christmas",
+              "filter_name": "Jul"
+            }
+          },
+          "filter_type_he7WYK": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "winegum",
+              "filter_name": "Vingummi"
+            }
+          },
+          "filter_type_dY8AiF": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "licorice",
+              "filter_name": "Lakrids"
+            }
+          },
+          "filter_type_ndwbeE": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "chocolate",
+              "filter_name": "Chokolade & Chokoladesmag"
+            }
+          },
+          "filter_type_rVdiHb": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "caramel",
+              "filter_name": "Karamel"
+            }
+          },
+          "filter_type_jDiDkV": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "foam",
+              "filter_name": "Skum"
+            }
+          },
+          "filter_type_TxJHwX": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "licoricemix",
+              "filter_name": "Lakrids Kombi"
+            }
+          },
+          "filter_type_GVT7e7": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "foammix",
+              "filter_name": "Skum Kombi"
+            }
+          },
+          "filter_type_9iF7AM": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "sour",
+              "filter_name": "Surt slik"
+            }
+          },
+          "filter_type_M3d4kc": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "withsugar",
+              "filter_name": "Med sukker"
+            }
+          },
+          "filter_type_DnBFji": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "fudge",
+              "filter_name": "Fudge"
+            }
+          },
+          "filter_type_7RhmJY": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "sticks",
+              "filter_name": "Stænger"
+            }
+          },
+          "filter_type_Ldz9Tr": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "wrapped",
+              "filter_name": "Indpakket slik"
+            }
+          },
+          "filter_type_hfEG7a": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "pastil",
+              "filter_name": "Pastiller"
+            }
+          },
+          "filter_type_JhbaHe": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "candy",
+              "filter_name": "Bolsjer"
+            }
+          },
+          "filter_type_zC99XD": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "lollipop",
+              "filter_name": "Slikkepinde"
+            }
+          },
+          "filter_type_PWWHXw": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "hardcandy",
+              "filter_name": "Hårdt slik"
+            }
+          },
+          "filter_type_TbUyac": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "allergenfree",
+              "filter_name": "Fri for gluten og andre allergener"
+            }
+          },
+          "filter_type_cWfwrg": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "sugarfree",
+              "filter_name": "Sukkerfrit slik"
+            }
+          },
+          "filter_type_DHRTwh": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "gelatinfree",
+              "filter_name": "Gelatinefrit slik"
+            }
+          },
+          "filter_type_hBncwd": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "vegan",
+              "filter_name": "Vegansk slik"
+            }
+          },
+          "filter_type_qdQLyL": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "palmeoliefri",
+              "filter_name": "Fri for palmeolie"
+            }
+          },
+          "filter_type_NNgn4J": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "naturlige_farver",
+              "filter_name": "Fri for kunstige farvestoffer"
+            }
+          },
+          "filter_type_PJTmn4": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "naturlig_smag",
+              "filter_name": "Fri for kunstige smagstoffer"
+            }
+          },
+          "filter_type_rXqhWJ": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "kids",
+              "filter_name": "Mest til børn"
+            }
+          },
+          "filter_type_bJYKDU": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "adults",
+              "filter_name": "Mest til voksne"
+            }
+          },
+          "filter_type_ePAyyz": {
+            "type": "filter_type",
+            "disabled": true,
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "fudge",
+              "filter_name": "Fudge"
+            }
+          },
+          "filter_type_Xf9H7w": {
+            "type": "filter_type",
+            "disabled": true,
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "halloween",
+              "filter_name": "Halloween"
+            }
+          },
+          "filter_type_aXUGXr": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "green",
+              "filter_name": "Grønt slik"
+            }
+          },
+          "filter_type_z67gpX": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "blue",
+              "filter_name": "Blåt slik"
+            }
+          },
+          "filter_type_nMLeT9": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "red",
+              "filter_name": "Rødt slik"
+            }
+          },
+          "filter_type_CwBDt3": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "yellow",
+              "filter_name": "Gult slik"
+            }
+          },
+          "filter_type_EnhC48": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "white",
+              "filter_name": "Hvidt slik"
+            }
+          }
+        },
+        "block_order": [
+          "filter_type_T7gR6y",
+          "filter_type_TfTGiR",
+          "filter_type_ETiYM7",
+          "filter_type_77wVa6",
+          "filter_type_he7WYK",
+          "filter_type_dY8AiF",
+          "filter_type_ndwbeE",
+          "filter_type_rVdiHb",
+          "filter_type_jDiDkV",
+          "filter_type_TxJHwX",
+          "filter_type_GVT7e7",
+          "filter_type_9iF7AM",
+          "filter_type_M3d4kc",
+          "filter_type_DnBFji",
+          "filter_type_7RhmJY",
+          "filter_type_Ldz9Tr",
+          "filter_type_hfEG7a",
+          "filter_type_JhbaHe",
+          "filter_type_zC99XD",
+          "filter_type_PWWHXw",
+          "filter_type_TbUyac",
+          "filter_type_cWfwrg",
+          "filter_type_DHRTwh",
+          "filter_type_hBncwd",
+          "filter_type_qdQLyL",
+          "filter_type_NNgn4J",
+          "filter_type_PJTmn4",
+          "filter_type_rXqhWJ",
+          "filter_type_bJYKDU",
+          "filter_type_ePAyyz",
+          "filter_type_Xf9H7w",
+          "filter_type_aXUGXr",
+          "filter_type_z67gpX",
+          "filter_type_nMLeT9",
+          "filter_type_CwBDt3",
+          "filter_type_EnhC48"
+        ],
+        "settings": {
+          "title": "<p><strong>Bland i dag </strong>— Få det bragt med ekspresfart.</p>",
+          "paginate": 600,
+          "price_limit": 25,
+          "width_item": 275,
+          "autoload": "automaticly"
+        }
+      },
+      "bland-slev-slik-netflixView-sections": {
+        "type": "bland-slev-slik-netflixView-sections",
+        "blocks": {
+          "filter_type_T7gR6y_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "selected",
+              "filter_name": "Tilbud"
+            }
+          },
+          "filter_type_TfTGiR_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "new",
+              "filter_name": "Nyheder"
+            }
+          },
+          "filter_type_ETiYM7_unique_1": {
+            "type": "filter_type",
+            "disabled": true,
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "easter",
+              "filter_name": "Påske"
+            }
+          },
+          "filter_type_77wVa6_unique_1": {
+            "type": "filter_type",
+            "disabled": true,
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "christmas",
+              "filter_name": "Jul"
+            }
+          },
+          "filter_type_he7WYK_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "winegum",
+              "filter_name": "Vingummi"
+            }
+          },
+          "filter_type_dY8AiF_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "licorice",
+              "filter_name": "Lakrids"
+            }
+          },
+          "filter_type_ndwbeE_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "chocolate",
+              "filter_name": "Chokolade"
+            }
+          },
+          "filter_type_rVdiHb_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "caramel",
+              "filter_name": "Karamel"
+            }
+          },
+          "filter_type_jDiDkV_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "foam",
+              "filter_name": "Skum"
+            }
+          },
+          "filter_type_TxJHwX_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "licoricemix",
+              "filter_name": "Lakrids Kombi"
+            }
+          },
+          "filter_type_GVT7e7_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "foammix",
+              "filter_name": "Skum Kombi"
+            }
+          },
+          "filter_type_9iF7AM_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "sour",
+              "filter_name": "Surt slik"
+            }
+          },
+          "filter_type_M3d4kc_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "withsugar",
+              "filter_name": "Med sukker"
+            }
+          },
+          "filter_type_DnBFji_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "fudge",
+              "filter_name": "Fudge"
+            }
+          },
+          "filter_type_7RhmJY_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "sticks",
+              "filter_name": "Stænger"
+            }
+          },
+          "filter_type_Ldz9Tr_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "wrapped",
+              "filter_name": "Indpakket slik"
+            }
+          },
+          "filter_type_hfEG7a_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "pastil",
+              "filter_name": "Pastiller"
+            }
+          },
+          "filter_type_JhbaHe_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "candy",
+              "filter_name": "Bolsjer"
+            }
+          },
+          "filter_type_zC99XD_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "lollipop",
+              "filter_name": "Slikkepinde"
+            }
+          },
+          "filter_type_PWWHXw_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "hardcandy",
+              "filter_name": "Hårdt slik"
+            }
+          },
+          "filter_type_TbUyac_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "allergenfree",
+              "filter_name": "Fri for Gluten og andre allergener"
+            }
+          },
+          "filter_type_cWfwrg_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "sugarfree",
+              "filter_name": "Sukkerfrit slik"
+            }
+          },
+          "filter_type_DHRTwh_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "gelatinfree",
+              "filter_name": "Gelatinefrit slik"
+            }
+          },
+          "filter_type_hBncwd_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "vegan",
+              "filter_name": "Vegansk slik"
+            }
+          },
+          "filter_type_qdQLyL_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "Palmeoliefri",
+              "filter_name": "Fri for Palmeolie"
+            }
+          },
+          "filter_type_NNgn4J_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "naturlige_farver",
+              "filter_name": "Fri for kunstige farvestoffer"
+            }
+          },
+          "filter_type_PJTmn4_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "naturlig_smag",
+              "filter_name": "Fri for kunstige smagstoffer"
+            }
+          },
+          "filter_type_rXqhWJ_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "kids",
+              "filter_name": "Mest til børn"
+            }
+          },
+          "filter_type_bJYKDU_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "adults",
+              "filter_name": "Mest til voksne"
+            }
+          },
+          "filter_type_ePAyyz_unique_1": {
+            "type": "filter_type",
+            "disabled": true,
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "fudge",
+              "filter_name": "Fudge"
+            }
+          },
+          "filter_type_Xf9H7w_unique_1": {
+            "type": "filter_type",
+            "disabled": true,
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "halloween",
+              "filter_name": "Halloween"
+            }
+          },
+          "filter_type_aXUGXr_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "green",
+              "filter_name": "Grønt slik"
+            }
+          },
+          "filter_type_z67gpX_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "blue",
+              "filter_name": "Blåt slik"
+            }
+          },
+          "filter_type_nMLeT9_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "red",
+              "filter_name": "Rødt slik"
+            }
+          },
+          "filter_type_CwBDt3_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "yellow",
+              "filter_name": "Gult slik"
+            }
+          },
+          "filter_type_EnhC48_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "white",
+              "filter_name": "Hvidt slik"
+            }
+          },
+          "filter_type_npwPyU_unique_1": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "type",
+              "filter_id": "type_winegum",
+              "filter_name": "Lakrids Kombi"
+            }
+          }
+        },
+        "block_order": [
+          "filter_type_T7gR6y_unique_1",
+          "filter_type_TfTGiR_unique_1",
+          "filter_type_ETiYM7_unique_1",
+          "filter_type_77wVa6_unique_1",
+          "filter_type_he7WYK_unique_1",
+          "filter_type_dY8AiF_unique_1",
+          "filter_type_ndwbeE_unique_1",
+          "filter_type_rVdiHb_unique_1",
+          "filter_type_jDiDkV_unique_1",
+          "filter_type_TxJHwX_unique_1",
+          "filter_type_GVT7e7_unique_1",
+          "filter_type_9iF7AM_unique_1",
+          "filter_type_M3d4kc_unique_1",
+          "filter_type_DnBFji_unique_1",
+          "filter_type_7RhmJY_unique_1",
+          "filter_type_Ldz9Tr_unique_1",
+          "filter_type_hfEG7a_unique_1",
+          "filter_type_JhbaHe_unique_1",
+          "filter_type_zC99XD_unique_1",
+          "filter_type_PWWHXw_unique_1",
+          "filter_type_TbUyac_unique_1",
+          "filter_type_cWfwrg_unique_1",
+          "filter_type_DHRTwh_unique_1",
+          "filter_type_hBncwd_unique_1",
+          "filter_type_qdQLyL_unique_1",
+          "filter_type_NNgn4J_unique_1",
+          "filter_type_PJTmn4_unique_1",
+          "filter_type_rXqhWJ_unique_1",
+          "filter_type_bJYKDU_unique_1",
+          "filter_type_ePAyyz_unique_1",
+          "filter_type_Xf9H7w_unique_1",
+          "filter_type_aXUGXr_unique_1",
+          "filter_type_z67gpX_unique_1",
+          "filter_type_nMLeT9_unique_1",
+          "filter_type_CwBDt3_unique_1",
+          "filter_type_EnhC48_unique_1",
+          "filter_type_npwPyU_unique_1"
+        ],
+        "settings": {
+          "title": "<p><strong>Bland i dag </strong>— Få det bragt med ekspresfart.</p>",
+          "paginate": 600,
+          "price_limit": 25,
+          "width_item": 275,
+          "autoload": "automaticly"
+        }
+      },
+      "app_promotion": {
+        "type": "app_promotion",
+        "settings": {}
+      },
+      "bundles": {
+        "type": "bundles",
+        "settings": {
+          "enablefontchange": true,
+          "fontchange": "#000000",
+          "addtopimage": false,
+          "image": "shopify://shop_images/champagneflaske-slik-verdens-bedste-mor-gaveid.png",
+          "bgcolor": "rgba(0,0,0,0)",
+          "order_before": "Bestil indenfor",
+          "weekendtext": "",
+          "holidaytext": ""
+        }
+      },
+      "2023-homepage-usp": {
+        "type": "2023-homepage-usp",
+        "settings": {}
+      },
+      "2022-textLeftRight": {
+        "type": "2022-textLeftRight",
+        "blocks": {
+          "collection_qekNiF": {
+            "type": "collection",
+            "disabled": true,
+            "settings": {
+              "small-headline": "Se også 50 % rabat på påskeskum",
+              "headline": "Bland mellem +400 varianter",
+              "content": "<p>Fra vores bland-selv side kan du blande en pose til hver familiemedlem:</p><ul><li> - Bland hver person yndlingsmix</li><li>- Giv posen et navn</li><li>- Mix en pose mere til den næste</li></ul><p></p><p></p>",
+              "button_text": "Mix påskeskum nu",
+              "button_destination": "shopify://collections/bland-selv-slik2",
+              "button_text2": "",
+              "button_destination2": "",
+              "image": "shopify://shop_images/Category.png",
+              "imageOnLeft": false,
+              "paddingtop": 60,
+              "paddingbottom": 60,
+              "columngap": 60
+            }
+          }
+        },
+        "block_order": [
+          "collection_qekNiF"
+        ],
+        "settings": {
+          "add_image_divider": false,
+          "page_header": "",
+          "page_header_as_h1": "",
+          "bgcolor": "",
+          "margintop": 30,
+          "marginbottom": 30
+        }
+      },
+      "bundles_v2": {
+        "type": "bundles_v2",
+        "settings": {
+          "bgimagelarge": "shopify://shop_images/Design_uden_navn_54.png",
+          "bgimagelarge_mb": "shopify://shop_images/Baggrund_justeret_500_x_900_px.png",
+          "enablefontchange": true,
+          "fontchange": "#ffffff",
+          "addtopimage": false,
+          "bgcolor": "",
+          "order_before": "Bestil indenfor",
+          "weekendtext": "",
+          "holidaytext": ""
+        }
+      },
+      "bundles_v3": {
+        "type": "bundles_v3",
+        "settings": {
+          "bgimagelarge": "shopify://shop_images/baggroundRepport.webp",
+          "bgimagelarge_mb": "shopify://shop_images/Baggrund_justeret_500_x_900_px.png",
+          "enablefontchange": true,
+          "fontchange": "#ffffff",
+          "addtopimage": false,
+          "bgcolor": "",
+          "order_before": "Bestil indenfor",
+          "weekendtext": "",
+          "holidaytext": ""
+        }
+      },
+      "2025_hero_94DxXt": {
+        "type": "2025-hero",
+        "settings": {
+          "background_image": "shopify://shop_images/Desktop.png",
+          "mb_background_image": "shopify://shop_images/demo2_3.webp",
+          "textboxcolor": "#fff3d99c",
+          "highlightedtextcolor": "#ffad05",
+          "title": "<h2>Lav dit perfekte slikmix – vælg blandt 350+ af dine favoritter!</h2>",
+          "subtext": "<p>You can add a customized photo with your candy gifts..</p>",
+          "enabletimertext": true,
+          "order_before": "Bestil indenfor",
+          "weekendtext": "",
+          "holidaytext": "",
+          "button_link": "shopify://collections/bland-selv-slik",
+          "button_text": "Bland dit slik nu",
+          "customclass": "main_hero_section",
+          "addcontainer": false,
+          "addMainClass": false
+        }
+      },
+      "2025_featured_product_3col_QgygLQ": {
+        "type": "2025-featured-product-3col",
+        "settings": {
+          "add_image_divider": false,
+          "heading": "Søde bobler til store øjeblikke 🎁🍾",
+          "cardcolor": "#d3b5d1",
+          "bg_image": "shopify://shop_images/Gennemsigtig_hvid_baggrund_til_bag_skaale_b62a099b-cc35-4671-9c5d-c586ce97ceeb.png",
+          "fromtext": "Fra",
+          "padding_top": 20,
+          "padding_bottom": 20,
+          "mb_padding_top": 20,
+          "mb_padding_bottom": 20,
+          "product_1_product": "til-en-hyggelig-aften-champagneflaske",
+          "product_1_custom_title": true,
+          "product_1_custom_text": "Den ultimative værtsgave 💐",
+          "product_1_custom_price": false,
+          "add_product_1_custom_price": 0,
+          "product_1_custom_image": false,
+          "product_2_product": "wuuhuu-du-er-den-bedste-champagneflaske",
+          "product_2_custom_title": true,
+          "product_2_custom_text": "Den sødeste gave til den bedste 💖",
+          "product_2_custom_price": false,
+          "add_product_2_custom_price": 239,
+          "product_2_custom_image": false,
+          "product_3_product": "tillykke-med-fodselsdagen-champagneflaske",
+          "product_3_custom_title": true,
+          "product_3_custom_text": "Den fineste fødselsdagsgave 🎈",
+          "product_3_custom_price": false,
+          "add_product_3_custom_price": 0,
+          "product_3_custom_image": false,
+          "product_3_image": "shopify://shop_images/1_kg_Klodsmajor_2.png"
+        }
+      },
+      "2025_featured_product_4col_xLrE7Q": {
+        "type": "2025-featured-product-4col",
+        "settings": {
+          "add_image_divider": false,
+          "heading": "Gaver til de bedste kollegaer 🎁",
+          "cardcolor": "#d3b5d1",
+          "bg_image": "shopify://shop_images/Gennemsigtig_hvid_baggrund_til_bag_skaale_b62a099b-cc35-4671-9c5d-c586ce97ceeb.png",
+          "fromtext": "Fra",
+          "padding_top": 20,
+          "padding_bottom": 20,
+          "mb_padding_top": 20,
+          "mb_padding_bottom": 20,
+          "product_1_product": "maanedens-medarbejder-champagneflaske",
+          "product_1_custom_title": true,
+          "product_1_custom_text": "Månedens medarbejder",
+          "product_1_custom_price": false,
+          "product_1_custom_image": false,
+          "product_1_image": "shopify://shop_images/maandenes.png",
+          "product_2_product": "til-den-bedste-kollega-champagneflaske",
+          "product_2_custom_title": false,
+          "product_2_custom_text": "Rigtig god bedring",
+          "product_2_custom_price": false,
+          "product_2_custom_image": false,
+          "product_2_image": "shopify://shop_images/god_bedring.png",
+          "product_3_product": "tak-for-indsatsen-champagneflaske",
+          "product_3_custom_title": true,
+          "product_3_custom_text": "Tak for indsatsen",
+          "product_3_custom_price": false,
+          "product_3_custom_image": false,
+          "product_3_image": "shopify://shop_images/Pose-med-dumle_00ed6d96-1af6-4ba8-8964-e088c7e8ee75.png",
+          "product_4_product": "hjerteaeske-med-chokolade",
+          "product_4_custom_title": false,
+          "product_4_custom_text": "",
+          "product_4_custom_price": false,
+          "product_4_custom_image": false,
+          "product_4_image": "shopify://shop_images/1_kg_Klodsmajor_2.png"
+        }
+      },
+      "products_with_text_76qWtM": {
+        "type": "products-with-text",
+        "blocks": {
+          "product_zpCU6U": {
+            "type": "product",
+            "disabled": true,
+            "settings": {
+              "product": "anthon-berg-hjerte-kram-bamse",
+              "custom_title": "Chokolade + bamse"
+            }
+          },
+          "product_yPeQG8": {
+            "type": "product",
+            "disabled": true,
+            "settings": {
+              "product": "skildpadde-box-guldbamse",
+              "custom_title": "Skildpadder i Box + bamse"
+            }
+          },
+          "product_pLjYkX": {
+            "type": "product",
+            "disabled": true,
+            "settings": {
+              "product": "1-kilo-sommerfugle-love-you-kop",
+              "custom_title": "Sommerfugle 1 kg. + kop"
+            }
+          },
+          "product_VnNRhR": {
+            "type": "product",
+            "settings": {
+              "product": "i-love-you-champagneflaske",
+              "custom_title": "Champagneflaske"
+            }
+          },
+          "product_ctwFxk": {
+            "type": "product",
+            "disabled": true,
+            "settings": {
+              "product": "1-kilo-dumle-i-love-you-kop",
+              "custom_title": "Dumle 1 kg. + lysestage"
+            }
+          },
+          "product_cePkYX": {
+            "type": "product",
+            "settings": {
+              "product": "hjerteaeske-med-kaerligheds-mix",
+              "custom_title": "Hjerte m. Kærligheds Mix"
+            }
+          },
+          "product_trEPUL": {
+            "type": "product",
+            "disabled": true,
+            "settings": {
+              "product": "hjerteaeske-kram-bamse",
+              "custom_title": "Hjerteæske + bamse"
+            }
+          },
+          "product_XamRGT": {
+            "type": "product",
+            "disabled": true,
+            "settings": {
+              "product": "hjerteaeske-og-elsker-dig-bamse",
+              "custom_title": "Hjerteæske + bamse"
+            }
+          },
+          "product_tRRY6z": {
+            "type": "product",
+            "disabled": true,
+            "settings": {
+              "product": "marabou-hjerte-miss-you-bamse",
+              "custom_title": "Marabou Hjerte + bamse",
+              "custom_image": "shopify://shop_images/Marabou_hjerte_Miss_you-bamse_1.png"
+            }
+          }
+        },
+        "block_order": [
+          "product_zpCU6U",
+          "product_yPeQG8",
+          "product_pLjYkX",
+          "product_VnNRhR",
+          "product_ctwFxk",
+          "product_cePkYX",
+          "product_trEPUL",
+          "product_XamRGT",
+          "product_tRRY6z"
+        ],
+        "disabled": true,
+        "settings": {
+          "add_image_divider": false,
+          "title": "<h2><br/>🎁 Gaver til livets særlige øjeblikke! </h2>",
+          "cardcolor": "#a9ddd6",
+          "bg_image": "shopify://shop_images/Gennemsigtig_hvid_baggrund_til_bag_skaale_b62a099b-cc35-4671-9c5d-c586ce97ceeb.png",
+          "subtitle": "Uanset om du skal fejre fødselsdag, jubilæum, ny bolig, kærlighed eller bare vil sende en sød tanke – så har vi gaven, der siger det hele! Vælg mellem sjove, søde og personlige gaveidéer, der spreder smil og glæde hos både ham og hende. 💝\nVælg en af de søde gaver til venstre eller......",
+          "button_link": "shopify://collections/fars-dag",
+          "button_text": "Mix din perfekte gave her 👉",
+          "padding_top": 20,
+          "padding_bottom": 20,
+          "mb_padding_top": 20,
+          "mb_padding_bottom": 20
+        }
+      },
+      "hero_with_3_key_features_4f8Q4U": {
+        "type": "hero_with_3_key_features",
+        "blocks": {
+          "collection_fxByJa": {
+            "type": "collection",
+            "settings": {
+              "candyBox_image": "shopify://shop_images/Hjerteaeske_med_slik_1.png",
+              "candyBox_name": "Overrask med en hjerteæske fyldt med slik",
+              "button_title": "Giv en hjerteæske",
+              "button_link": "shopify://products/hjerteaeske-med-bland-selv-slik"
+            }
+          },
+          "collection_PahDY3": {
+            "type": "collection",
+            "settings": {
+              "candyBox_image": "shopify://shop_images/explosion-box-gif.gif",
+              "candyBox_name": "Spred glæde med en Explosion Box",
+              "button_title": "Giv en Explosion Box",
+              "button_link": "shopify://products/explosion-giftflow"
+            }
+          },
+          "collection_AUAAB4": {
+            "type": "collection",
+            "settings": {
+              "candyBox_image": "shopify://shop_images/slikbotte-med-favorit-mix.png",
+              "candyBox_name": "Nyd et øjeblik med dit yndlingsslik",
+              "button_title": "Bland dit slik",
+              "button_link": "shopify://collections/bland-selv-slik"
+            }
+          }
+        },
+        "block_order": [
+          "collection_fxByJa",
+          "collection_PahDY3",
+          "collection_AUAAB4"
+        ],
+        "disabled": true,
+        "settings": {
+          "bgimage": "shopify://shop_images/baggroundRepport.webp",
+          "checkbgimagelarge": true,
+          "bgimagelarge": "shopify://shop_images/Hero_billeder_til_hjemmeside_1980x1000_7.png",
+          "headline": "<p><strong><br/>KÆMPE UDVALG AF <br/>BLAND SELV SLIK OG <br/>SØDE GAVER  </strong>🍬🎁<br/>Overrask én du holder af med søde favoritter – eller mix din egen søde overraskelse! 🍫<br/><strong>Bestil i dag</strong> – vi sender din ordre lynhurtigt 🚚</p>",
+          "headlineColor": "#ffffff",
+          "headlineColorStrong": "#ffffff",
+          "headlinebg": "#6e4695",
+          "headlinebg_transparency": 70,
+          "headline_alignment": "center",
+          "subheadline": "",
+          "order_before": "",
+          "weekendtext": "",
+          "holidaytext": "",
+          "button_text": "",
+          "button_destination": "shopify://collections/hjerteaesker-med-slikmix",
+          "pListHeader": ""
+        }
+      },
+      "2025_featured_product_3col_jT6yGP": {
+        "type": "2025-featured-product-3col",
+        "settings": {
+          "add_image_divider": false,
+          "heading": "Gaver til par ❤️",
+          "cardcolor": "#a9ddd6",
+          "bg_image": "shopify://shop_images/Gennemsigtig_hvid_baggrund_til_bag_skaale_b62a099b-cc35-4671-9c5d-c586ce97ceeb.png",
+          "fromtext": "Fra",
+          "padding_top": 20,
+          "padding_bottom": 20,
+          "mb_padding_top": 20,
+          "mb_padding_bottom": 20,
+          "product_1_product": "kaerligheds-mix-lyst-kort",
+          "product_1_custom_title": false,
+          "product_1_custom_text": "I love you + ‘Elsk’ kort",
+          "product_1_custom_price": false,
+          "product_1_custom_image": false,
+          "product_1_image": "shopify://shop_images/Produktbilleder_Bundles_5_1.png",
+          "product_2_product": "i-love-you-elsk-kort",
+          "product_2_custom_title": true,
+          "product_2_custom_text": "I love you + Elsk kort",
+          "product_2_custom_price": false,
+          "product_2_custom_image": false,
+          "product_3_product": "jumbobotte-date-kort",
+          "product_3_custom_title": true,
+          "product_3_custom_text": "Favorit Mix + Date kort",
+          "product_3_custom_price": false,
+          "product_3_custom_image": false,
+          "product_3_image": "shopify://shop_images/botte.png"
+        }
+      },
+      "2023_homepage_user_reviews_HDFNL6": {
+        "type": "2023-homepage-user-reviews",
+        "blocks": {
+          "review_fM6B3f": {
+            "type": "review",
+            "settings": {
+              "name": "Anna B Klausen",
+              "review": "Jeg er glad for at man kan blande sit eget slik og der er et stort udvalg at vælge imellem. Er godt tilfreds",
+              "rating": 5
+            }
+          },
+          "review_Y89YiN": {
+            "type": "review",
+            "settings": {
+              "name": "Mette Helene Jacobsen",
+              "review": "Der er så lækkert og stort udvalg af slik! Derfor har vi bestilt over flere gange hos jer.\nDerudover, så er leveringen perfekt!!",
+              "rating": 5
+            }
+          },
+          "review_6gXBpk": {
+            "type": "review",
+            "settings": {
+              "name": "Ulf Holmgaard Nielsen",
+              "review": "ALTID \"\"FRISK HYGGE SLIK\"\"\nEN GANG SLIKEKSPRESSEN ALTID.......\nKH//ULF",
+              "rating": 5
+            }
+          },
+          "review_BFiaBX": {
+            "type": "review",
+            "settings": {
+              "name": "Jane Røpke",
+              "review": "Altid lækkert slik til weekenden og stort udvalg at vælge imellem.",
+              "rating": 5
+            }
+          },
+          "review_3PH9wf": {
+            "type": "review",
+            "settings": {
+              "name": "Susan",
+              "review": "Godt tilfreds\nGod hjemmeside\nGodt udvalg\nNem betaling\nLyn hurtig levering",
+              "rating": 5
+            }
+          },
+          "review_YRkEEH": {
+            "type": "review",
+            "settings": {
+              "name": "Birgitte Svarrer",
+              "review": "Altid frisk slik, stort udvalg og hurtig levering. Venlige mails og så var der en lille ekstra gave med.",
+              "rating": 5
+            }
+          }
+        },
+        "block_order": [
+          "review_fM6B3f",
+          "review_Y89YiN",
+          "review_6gXBpk",
+          "review_BFiaBX",
+          "review_3PH9wf",
+          "review_YRkEEH"
+        ],
+        "name": "2023 - homepage reviews",
+        "settings": {
+          "title": "Det siger vores kunder:"
+        }
+      },
+      "bundles_with_giftcard": {
+        "type": "bundles_with_giftcard",
+        "settings": {
+          "enablefontchange": false,
+          "fontchange": "#ffffff",
+          "addtopimage": false,
+          "bgcolor": "",
+          "order_before": "Bestil indenfor",
+          "weekendtext": "",
+          "holidaytext": ""
+        }
+      },
+      "2023_homepage_usp_VMktEB": {
+        "type": "2023-homepage-usp",
+        "name": "2023 - homepage USPs",
+        "settings": {}
+      },
+      "2023_homepage_newsletter_fRANGb": {
+        "type": "2023-homepage-newsletter",
+        "name": "2023 - newsletter",
+        "settings": {}
+      },
+      "2025_featured_product_4col_a69wWr": {
+        "type": "2025-featured-product-4col",
+        "name": "Featured-product-4-col",
+        "settings": {
+          "add_image_divider": false,
+          "heading": "Champagneflasker fyldt med slik! 🎁🥂",
+          "cardcolor": "#a9ddd6",
+          "bg_image": "shopify://shop_images/Gennemsigtig_hvid_baggrund_til_bag_skaale_b62a099b-cc35-4671-9c5d-c586ce97ceeb.png",
+          "fromtext": "From",
+          "padding_top": 20,
+          "padding_bottom": 20,
+          "mb_padding_top": 20,
+          "mb_padding_bottom": 20,
+          "product_1_product": "fordi-du-fortjener-det-champagneflaske",
+          "product_1_custom_title": true,
+          "product_1_custom_text": "En velfortjent hilsen ✨",
+          "product_1_custom_price": false,
+          "product_1_custom_image": false,
+          "product_2_product": "baby-shower-champagneflaske",
+          "product_2_custom_title": true,
+          "product_2_custom_text": "Babylykke på flaske👶",
+          "product_2_custom_price": false,
+          "product_2_custom_image": false,
+          "product_3_product": "aarets-brudepar-champagneflaske",
+          "product_3_custom_title": true,
+          "product_3_custom_text": "Kærligheden skal fejres ❤️",
+          "product_3_custom_price": false,
+          "product_3_custom_image": false,
+          "product_4_product": "du-gjorde-det-tillykke-champagneflaske",
+          "product_4_custom_title": true,
+          "product_4_custom_text": "Til en sand stjerne ⭐",
+          "product_4_custom_price": false,
+          "product_4_custom_image": false
+        }
+      },
+      "2025_featured_product_4col_t9J9fm": {
+        "type": "2025-featured-product-4col",
+        "custom_css": [],
+        "name": "Nyheder i Bland Selv Slik",
+        "settings": {
+          "add_image_divider": false,
+          "heading": "Nyheder i Bland Selv Slik 🍬",
+          "cardcolor": "#d3b5d1",
+          "bg_image": "shopify://shop_images/Gennemsigtig_hvid_baggrund_til_bag_skaale_b62a099b-cc35-4671-9c5d-c586ce97ceeb.png",
+          "fromtext": "From",
+          "padding_top": 20,
+          "padding_bottom": 20,
+          "mb_padding_top": 20,
+          "mb_padding_bottom": 20,
+          "product_1_product": "sure-cola-ringe",
+          "product_1_custom_title": false,
+          "product_1_custom_text": "",
+          "product_1_custom_price": false,
+          "product_1_custom_image": true,
+          "product_1_image": "shopify://shop_images/sure-cola-ringe-packshot.png",
+          "product_2_product": "golfbolde",
+          "product_2_custom_title": false,
+          "product_2_custom_text": "",
+          "product_2_custom_price": false,
+          "product_2_custom_image": true,
+          "product_2_image": "shopify://shop_images/Golfbolde_redigeret.png",
+          "product_3_product": "zingles",
+          "product_3_custom_title": false,
+          "product_3_custom_text": "",
+          "product_3_custom_price": false,
+          "product_3_custom_image": true,
+          "product_3_image": "shopify://shop_images/zingles-packshot.png",
+          "product_4_product": "trolli-burger",
+          "product_4_custom_title": false,
+          "product_4_custom_text": "",
+          "product_4_custom_price": false,
+          "product_4_custom_image": true,
+          "product_4_image": "shopify://shop_images/trolli-burger-packshot.png"
+        }
+      },
+      "bland-slev-slik_withBag": {
+        "type": "bland-slev-slik_withBag",
+        "blocks": {
+          "filter_type_xPkj4q": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "selected",
+              "filter_name": "Tilbud"
+            }
+          },
+          "filter_type_BXwYDW": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "new",
+              "filter_name": "Nyheder"
+            }
+          },
+          "filter_type_pUiJKM": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "winegum",
+              "filter_name": "Vingummi"
+            }
+          },
+          "filter_type_ne7RCQ": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "licorice",
+              "filter_name": "Lakrids"
+            }
+          },
+          "filter_type_GWmdcb": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "chocolate",
+              "filter_name": "Chokolade & Chokoladesmag"
+            }
+          },
+          "filter_type_ext8ef": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "caramel",
+              "filter_name": "Karamel"
+            }
+          },
+          "filter_type_knFd3B": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "foam",
+              "filter_name": "Skum"
+            }
+          },
+          "filter_type_TCxfVX": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "licoricemix",
+              "filter_name": "Lakrids Kombi"
+            }
+          },
+          "filter_type_adQDAL": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "foammix",
+              "filter_name": "Skum Kombi"
+            }
+          },
+          "filter_type_tLHT3H": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "sour",
+              "filter_name": "Surt slik"
+            }
+          },
+          "filter_type_qkzyYn": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "withsugar",
+              "filter_name": "Med sukker"
+            }
+          },
+          "filter_type_KK43kN": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "fudge",
+              "filter_name": "Fudge"
+            }
+          },
+          "filter_type_FNhraa": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "sticks",
+              "filter_name": "Stænger"
+            }
+          },
+          "filter_type_pCPr9a": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "wrapped",
+              "filter_name": "Indpakket slik"
+            }
+          },
+          "filter_type_6Dyikf": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "pastil",
+              "filter_name": "Pastiller"
+            }
+          },
+          "filter_type_NEtXzB": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "candy",
+              "filter_name": "Bolsjer"
+            }
+          },
+          "filter_type_AxdnxD": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "lollipop",
+              "filter_name": "Slikkepinde"
+            }
+          },
+          "filter_type_jp9zpw": {
+            "type": "filter_type",
+            "settings": {
+              "category": "kategori",
+              "type": "tags",
+              "filter_id": "hardcandy",
+              "filter_name": "Hårdt slik"
+            }
+          },
+          "filter_type_XJwk7U": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "allergenfree",
+              "filter_name": "Fri for gluten og andre allergener"
+            }
+          },
+          "filter_type_xKGXG4": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "sugarfree",
+              "filter_name": "Sukkerfrit slik"
+            }
+          },
+          "filter_type_ErRd7A": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "gelatinfree",
+              "filter_name": "Gelatinefrit slik"
+            }
+          },
+          "filter_type_XTRDnA": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "vegan",
+              "filter_name": "Vegansk slik"
+            }
+          },
+          "filter_type_jK4hek": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "palmeoliefri",
+              "filter_name": "Fri for palmeolie"
+            }
+          },
+          "filter_type_VnzT7e": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "naturlige_farver",
+              "filter_name": "Fri for kunstige farvestoffer"
+            }
+          },
+          "filter_type_zj4eac": {
+            "type": "filter_type",
+            "settings": {
+              "category": "indhold",
+              "type": "tags",
+              "filter_id": "naturlig_smag",
+              "filter_name": "Fri for kunstige smagstoffer"
+            }
+          },
+          "filter_type_AB3EeW": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "kids",
+              "filter_name": "Mest til børn"
+            }
+          },
+          "filter_type_QnGktX": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "adults",
+              "filter_name": "Mest til voksne"
+            }
+          },
+          "filter_type_wrbzx7": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "green",
+              "filter_name": "Grønt slik"
+            }
+          },
+          "filter_type_tR9WXG": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "blue",
+              "filter_name": "Blåt slik"
+            }
+          },
+          "filter_type_LLfGPq": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "red",
+              "filter_name": "Rødt slik"
+            }
+          },
+          "filter_type_JYUphR": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "yellow",
+              "filter_name": "Gult slik"
+            }
+          },
+          "filter_type_gc4HmQ": {
+            "type": "filter_type",
+            "settings": {
+              "category": "favoritter",
+              "type": "tags",
+              "filter_id": "white",
+              "filter_name": "Hvidt slik"
+            }
+          }
+        },
+        "block_order": [
+          "filter_type_xPkj4q",
+          "filter_type_BXwYDW",
+          "filter_type_pUiJKM",
+          "filter_type_ne7RCQ",
+          "filter_type_GWmdcb",
+          "filter_type_ext8ef",
+          "filter_type_knFd3B",
+          "filter_type_TCxfVX",
+          "filter_type_adQDAL",
+          "filter_type_tLHT3H",
+          "filter_type_qkzyYn",
+          "filter_type_KK43kN",
+          "filter_type_FNhraa",
+          "filter_type_pCPr9a",
+          "filter_type_6Dyikf",
+          "filter_type_NEtXzB",
+          "filter_type_AxdnxD",
+          "filter_type_jp9zpw",
+          "filter_type_XJwk7U",
+          "filter_type_xKGXG4",
+          "filter_type_ErRd7A",
+          "filter_type_XTRDnA",
+          "filter_type_jK4hek",
+          "filter_type_VnzT7e",
+          "filter_type_zj4eac",
+          "filter_type_AB3EeW",
+          "filter_type_QnGktX",
+          "filter_type_wrbzx7",
+          "filter_type_tR9WXG",
+          "filter_type_LLfGPq",
+          "filter_type_JYUphR",
+          "filter_type_gc4HmQ"
+        ],
+        "settings": {
+          "title_source": "collection",
+          "title": "<p><strong>Bland i dag </strong>— Få det bragt med ekspresfart.</p>",
+          "desc_button_label": "Beskrivelse",
+          "paginate": 600,
+          "price_limit": 25,
+          "width_item": 275,
+          "autoload": "automaticly",
+          "divider_text_align": "left",
+          "divider_title_color": "#000000",
+          "divider_title_size": 28,
+          "divider_title_weight": "700",
+          "divider_subtext_color": "#666666",
+          "divider_subtext_size": 16,
+          "divider_padding_top": 24,
+          "divider_padding_bottom": 16
+        }
+      },
+      "2022_text_left_right_q4e6fy": {
+        "type": "2022-textLeftRight",
+        "blocks": {
+          "collection_7nqYgw": {
+            "type": "collection",
+            "settings": {
+              "small-headline": "Fyld slikposen med nye favoritter",
+              "headline": "Flere Bland Selv Slik nyheder 🍬",
+              "content": "<p>Bland Selv Slik fra SlikEkspressen byder på de nyeste fristelser! Her finder du alt fra sprøde klassikere til farverige nyheder, der sætter gang i hyggen hos både store og små. Vi fylder løbende op med nye favoritter, så du altid kan finde spændende varianter til din næste slikpose. <br/>Uanset om du er til sødt, surt, salt eller chokolade, er der altid noget nyt at smage! ✨</p><p><strong>Find dine nye Bland Selv Slik favoritter:</strong><br/>Klik dig ind og udforsk sæsonens lækreste sliknyheder – perfekte til weekendhygge, gaveposer og søde overraskelser. Uanset om du leder efter de nyeste hits, vil genfinde en gammel favorit eller bare trænger til lidt ekstra forkælelse, finder du altid noget, der rammer din smag.</p>",
+              "button_text": "se bland selv slik nyheder",
+              "button_destination": "shopify://collections/bland-selv-slik-nyheder",
+              "button_text2": "",
+              "button_destination2": "",
+              "image": "shopify://shop_images/slik-slikskaale-hyggebord-stearinlys.png",
+              "video": "shopify://files/videos/Se slikmagien ske! 🍬✨Vores jumbo-bøtte fyldes op med de lækreste stykker – perfekt til enhver s.mp4",
+              "video_url": "",
+              "video_autoplay": true,
+              "video_radius": 20,
+              "video_width": 600,
+              "video_height": 700,
+              "video_height_mobile": 370,
+              "imageOnLeft": false,
+              "paddingtop": 30,
+              "paddingbottom": 75,
+              "columngap": 60
+            }
+          }
+        },
+        "block_order": [
+          "collection_7nqYgw"
+        ],
+        "name": "Flere Bland Selv Slik nyheder",
+        "settings": {
+          "add_image_divider": false,
+          "page_header": "",
+          "page_header_as_h1": "",
+          "bgcolor": "",
+          "margintop": 0,
+          "marginbottom": 0
+        }
+      },
+      "2022_text_left_right_rWMcVF": {
+        "type": "2022-textLeftRight",
+        "blocks": {
+          "collection_aVetcj": {
+            "type": "collection",
+            "settings": {
+              "small-headline": "En personlig gave siger altid lidt mere",
+              "headline": "Mix din egen Valentinsgave ❤️",
+              "content": "<p>Med vores <strong>Mix Selv-koncept </strong>kan du skræddersy den perfekte overraskelse. Vælg din favorit – fra den klassiske hjerteæske og boblende champagneflasker til vores populære <strong>Explosion Box</strong>. Fyld den derefter med modtagerens absolutte favoritter: sødt, surt, chokolade eller det hele i en herlig blanding.<br/><br/>Uanset om det er til din partner, din bedste ven eller en, du bare har kær, er det en gave, der både kan ses, deles og nydes. Det er en kærlig hilsen, der smager af mere – og en hyggelig måde at sige <em><strong>jeg tænker på dig</strong></em> på ❤️</p><p><strong>Sæt dit personlige præg 💌</strong><br/>Tilføj et kort med din egen tekst og et billede – det tager kun et øjeblik at gøre gaven helt unik.</p>",
+              "button_text": "Mix din Valentinsgave",
+              "button_destination": "https://www.slikekspressen.dk/collections/mix-din-egen-slikgave",
+              "button_text2": "Byg din explosion box",
+              "button_destination2": "https://www.slikekspressen.dk/products/explosion-box",
+              "image": "shopify://shop_images/valentinsdag-hjerteaeske-champagneflaske-i-love-yuo.png",
+              "video_url": "",
+              "video_autoplay": false,
+              "video_radius": 0,
+              "video_width": 0,
+              "video_height": 0,
+              "video_height_mobile": 0,
+              "imageOnLeft": false,
+              "paddingtop": 60,
+              "paddingbottom": 60,
+              "columngap": 60
+            }
+          },
+          "collection_LJq3VK": {
+            "type": "collection",
+            "settings": {
+              "small-headline": "En nem og kærlig gave – klar til at glæde",
+              "headline": "Valentinsgaver med udvalgte mix 💝",
+              "content": "<p>Vælg en Valentinsgave med et færdigt mix, sammensat med fokus på smag, balance og forkælelse. Her finder du populære favoritter som <strong>Chokolade Mix, Lakrids Mix, Kærligheds Mix, Gelatinefri Mix </strong>og <strong>Favorit Mix</strong> – alle fyldt med lækkert slik, der ammer plet hver gang.</p><p>Vores færdige mix er det ideelle valg, når du vil give en smuk gave uden selv at skulle vælge indholdet. Uanset om gaven er til kæresten, en god ven eller én, du bare vil overraske, er det en sikker og velsmagende måde at sprede glæde på. ❤️</p><p><strong>Sæt dit eget præg på gaven </strong>💌<br/>Gør gaven helt unik ved at tilføje et kort med din egen personlige hilsen – og fuldend overraskelsen med en blød bamse, der gør mindet endnu sødere.</p>",
+              "button_text": "Hjerteæsker med slikmix",
+              "button_destination": "shopify://collections/hjerteaesker-med-slikmix",
+              "button_text2": "Champagneflasker med forskellige mix",
+              "button_destination2": "",
+              "image": "shopify://shop_images/Valentinsdag.png",
+              "video_url": "",
+              "video_autoplay": false,
+              "video_radius": 0,
+              "video_width": 0,
+              "video_height": 0,
+              "video_height_mobile": 0,
+              "imageOnLeft": true,
+              "paddingtop": 60,
+              "paddingbottom": 60,
+              "columngap": 60
+            }
+          },
+          "collection_KfbxFD": {
+            "type": "collection",
+            "settings": {
+              "small-headline": "En kærlig gave, der gør indtryk",
+              "headline": "I Love You – sig det med noget sødt 🍾",
+              "content": "<p>Vores <em><strong>I Love You</strong></em>-champagneflaske er fyldt med lækkert slik og pakket ind i et romantisk udtryk, der passer perfekt til Valentinsdag. En gave, der både overrasker, forkæler og får smilet frem – uden at du behøver sige ret meget mere.</p><p>Vælg mellem <strong>Chokolade Mix, Lakrids Mix, Kærligheds Mix, Gelatinefri Mix </strong>og <strong>Favorit Mix </strong>– hver variant skabt til at glæde og sprede kærlighed.<br/><br/>Perfekt som Valentinsgave til kæresten, én du holder af eller som en sød gestus, der siger det hele på én gang ❤️</p>",
+              "button_text": "Champagneflasker med slikmix",
+              "button_destination": "shopify://collections/i-love-you-champagneflasker-med-slikmix",
+              "button_text2": "",
+              "button_destination2": "",
+              "image": "shopify://shop_images/Produktbilleder_3.png",
+              "video_url": "",
+              "video_autoplay": false,
+              "video_radius": 0,
+              "video_width": 0,
+              "video_height": 0,
+              "video_height_mobile": 0,
+              "imageOnLeft": false,
+              "paddingtop": 60,
+              "paddingbottom": 60,
+              "columngap": 60
+            }
+          }
+        },
+        "block_order": [
+          "collection_aVetcj",
+          "collection_LJq3VK",
+          "collection_KfbxFD"
+        ],
+        "disabled": true,
+        "name": "Mix din egen Valentinsgave",
+        "settings": {
+          "add_image_divider": false,
+          "page_header": "",
+          "page_header_as_h1": "",
+          "bgcolor": "",
+          "margintop": 0,
+          "marginbottom": 0
+        }
+      },
+      "product_slider_gJ7NUc": {
+        "type": "product-slider",
+        "disabled": true,
+        "name": "product-slider",
+        "settings": {
+          "title": "Homepage Products",
+          "text1": "",
+          "text2": "",
+          "products": "tilbud-lige-nu"
+        }
+      },
+      "product_slider_GerLpJ": {
+        "type": "product-slider",
+        "disabled": true,
+        "custom_css": [
+          ".swiper-button-lock {display: flex !important;}"
+        ],
+        "settings": {
+          "title": "Bland Selv Slik på tilbud 😋",
+          "text1": "",
+          "text2": "",
+          "products": "tilbud-lige-nu"
+        }
+      },
+      "list-collections-template": {
+        "type": "list-collections-template",
+        "settings": {
+          "title_enable": true,
+          "display_type": "all",
+          "sort": "alphabetical",
+          "grid": "3"
+        }
+      },
+      "2022_text_left_right_4tfkda": {
+        "type": "2022-textLeftRight",
+        "blocks": {
+          "collection_AjGcMT": {
+            "type": "collection",
+            "settings": {
+              "small-headline": "Ikoniske dispensere og farverige pastiller med smag, der bringer minder frem.",
+              "headline": "PEZ – Smag, leg og nostalgi 🌈",
+              "content": "<p><br/>Træd ind i PEZ-universet og gå på opdagelse blandt sjove figurer, klassiske dispensere og de velkendte pastiller, som har skabt smil i generationer. PEZ er meget mere end slik – det er små samleobjekter, gode gaveidéer og et strejf af barndom samlet i én farverig oplevelse.</p><p>De ikoniske dispensere kombinerer leg og smag og gør hver variant til noget helt særligt – både for børn, samlere og dem, der elsker lidt nostalgi i hverdagen.</p><p>Hos os finder du både dispensere og refill samt PEZ i vores Bland Selv Slik, så du nemt kan fylde op eller mikse dine favoritter. Uanset om du samler, giver i gave eller bare nyder den karakteristiske smag, er PEZ altid et sikkert hit.</p>",
+              "button_text": "Find din PEZ dispenser",
+              "button_destination": "https://www.slikekspressen.dk/products/pez-stitch-dispenser",
+              "button_text2": "Pez i Bland selv slik",
+              "button_destination2": "shopify://products/pez",
+              "image": "shopify://shop_images/pez-produkter-praesenteret-paa-bord.png",
+              "video_url": "",
+              "video_autoplay": false,
+              "video_radius": 0,
+              "video_width": 0,
+              "video_height": 0,
+              "video_height_mobile": 0,
+              "imageOnLeft": true,
+              "paddingtop": 60,
+              "paddingbottom": 60,
+              "columngap": 60
+            }
+          }
+        },
+        "block_order": [
+          "collection_AjGcMT"
+        ],
+        "name": "Pez præsentation",
+        "settings": {
+          "add_image_divider": false,
+          "page_header": "",
+          "page_header_as_h1": "",
+          "bgcolor": "",
+          "margintop": 30,
+          "marginbottom": 30
+        }
+      },
+      "2022_text_left_right_b9RcHW": {
+        "type": "2022-textLeftRight",
+        "blocks": {
+          "collection_Gzh4J6": {
+            "type": "collection",
+            "disabled": true,
+            "settings": {
+              "small-headline": "Syng med, stem højt og fyld skålen med farverigt festslik",
+              "headline": "Klar til Musik-fest på lørdag? 🎤✨",
+              "content": "<p><br/>Grib mikrofonen, skru op for musikken og syng med på dine yndlingssange – og fyld slikskålen med masser af slik, der gør festen endnu sødere! </p><p>Når der er Musik-fest på skærmen, skal der selvfølgelig være et rigtigt Musik Mix på bordet.<br/>Vores 1 kg Musik Mix og 2 kg Musik Mix er fyldt med farverigt og festklart slik, der passer perfekt til en aften med glitter, grin og gode sange. </p><p>Hver pose er en unik blanding, og indholdet varierer fra gang til gang – så der venter altid en sød overraskelse. Uanset om I holder stor Musik-fest eller hygger i sofaen med familien, er Musik Mix det perfekte match til jeres fest. 🎉✨<br/><br/></p>",
+              "button_text": "Snup dit Musik Mix her 🎵",
+              "button_destination": "",
+              "button_text2": "",
+              "button_destination2": "",
+              "video_url": "",
+              "video_autoplay": false,
+              "video_radius": 0,
+              "video_width": 0,
+              "video_height": 0,
+              "video_height_mobile": 0,
+              "imageOnLeft": false,
+              "paddingtop": 60,
+              "paddingbottom": 60,
+              "columngap": 60
+            }
+          }
+        },
+        "block_order": [
+          "collection_Gzh4J6"
+        ],
+        "disabled": true,
+        "name": "2022 - text left right",
+        "settings": {
+          "add_image_divider": false,
+          "page_header": "",
+          "page_header_as_h1": "",
+          "bgcolor": "",
+          "margintop": 30,
+          "marginbottom": 30
+        }
+      },
+      "2022_text_left_right_rBLwmy": {
+        "type": "2022-textLeftRight",
+        "blocks": {
+          "collection_gVFwp3": {
+            "type": "collection",
+            "settings": {
+              "small-headline": "Snart er det tid til farver, forår og fyldte slikbøtter",
+              "headline": "Påsken nærmer sig… 🐣",
+              "content": "<p><br/>Påsken nærmer sig, og det betyder én ting – det er snart tid til at fylde bøtterne med farverigt påskeslik! Hos SlikEkspressen har vi samlet sæsonens sødeste fristelser, så du allerede nu kan begynde at glæde dig. Her finder du alt fra påskeæg og sprøde chokoladefavoritter til syrlige, søde og festlige klassikere i forårets fineste nuancer.</p><p>Uanset om du planlægger påskefrokost, feriehygge eller bare vil forkæle familien med noget ekstra lækkert, er der masser af påskestemning at finde. Og selvfølgelig kan du blande præcis de favoritter, der passer til din smag. ✨</p><p><strong>Find dine Påske Bland Selv Slik favoritter:</strong><br/>Klik dig ind og udforsk sæsonens lækre påskehits – perfekte til slikbøtten, gavekurven eller som en sød overraskelse i påskeferien. Her venter både klassikere og nye fristelser, der gør nedtællingen til påske endnu hyggeligere.</p>",
+              "button_text": "Se Påske Bland Selv Slik 🌷",
+              "button_destination": "shopify://collections/paskeslik",
+              "button_text2": "Se Påskens favoritter 🍬🐣",
+              "button_destination2": "shopify://collections/paaskens-soede-favoritter",
+              "image": "shopify://shop_images/paaskeboette-paaskeslik-glaedelig-paaske-bland-selv-slik.png",
+              "video_url": "",
+              "video_autoplay": false,
+              "video_radius": 0,
+              "video_width": 0,
+              "video_height": 0,
+              "video_height_mobile": 0,
+              "imageOnLeft": true,
+              "paddingtop": 60,
+              "paddingbottom": 60,
+              "columngap": 60
+            }
+          }
+        },
+        "block_order": [
+          "collection_gVFwp3"
+        ],
+        "disabled": true,
+        "name": "Påske 2026",
+        "settings": {
+          "add_image_divider": false,
+          "page_header": "",
+          "page_header_as_h1": "",
+          "bgcolor": "",
+          "margintop": 30,
+          "marginbottom": 30
+        }
+      },
+      "bundles_V2_with_giftcard": {
+        "type": "bundles_V2_with_giftcard",
+        "settings": {
+          "enablefontchange": false,
+          "fontchange": "#ffffff",
+          "addtopimage": false,
+          "bgcolor": "",
+          "order_before": "Bestil indenfor",
+          "weekendtext": "",
+          "holidaytext": ""
+        }
+      },
+      "2022_text_left_right_rynKpA": {
+        "type": "2022-textLeftRight",
+        "blocks": {
+          "collection_iwgEb8": {
+            "type": "collection",
+            "settings": {
+              "small-headline": "Find den perfekte gave til den store dag",
+              "headline": "Konfirmationsgaver og nonfirmationsgaver 🎁",
+              "content": "<p>Konfirmation og nonfirmation er en helt særlig begivenhed, hvor familie og venner samles for at fejre den unge. Det er en dag fyldt med glæde, gode minder og masser af fejring – og selvfølgelig en god anledning til at give en gave, der skaber smil.</p><p>Hos SlikEkspressen finder du sjove og personlige gaver fyldt med lækkert Bland Selv Slik, som gør fejringen endnu sødere. Vores gaveidéer er perfekte til både konfirmation og nonfirmation og er skabt til at overraske og glæde på den store dag.</p><p>Uanset om du leder efter en sjov gave, en personlig gave eller noget helt særligt, finder du inspiration til gaver der både imponerer og spreder glæde.</p>",
+              "button_text": "Se gaver",
+              "button_destination": "https://www.slikekspressen.dk/pages/konfirmation-nonfirmation",
+              "button_text2": "",
+              "button_destination2": "",
+              "image": "shopify://shop_images/tillykke-med-konfirmationen-og-nonfirmationen-champagneflaske-med-slik.png",
+              "video": "shopify://files/videos/Hos SlikEkspressen har vi et væld af gaver!En af dem er vores populære Champagneflaske fyldt med.mp4",
+              "video_url": "",
+              "video_autoplay": true,
+              "video_radius": 20,
+              "video_width": 600,
+              "video_height": 700,
+              "video_height_mobile": 320,
+              "imageOnLeft": false,
+              "paddingtop": 60,
+              "paddingbottom": 60,
+              "columngap": 60
+            }
+          }
+        },
+        "block_order": [
+          "collection_iwgEb8"
+        ],
+        "name": "2022 - text left right",
+        "settings": {
+          "add_image_divider": false,
+          "page_header": "",
+          "page_header_as_h1": "",
+          "bgcolor": "#ffffff",
+          "margintop": 30,
+          "marginbottom": 30
+        }
+      },
+      "2023_logos_8JJBxb": {
+        "type": "2023-logos",
+        "disabled": true,
+        "name": "2023 - logos",
+        "settings": {
+          "title": "Hos os finder du alle de populære brands"
+        }
+      },
+      "v3_video": {
+        "type": "v3_video",
+        "blocks": {
+          "slide_XhnKFy": {
+            "type": "slide",
+            "settings": {
+              "video": "shopify://files/videos/Video Hjærteæske.mov",
+              "video_url": "",
+              "heading": "Slik til enhver lejlighed!",
+              "subheading": "",
+              "button_label": "KØB NU",
+              "button_link": ""
+            }
+          }
+        },
+        "block_order": [
+          "slide_XhnKFy"
+        ],
+        "settings": {
+          "slide_height": "100vh",
+          "overlay_opacity": 50,
+          "auto_rotate": true,
+          "slide_speed": 5,
+          "heading_color": "#ffffff",
+          "text_color": "#ffffff",
+          "heading_size": 54,
+          "subheading_size": 15,
+          "button_bg": "#c8902e",
+          "button_text_color": "#ffffff",
+          "button_hover_bg": "#6b3a2a",
+          "button_font_size": 12
+        }
+      },
+      "v3_grid_category_gcJGHe": {
+        "type": "v3_grid_category",
+        "blocks": {
+          "tab_gVpzhN": {
+            "type": "tab",
+            "settings": {
+              "tab_label": "Champagne bottle",
+              "collection": "champagneflasker-favorit-mix",
+              "products_limit": 12
+            }
+          },
+          "tab_DWkYrC": {
+            "type": "tab",
+            "settings": {
+              "tab_label": "Påskens søde",
+              "collection": "paaskens-soede-favoritter",
+              "products_limit": 12
+            }
+          },
+          "tab_EMDDCR": {
+            "type": "tab",
+            "settings": {
+              "tab_label": "Slikbøtter",
+              "collection": "slik-botte-til-gaveflow",
+              "products_limit": 12
+            }
+          },
+          "tab_Mnmq44": {
+            "type": "tab",
+            "settings": {
+              "tab_label": "Hjerteæske",
+              "collection": "perfekte-juleprodukter-med-slik",
+              "products_limit": 12
+            }
+          }
+        },
+        "block_order": [
+          "tab_gVpzhN",
+          "tab_DWkYrC",
+          "tab_EMDDCR",
+          "tab_Mnmq44"
+        ],
+        "name": "Grid Slider",
+        "settings": {
+          "heading": "Fire sigmatiske kategorier",
+          "columns": 3,
+          "card_gap": 20,
+          "card_radius": 12,
+          "icon_size": 24,
+          "bg_color": "#ffffff",
+          "text_color": "#555555",
+          "heading_color": "#2b2929",
+          "accent_color": "#ffa001",
+          "card_bg": "#f5f1ec",
+          "tab_bg": "#d4cfc8",
+          "tab_active_bg": "#ffad05",
+          "tab_text_color": "#555555",
+          "tab_active_text": "#ffffff",
+          "tab_radius": 20,
+          "badge_sale_bg": "#c0392b",
+          "badge_sale_text": "#ffffff",
+          "badge_soldout_bg": "#888888",
+          "badge_soldout_text": "#ffffff",
+          "dot_color": "#cccccc",
+          "dot_active_color": "#2b2929",
+          "arrow_color": "#2b2929",
+          "view_all_label": "View all products",
+          "view_all_link": "",
+          "btn_bg": "#ffffff",
+          "btn_text_color": "#2b2929",
+          "btn_border_color": "#2b2929",
+          "btn_hover_bg": "#2b2929",
+          "btn_hover_text": "#ffffff",
+          "padding_top": 48,
+          "padding_bottom": 48
+        }
+      },
+      "v3_video_overlay_bFRTC9": {
+        "type": "v3_video_overlay",
+        "name": "video Overlay",
+        "settings": {
+          "media_type": "video",
+          "video": "shopify://files/videos/🥳💜 VINDEREN BLEV @annenielsen89 🥳💜Er der flere end 50 ansatte i jeres virksomhed, og er du a.mp4",
+          "video_url": "",
+          "layout": "full_width",
+          "min_height_desktop": 800,
+          "min_height_mobile": 360,
+          "overlay_color": "#000000",
+          "overlay_opacity": 10,
+          "subtitle": "Back in stock",
+          "heading": "The city edit",
+          "description": "<p>Our city daywear collection is designed for the modern, on-the-go lifestyle. Featuring versatile pieces that blend comfort with effortless glamour, this collection is perfect for navigating urban streets.</p>",
+          "button_label": "View Collection",
+          "button_link": "shopify://collections/valentinsgaver",
+          "content_position": "bottom-left",
+          "content_max_width": 480,
+          "content_padding": 24,
+          "content_padding_desktop": 52,
+          "subtitle_size": 12,
+          "heading_size": 42,
+          "description_size": 14,
+          "button_size": 12,
+          "text_color": "#ffffff",
+          "button_hover_color": "#1a1a1a"
+        }
+      },
+      "v3_explosion_box_popup_YqPP7j": {
+        "type": "v3_explosion_box_popup",
+        "blocks": {
+          "outer_box_AQNzbA": {
+            "type": "outer_box",
+            "settings": {
+              "title": "Kex Mini",
+              "option_title": "Kex Mini",
+              "image": "shopify://shop_images/2_27b425ee-4b68-403a-b082-897e55db351e.png",
+              "cdn_image": "",
+              "features": "6 x Kex Mini\nSprød vaffel med chokolade\nKnasende og cremet kombi\nVelkendt chokoladehit",
+              "price_mod": "+ 0 DKK"
+            }
+          },
+          "outer_box_fEbQW4": {
+            "type": "outer_box",
+            "settings": {
+              "title": "Plopp",
+              "option_title": "Plopp",
+              "image": "shopify://shop_images/Design_uden_navn_44.png",
+              "cdn_image": "",
+              "features": "12 x Plopp\nChokolade med karamel\nBlød og sød midte\nPopulær klassiker",
+              "price_mod": "+10 DKK"
+            }
+          },
+          "outer_box_BHXge7": {
+            "type": "outer_box",
+            "settings": {
+              "title": "Marabou Mini",
+              "option_title": "Marabou Mini",
+              "image": "shopify://shop_images/3_fe07d7f7-35be-4446-a4c4-ee0ce98666b9.png",
+              "cdn_image": "",
+              "features": "12 x Marabou Mini\nCremet mælkechokolade\nBlød og rund smag\nPopulær og ikonisk favorit",
+              "price_mod": "+10 DKK"
+            }
+          },
+          "outer_box_R9RKKm": {
+            "type": "outer_box",
+            "settings": {
+              "title": "Skippers Pipes",
+              "option_title": "Skippers Pipes",
+              "image": "shopify://shop_images/1_36a2127f-8a78-4173-a24c-60775a2c9b88.png",
+              "cdn_image": "",
+              "features": "12 x Skippers Pipes\nTraditionel lakridsoplevelse\nNostalgisk barndomsfavorit\nDen originale pibe-variant",
+              "price_mod": "+35 DKK"
+            }
+          },
+          "inner_box_HD8UfC": {
+            "type": "inner_box",
+            "settings": {
+              "title": "Kex Mini",
+              "option_title": "Kex Mini",
+              "image": "shopify://shop_images/7.png",
+              "cdn_image": "",
+              "features": "6 x Kex Mini\nSprød vaffel med chokolade\nKnasende og cremet kombi\nVelkendt chokoladehit",
+              "price_mod": "+ 0 DKK"
+            }
+          },
+          "inner_box_fVzhbg": {
+            "type": "inner_box",
+            "settings": {
+              "title": "Plopp",
+              "option_title": "Plopp",
+              "image": "shopify://shop_images/6.png",
+              "cdn_image": "",
+              "features": "12 x Plopp\nChokolade med karamel\nBlød og sød midte\nPopulær klassiker",
+              "price_mod": "+10 DKK"
+            }
+          },
+          "inner_box_bCmUBz": {
+            "type": "inner_box",
+            "settings": {
+              "title": "Marabou Mini",
+              "option_title": "Marabou Mini",
+              "image": "shopify://shop_images/8.png",
+              "cdn_image": "",
+              "features": "12 x Marabou Mini\nCremet mælkechokolade\nBlød og rund smag\nPopulær og ikonisk favorit",
+              "price_mod": "+10 DKK"
+            }
+          },
+          "inner_box_PM4d3D": {
+            "type": "inner_box",
+            "settings": {
+              "title": "Skippers Pipes",
+              "option_title": "Skippers Pipes",
+              "image": "shopify://shop_images/5.png",
+              "cdn_image": "",
+              "features": "12 x Skippers Pipes\nTraditionel lakridsoplevelse\nNostalgisk barndomsfavorit\nDen originale pibe-variant",
+              "price_mod": "+35 DKK"
+            }
+          },
+          "center_candy_yenHyT": {
+            "type": "center_candy",
+            "settings": {
+              "title": "Favorit Mix",
+              "option_title": "Favorit Mix",
+              "image": "shopify://shop_images/23.png",
+              "cdn_image": "",
+              "features": "Farverigt mix af slik\nNoget for enhver smag\nFrisk og lækkert\n450 g. blandet slik",
+              "price_mod": "+ 0 DKK"
+            }
+          },
+          "center_candy_dC8nP4": {
+            "type": "center_candy",
+            "settings": {
+              "title": "Lakrids Mix",
+              "option_title": "Lakrids Mix",
+              "image": "shopify://shop_images/22.png",
+              "cdn_image": "",
+              "features": "Klassisk lakridsblanding\nSød, salt og blød smag\nKendte og nye varianter\n450 g. blandet lakrids",
+              "price_mod": "+ 0 DKK"
+            }
+          },
+          "center_candy_mYEQaJ": {
+            "type": "center_candy",
+            "settings": {
+              "title": "Kærligheds Mix",
+              "option_title": "Kærligheds Mix",
+              "image": "shopify://shop_images/24.png",
+              "cdn_image": "",
+              "features": "Sød og kærlig blanding\nSlik i røde nuancer\nSødt og blødt indhold\n450 g. blandet slik",
+              "price_mod": "+ 0 DKK"
+            }
+          },
+          "center_candy_7nGwJp": {
+            "type": "center_candy",
+            "settings": {
+              "title": "Chokolade Mix",
+              "option_title": "Chokolade Mix",
+              "image": "shopify://shop_images/21.png",
+              "cdn_image": "",
+              "features": "Chokolade i flere varianter\nMarabou, Daim, Dumle m.m.\nFyldt med lækre smage\n450 g. blandet chokolade",
+              "price_mod": "+ 25 DKK"
+            }
+          },
+          "butterfly_QbYPNH": {
+            "type": "butterfly",
+            "settings": {
+              "title": "Ingen sommerfugle",
+              "image": "shopify://shop_images/Group_1516_2_400x_e7f4c1b1-b8d3-4566-916b-6bd8e304e16e.webp",
+              "cdn_image": "",
+              "price_mod": "+ 0 DKK",
+              "variant_id": ""
+            }
+          },
+          "butterfly_hhmwLU": {
+            "type": "butterfly",
+            "settings": {
+              "title": "3 Sommerfugle",
+              "image": "shopify://shop_images/Group_1517_2_400x_1e1db081-4843-43a8-95cf-61801400b35a.webp",
+              "cdn_image": "",
+              "price_mod": "+20 DKK",
+              "variant_id": "54759538360705"
+            }
+          }
+        },
+        "block_order": [
+          "outer_box_AQNzbA",
+          "outer_box_fEbQW4",
+          "outer_box_BHXge7",
+          "outer_box_R9RKKm",
+          "inner_box_HD8UfC",
+          "inner_box_fVzhbg",
+          "inner_box_bCmUBz",
+          "inner_box_PM4d3D",
+          "center_candy_yenHyT",
+          "center_candy_dC8nP4",
+          "center_candy_mYEQaJ",
+          "center_candy_7nGwJp",
+          "butterfly_QbYPNH",
+          "butterfly_hhmwLU"
+        ],
+        "name": "Explosion Box Popup v2",
+        "settings": {
+          "product_name": "Explosion Box",
+          "product_price": "Fra 399 DKK",
+          "main_cdn_image": "",
+          "section_bg": "#ffffff",
+          "heading_color": "#2b2929",
+          "btn_bg": "#f5a623",
+          "btn_text": "#ffffff",
+          "section_padding_top": 60,
+          "section_padding_bottom": 60,
+          "product_handle": "explosion-box",
+          "butterfly_variant_id": "54759538360705",
+          "card_variant_id": "47473208525131"
+        }
+      }
+    },
+    "content_for_index": [
+      "v3_grid_category_gcJGHe",
+      "v3_video_overlay_bFRTC9",
+      "hero_with_3_key_features_4f8Q4U",
+      "2022_text_left_right_rWMcVF",
+      "2022_text_left_right_b9RcHW",
+      "2022_text_left_right_rBLwmy",
+      "2022_text_left_right_rynKpA",
+      "v3_explosion_box_popup_YqPP7j",
+      "2025_featured_product_4col_t9J9fm",
+      "2022_text_left_right_q4e6fy",
+      "2022_text_left_right_4tfkda",
+      "product_slider_GerLpJ",
+      "2025_featured_product_4col_a69wWr",
+      "2025_hero_94DxXt",
+      "2025_featured_product_3col_QgygLQ",
+      "2025_featured_product_3col_jT6yGP",
+      "2025_featured_product_4col_xLrE7Q",
+      "products_with_text_76qWtM",
+      "2023_homepage_usp_VMktEB",
+      "2023_homepage_user_reviews_HDFNL6",
+      "2023_homepage_newsletter_fRANGb",
+      "product_slider_gJ7NUc",
+      "2023_logos_8JJBxb"
+    ],
+    "blocks": {
+      "855628211100114053": {
+        "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/2632fe16-c075-4321-a88b-50b567f42507",
+        "disabled": false,
+        "settings": {}
+      }
+    }
+  },
+  "presets": {
+    "Modern": {
+      "breadcrumb": false,
+      "button_style": "square",
+      "cart_notes_enable": false,
+      "cart_terms_conditions_enable": false,
+      "cart_type": "drawer",
+      "checkout_accent_color": "#111111",
+      "checkout_body_background_color": "#ffffff",
+      "checkout_button_color": "#111111",
+      "checkout_error_color": "#ff6d6d",
+      "checkout_input_background_color_mode": "white",
+      "checkout_logo_position": "left",
+      "checkout_logo_size": "small",
+      "checkout_sidebar_background_color": "#fafafa",
+      "collection_color_swatches": false,
+      "collection_grid_gutter": true,
+      "collection_grid_image": "product",
+      "collection_grid_opacity": 10,
+      "collection_grid_shape": "square",
+      "collection_grid_style": "overlaid-box",
+      "collection_grid_text_align": "center",
+      "collection_grid_tint": "#000000",
+      "color_announcement": "#0f0f0f",
+      "color_announcement_text": "#ffffff",
+      "color_body_bg": "#ffffff",
+      "color_body_text": "#000000",
+      "color_borders": "#e8e8e1",
+      "color_button": "#111111",
+      "color_button_text": "#ffffff",
+      "color_cart_dot": "#ff4f33",
+      "color_drawer_background": "#ffffff",
+      "color_drawer_border": "#e8e8e1",
+      "color_drawer_button": "#111111",
+      "color_drawer_button_text": "#ffffff",
+      "color_drawer_text": "#000000",
+      "color_footer": "#ffffff",
+      "color_footer_text": "#000000",
+      "color_header": "#ffffff",
+      "color_header_text": "#000000",
+      "color_image_overlay": "#000000",
+      "color_image_overlay_text_shadow": 20,
+      "color_large_image_bg": "#0f0f0f",
+      "color_modal_overlays": "#e6e6e6",
+      "color_price": "#1c1d1d",
+      "color_savings_text": "#C20000",
+      "color_small_image_bg": "#ffffff",
+      "icon_linecaps": "miter",
+      "icon_weight": "2px",
+      "inventory_enable": true,
+      "product_color_swatches": false,
+      "product_contact": false,
+      "product_grid_image_size": "natural",
+      "product_hover_image": false,
+      "quantity_enable": false,
+      "quick_shop_text": "Quick view",
+      "share_facebook": true,
+      "share_pinterest": true,
+      "share_twitter": true,
+      "sku_enable": false,
+      "social_facebook_link": "https://www.facebook.com/shopify",
+      "social_instagram_link": "https://instagram.com/shopify",
+      "social_pinterest_link": "https://www.pinterest.com/shopify",
+      "type_base_font_family": "futura_n4",
+      "type_base_line_height": 1.6,
+      "type_base_size": 16,
+      "type_base_spacing": "25",
+      "type_body_align_text": true,
+      "type_collection_font": "body",
+      "type_collection_size": 18,
+      "type_header_base_size": 38,
+      "type_header_capitalize": true,
+      "type_header_font_family": "tiemann_n4",
+      "type_header_line_height": 1,
+      "type_header_spacing": "0",
+      "type_headers_align_text": true,
+      "type_navigation_capitalize": true,
+      "type_navigation_size": 13,
+      "type_navigation_style": "body",
+      "type_product_style": "body",
+      "variant_type": "button",
+      "vendor_enable": false,
+      "sections": {
+        "header": {
+          "type": "header",
+          "blocks": {
+            "1524770014057": {
+              "type": "logo",
+              "settings": {
+                "desktop_logo_width": 140,
+                "mobile_logo_width": 110
+              }
+            },
+            "1524770292306": {
+              "type": "announcement",
+              "settings": {}
+            },
+            "1524770296206": {
+              "type": "announcement",
+              "settings": {}
+            }
+          },
+          "block_order": [
+            "1524770014057",
+            "1524770292306",
+            "1524770296206"
+          ],
+          "settings": {
+            "main_menu_link_list": "main-menu"
+          }
+        },
+        "collection-template": {
+          "type": "collection-template",
+          "settings": {
+            "subcollection_style": "above",
+            "subcollections_per_row": 5,
+            "per_row": 4
+          }
+        },
+        "product-template": {
+          "type": "product-template",
+          "settings": {
+            "social_enable": true,
+            "image_position": "left",
+            "image_size": "large"
+          }
+        },
+        "article-template": {
+          "type": "article-template",
+          "settings": {
+            "blog_show_tags": true,
+            "blog_show_date": true,
+            "blog_show_comments": true,
+            "blog_show_author": false,
+            "social_sharing_blog": true
+          }
+        },
+        "blog-template": {
+          "type": "blog-template",
+          "settings": {
+            "blog_show_tag_filter": true,
+            "blog_show_rss": false,
+            "blog_show_tags": true,
+            "blog_show_date": true,
+            "blog_show_comments": true,
+            "blog_show_author": false,
+            "blog_image_size": "wide"
+          }
+        },
+        "product-sections-template": {
+          "type": "product-sections-template",
+          "blocks": {
+            "sections-1592408474529": {
+              "type": "text-and-image",
+              "settings": {
+                "image": "",
+                "image_width": 500,
+                "subtitle": "Improved",
+                "button_label": "Optional button",
+                "button_link": "",
+                "layout": "right"
+              }
+            },
+            "sections-1592410313636": {
+              "type": "background-image-text",
+              "settings": {
+                "subtitle": "Why choose us?",
+                "title": "Explain your brand philosophy",
+                "text": "<p>Use this section to explain your company philosophy or standards. Showcase lifestyle photography for added emphasis. This content will appear on all products.</p>",
+                "button_label": "",
+                "button_link": "",
+                "image": "",
+                "alignment": "center",
+                "layout": "right",
+                "height": 650,
+                "parallax": true
+              }
+            },
+            "sections-1592408476245": {
+              "type": "testimonials",
+              "settings": {
+                "title": "Testimonials",
+                "align_text": "center",
+                "round_images": false,
+                "testimonial_1": "<p>Add customer reviews and testimonials to showcase your store&rsquo;s happy customers and to provide social proof.</p>",
+                "image_1": "",
+                "author_1": "Author's name",
+                "testimonial_2": "<p>Add customer reviews and testimonials to showcase your store&rsquo;s happy customers and to provide social proof.</p>",
+                "image_2": "",
+                "author_2": "Author's name"
+              }
+            },
+            "sections-1592410272428": {
+              "type": "image-hero",
+              "settings": {
+                "parallax": true,
+                "title": "Two line\ntitle image",
+                "title_size": 80,
+                "subheading": "And optional subtext",
+                "link": "",
+                "link_text": "Optional button",
+                "link_2": "",
+                "link_text_2": "",
+                "color_accent": "#ffffff",
+                "text_align": "vertical-center horizontal-center",
+                "image": "",
+                "focal_point": "center center",
+                "section_height": "650px",
+                "mobile_height": "auto"
+              }
+            },
+            "sections-1592410318615": {
+              "type": "text-and-image",
+              "settings": {
+                "image": "",
+                "image_width": 500,
+                "subtitle": "Improved",
+                "button_label": "Optional button",
+                "button_link": "",
+                "layout": "left"
+              }
+            }
+          },
+          "block_order": [
+            "sections-1592410313636",
+            "sections-1592408476245",
+            "sections-1592408474529",
+            "sections-1592410318615",
+            "sections-1592410272428"
+          ],
+          "settings": {}
+        },
+        "product-story-sections": {
+          "type": "product-story-sections",
+          "blocks": {
+            "1592408474529": {
+              "type": "text-and-image",
+              "settings": {
+                "image": "",
+                "image_width": 500,
+                "subtitle": "Improved",
+                "button_label": "Optional button",
+                "button_link": "",
+                "layout": "right"
+              }
+            },
+            "1592410313636": {
+              "type": "background-image-text",
+              "settings": {
+                "subtitle": "Why choose us?",
+                "title": "Explain your brand philosophy",
+                "text": "<p>Use this section to explain your company philosophy or standards. Showcase lifestyle photography for added emphasis. This content will appear on all products.</p>",
+                "button_label": "",
+                "button_link": "",
+                "image": "",
+                "alignment": "center",
+                "layout": "right",
+                "height": 650,
+                "parallax": true
+              }
+            },
+            "1592408476245": {
+              "type": "testimonials",
+              "settings": {
+                "title": "Testimonials",
+                "align_text": "center",
+                "round_images": false,
+                "testimonial_1": "<p>Add customer reviews and testimonials to showcase your store&rsquo;s happy customers and to provide social proof.</p>",
+                "image_1": "",
+                "author_1": "Author's name",
+                "testimonial_2": "<p>Add customer reviews and testimonials to showcase your store&rsquo;s happy customers and to provide social proof.</p>",
+                "image_2": "",
+                "author_2": "Author's name"
+              }
+            },
+            "1592410272428": {
+              "type": "image-hero",
+              "settings": {
+                "parallax": true,
+                "title": "Two line\ntitle image",
+                "title_size": 80,
+                "subheading": "And optional subtext",
+                "link": "",
+                "link_text": "Optional button",
+                "link_2": "",
+                "link_text_2": "",
+                "color_accent": "#ffffff",
+                "text_align": "vertical-center horizontal-center",
+                "image": "",
+                "focal_point": "center center",
+                "section_height": "650px",
+                "mobile_height": "auto"
+              }
+            },
+            "1592410318615": {
+              "type": "text-and-image",
+              "settings": {
+                "image": "",
+                "image_width": 500,
+                "subtitle": "Improved",
+                "button_label": "Optional button",
+                "button_link": "",
+                "layout": "left"
+              }
+            }
+          },
+          "block_order": [
+            "1592410313636",
+            "1592408476245",
+            "1592408474529",
+            "1592410318615",
+            "1592410272428"
+          ],
+          "settings": {}
+        },
+        "newsletter-popup": {
+          "type": "newsletter-popup",
+          "settings": {}
+        },
+        "1525115199973": {
+          "type": "blog-posts",
+          "settings": {
+            "title": "From the journal",
+            "blog": "news",
+            "post_limit": 3,
+            "blog_show_tags": false,
+            "blog_show_date": true,
+            "blog_show_comments": false,
+            "blog_show_author": false,
+            "view_all": true,
+            "blog_image_size": "wide",
+            "divider": false
+          }
+        }
+      },
+      "content_for_index": [
+        "1525115199973"
+      ]
+    },
+    "Clean": {
+      "show_breadcrumbs": true,
+      "color_body_bg": "#ffffff",
+      "color_body_text": "#000000",
+      "color_price": "#1c1d1d",
+      "color_savings_text": "#ff4e4e",
+      "color_borders": "#e8e8e1",
+      "color_button": "#111111",
+      "color_button_text": "#ffffff",
+      "color_cart_dot": "#ff4f33",
+      "color_small_image_bg": "#e5e5e5",
+      "color_large_image_bg": "#0f0f0f",
+      "color_header": "#ffffff",
+      "color_header_text": "#000000",
+      "color_announcement": "#0f0f0f",
+      "color_announcement_text": "#ffffff",
+      "color_footer": "#ffffff",
+      "color_footer_text": "#000000",
+      "color_drawer_background": "#ffffff",
+      "color_drawer_text": "#000000",
+      "color_drawer_border": "#e8e8e1",
+      "color_drawer_button": "#111111",
+      "color_drawer_button_text": "#ffffff",
+      "color_modal_overlays": "#e6e6e6",
+      "color_image_overlay_opacity": 0,
+      "color_image_overlay_text_shadow": 24,
+      "type_header_font_family": "basic_commercial_n7",
+      "type_header_spacing": "25",
+      "type_header_base_size": 38,
+      "type_header_line_height": 1,
+      "type_header_capitalize": false,
+      "type_headers_align_text": false,
+      "type_base_font_family": "basic_commercial_n4",
+      "type_base_spacing": "25",
+      "type_base_size": 16,
+      "type_base_line_height": 1.6,
+      "type_body_align_text": false,
+      "type_navigation_style": "body",
+      "type_navigation_size": 18,
+      "type_navigation_capitalize": false,
+      "type_product_style": "heading",
+      "type_product_capitalize": false,
+      "type_collection_font": "body",
+      "type_collection_size": 24,
+      "button_style": "square",
+      "icon_weight": "4px",
+      "icon_linecaps": "miter",
+      "vendor_enable": false,
+      "sku_enable": false,
+      "quantity_enable": false,
+      "variant_type": "button",
+      "inventory_enable": false,
+      "quick_shop_text": "Quick view",
+      "product_grid_image_size": "square",
+      "product_hover_image": true,
+      "product_color_swatches": false,
+      "collection_color_swatches": false,
+      "product_contact": true,
+      "collection_grid_style": "overlaid",
+      "collection_grid_shape": "square",
+      "collection_grid_image": "collection",
+      "collection_grid_text_align": "center",
+      "collection_grid_tint": "#000000",
+      "collection_grid_opacity": 20,
+      "collection_grid_gutter": true,
+      "cart_type": "drawer",
+      "cart_notes_enable": false,
+      "cart_terms_conditions_enable": false,
+      "social_facebook_link": "https://www.facebook.com/shopify",
+      "social_twitter_link": "https://twitter.com/shopify",
+      "social_instagram_link": "https://instagram.com/shopify",
+      "share_facebook": true,
+      "share_twitter": true,
+      "share_pinterest": true,
+      "checkout_logo_position": "left",
+      "checkout_logo_size": "medium",
+      "checkout_body_background_color": "#ffffff",
+      "checkout_input_background_color_mode": "white",
+      "checkout_sidebar_background_color": "#f5f5f5",
+      "checkout_accent_color": "#682d2d",
+      "checkout_button_color": "#682d2d",
+      "checkout_error_color": "#ff6d6d",
+      "product_fixed_image_height": false,
+      "sections": {
+        "header": {
+          "type": "header",
+          "blocks": {
+            "1520882467782": {
+              "type": "logo",
+              "settings": {
+                "logo": "",
+                "logo-inverted": "",
+                "desktop_logo_width": 200,
+                "mobile_logo_width": 140
+              }
+            },
+            "1521051841065": {
+              "type": "announcement",
+              "settings": {}
+            },
+            "1520888647304": {
+              "type": "announcement",
+              "settings": {}
+            }
+          },
+          "block_order": [
+            "1520882467782",
+            "1521051841065",
+            "1520888647304"
+          ],
+          "settings": {
+            "main_menu_link_list": "main-menu"
+          }
+        },
+        "collection-template": {
+          "type": "collection-template",
+          "settings": {
+            "description_position": "top",
+            "subcollection_style": "above",
+            "subcollections_per_row": 3,
+            "enable_collection_count": true,
+            "per_row": 4,
+            "rows_per_page": 7,
+            "mobile_flush_grid": true
+          }
+        },
+        "product-template": {
+          "type": "product-template",
+          "settings": {
+            "description_style": "default",
+            "social_enable": true,
+            "image_position": "left",
+            "image_size": "large",
+            "thumbnail_position": "below",
+            "thumbnail_arrows": false,
+            "enable_video_looping": true,
+            "product_video_style": "muted"
+          }
+        },
+        "article-template": {
+          "type": "article-template",
+          "settings": {
+            "image_hero": false,
+            "blog_show_tags": true,
+            "blog_show_date": true,
+            "blog_show_comments": true,
+            "blog_show_author": false,
+            "social_sharing_blog": true
+          }
+        },
+        "blog-template": {
+          "type": "blog-template",
+          "settings": {
+            "blog_show_tag_filter": true,
+            "blog_show_rss": false,
+            "blog_show_tags": true,
+            "blog_show_date": true,
+            "blog_show_comments": true,
+            "blog_show_author": false,
+            "blog_show_excerpt": false,
+            "blog_image_size": "wide"
+          }
+        },
+        "product-sections-template": {
+          "type": "product-sections-template",
+          "blocks": {
+            "sections-1592408474529": {
+              "type": "text-and-image",
+              "settings": {
+                "image": "",
+                "image_width": 500,
+                "subtitle": "Improved",
+                "button_label": "Optional button",
+                "button_link": "",
+                "layout": "right"
+              }
+            },
+            "sections-1592410313636": {
+              "type": "background-image-text",
+              "settings": {
+                "subtitle": "Why choose us?",
+                "title": "Explain your brand philosophy",
+                "text": "<p>Use this section to explain your company philosophy or standards. Showcase lifestyle photography for added emphasis. This content will appear on all products.</p>",
+                "button_label": "",
+                "button_link": "",
+                "image": "",
+                "alignment": "center",
+                "layout": "right",
+                "height": 650,
+                "parallax": true
+              }
+            },
+            "sections-1592408476245": {
+              "type": "testimonials",
+              "settings": {
+                "title": "Testimonials",
+                "align_text": "center",
+                "round_images": false,
+                "testimonial_1": "<p>Add customer reviews and testimonials to showcase your store&rsquo;s happy customers and to provide social proof.</p>",
+                "image_1": "",
+                "author_1": "Author's name",
+                "testimonial_2": "<p>Add customer reviews and testimonials to showcase your store&rsquo;s happy customers and to provide social proof.</p>",
+                "image_2": "",
+                "author_2": "Author's name"
+              }
+            },
+            "sections-1592410272428": {
+              "type": "image-hero",
+              "settings": {
+                "parallax": true,
+                "title": "Two line\ntitle image",
+                "title_size": 80,
+                "subheading": "And optional subtext",
+                "link": "",
+                "link_text": "Optional button",
+                "link_2": "",
+                "link_text_2": "",
+                "color_accent": "#ffffff",
+                "text_align": "vertical-center horizontal-center",
+                "image": "",
+                "focal_point": "center center",
+                "section_height": "650px",
+                "mobile_height": "auto"
+              }
+            },
+            "sections-1592410318615": {
+              "type": "text-and-image",
+              "settings": {
+                "image": "",
+                "image_width": 500,
+                "subtitle": "Improved",
+                "button_label": "Optional button",
+                "button_link": "",
+                "layout": "left"
+              }
+            }
+          },
+          "block_order": [
+            "sections-1592410313636",
+            "sections-1592408476245",
+            "sections-1592408474529",
+            "sections-1592410318615",
+            "sections-1592410272428"
+          ],
+          "settings": {}
+        },
+        "product-story-sections": {
+          "type": "product-story-sections",
+          "blocks": {
+            "1592408474529": {
+              "type": "text-and-image",
+              "settings": {
+                "image": "",
+                "image_width": 500,
+                "subtitle": "Improved",
+                "button_label": "Optional button",
+                "button_link": "",
+                "layout": "right"
+              }
+            },
+            "1592410313636": {
+              "type": "background-image-text",
+              "settings": {
+                "subtitle": "Why choose us?",
+                "title": "Explain your brand philosophy",
+                "text": "<p>Use this section to explain your company philosophy or standards. Showcase lifestyle photography for added emphasis. This content will appear on all products.</p>",
+                "button_label": "",
+                "button_link": "",
+                "image": "",
+                "alignment": "center",
+                "layout": "right",
+                "height": 650,
+                "parallax": true
+              }
+            },
+            "1592408476245": {
+              "type": "testimonials",
+              "settings": {
+                "title": "Testimonials",
+                "align_text": "center",
+                "round_images": false,
+                "testimonial_1": "<p>Add customer reviews and testimonials to showcase your store&rsquo;s happy customers and to provide social proof.</p>",
+                "image_1": "",
+                "author_1": "Author's name",
+                "testimonial_2": "<p>Add customer reviews and testimonials to showcase your store&rsquo;s happy customers and to provide social proof.</p>",
+                "image_2": "",
+                "author_2": "Author's name"
+              }
+            },
+            "1592410272428": {
+              "type": "image-hero",
+              "settings": {
+                "parallax": true,
+                "title": "Two line\ntitle image",
+                "title_size": 80,
+                "subheading": "And optional subtext",
+                "link": "",
+                "link_text": "Optional button",
+                "link_2": "",
+                "link_text_2": "",
+                "color_accent": "#ffffff",
+                "text_align": "vertical-center horizontal-center",
+                "image": "",
+                "focal_point": "center center",
+                "section_height": "650px",
+                "mobile_height": "auto"
+              }
+            },
+            "1592410318615": {
+              "type": "text-and-image",
+              "settings": {
+                "image": "",
+                "image_width": 500,
+                "subtitle": "Improved",
+                "button_label": "Optional button",
+                "button_link": "",
+                "layout": "left"
+              }
+            }
+          },
+          "block_order": [
+            "1592410313636",
+            "1592408476245",
+            "1592408474529",
+            "1592410318615",
+            "1592410272428"
+          ],
+          "settings": {}
+        },
+        "newsletter-popup": {
+          "type": "newsletter-popup",
+          "settings": {
+            "mode": "disabled",
+            "popup_seconds": 5,
+            "popup_days": 30,
+            "popup_title": "Sign up and save",
+            "popup_image": "",
+            "popup_text": "<p>Entice customers to sign up for your mailing list with discounts or exclusive offers. Include an image for extra impact.</p>",
+            "close_text": "No thanks",
+            "enable_newsletter": true,
+            "button_label": "Optional button",
+            "button_link": "",
+            "enable_button": false
+          }
+        },
+        "list-collections-template": {
+          "type": "list-collections-template",
+          "settings": {
+            "title_enable": true,
+            "display_type": "all",
+            "sort": "alphabetical",
+            "grid": "3"
+          }
+        },
+        "footer-promotions": {
+          "type": "footer-promotions",
+          "blocks": {
+            "footer-promotions-0": {
+              "type": "promotion",
+              "settings": {
+                "enable_image": true,
+                "image": "",
+                "title": "Site-wide promotion",
+                "text": "<p>Use this section to promote content throughout every page of your site. Add images for further impact.</p>",
+                "button_label": "Optional button",
+                "button_link": ""
+              }
+            },
+            "footer-promotions-1": {
+              "type": "promotion",
+              "settings": {
+                "enable_image": true,
+                "image": "",
+                "title": "Site-wide promotion",
+                "text": "<p>Use this section to promote content throughout every page of your site. Add images for further impact.</p>",
+                "button_label": "Optional button",
+                "button_link": ""
+              }
+            },
+            "footer-promotions-2": {
+              "type": "promotion",
+              "settings": {
+                "enable_image": true,
+                "image": "",
+                "title": "Site-wide promotion",
+                "text": "<p>Use this section to promote content throughout every page of your site. Add images for further impact.</p>",
+                "button_label": "Optional button",
+                "button_link": ""
+              }
+            }
+          },
+          "block_order": [
+            "footer-promotions-0",
+            "footer-promotions-1",
+            "footer-promotions-2"
+          ],
+          "settings": {
+            "hide_homepage": false,
+            "image_size": "wide"
+          }
+        }
+      },
+      "content_for_index": []
+    },
+    "Bold": {
+      "color_body_bg": "#000000",
+      "color_body_text": "#ffffff",
+      "color_price": "#d1ba98",
+      "color_savings_text": "#b30000",
+      "color_borders": "#2b2a27",
+      "color_button": "#9f8561",
+      "color_button_text": "#ffffff",
+      "color_cart_dot": "#b30000",
+      "color_small_image_bg": "#000000",
+      "color_large_image_bg": "#111111",
+      "color_header": "#000000",
+      "color_header_text": "#ffffff",
+      "color_announcement": "#cf2424",
+      "color_announcement_text": "#ffffff",
+      "color_footer": "#000000",
+      "color_footer_text": "#ffffff",
+      "color_drawer_background": "#000000",
+      "color_drawer_text": "#ffffff",
+      "color_drawer_border": "#2b2a27",
+      "color_drawer_button": "#9f8561",
+      "color_drawer_button_text": "#ffffff",
+      "color_modal_overlays": "#67635d",
+      "color_image_overlay": "#000000",
+      "color_image_overlay_opacity": 15,
+      "color_image_overlay_text_shadow": 30,
+      "type_header_font_family": "fjalla_one_n4",
+      "type_header_spacing": "150",
+      "type_header_base_size": 45,
+      "type_header_line_height": 1.2,
+      "type_header_capitalize": true,
+      "type_headers_align_text": true,
+      "type_base_font_family": "itc_conduit_n4",
+      "type_base_spacing": "50",
+      "type_base_size": 18,
+      "type_base_line_height": 1.4,
+      "type_body_align_text": true,
+      "type_navigation_style": "heading",
+      "type_navigation_size": 18,
+      "type_product_style": "heading",
+      "type_collection_font": "heading",
+      "type_collection_size": 23,
+      "button_style": "angled",
+      "icon_weight": "5px",
+      "icon_linecaps": "miter",
+      "vendor_enable": false,
+      "search_enable": false,
+      "sku_enable": false,
+      "quantity_enable": false,
+      "variant_type": "button",
+      "inventory_enable": false,
+      "product_save_amount": true,
+      "product_zoom_enable": false,
+      "quick_shop_enable": true,
+      "quick_shop_text": "Quick view",
+      "product_grid_image_size": "square",
+      "product_hover_image": false,
+      "product_color_swatches": false,
+      "collection_color_swatches": false,
+      "product_content_collapse_1": false,
+      "product_content_collapse_2": true,
+      "product_content_collapse_3": true,
+      "product_contact": false,
+      "enable_product_reviews": true,
+      "reviews_layout": "expandable",
+      "collection_grid_style": "overlaid-box",
+      "collection_grid_shape": "landscape",
+      "collection_grid_image": "collection",
+      "collection_grid_text_align": "bottom-center",
+      "collection_grid_tint": "#000000",
+      "collection_grid_opacity": 10,
+      "collection_grid_gutter": true,
+      "cart_type": "drawer",
+      "social_facebook_link": "https://www.facebook.com/shopify",
+      "social_twitter_link": "https://twitter.com/shopify",
+      "social_youtube_link": "https://www.youtube.com/user/shopify",
+      "share_facebook": true,
+      "share_twitter": true,
+      "share_pinterest": true,
+      "checkout_logo_position": "left",
+      "checkout_logo_size": "small",
+      "checkout_body_background_color": "#000000",
+      "checkout_input_background_color_mode": "transparent",
+      "checkout_sidebar_background_color": "#000000",
+      "checkout_heading_font": "Helvetica Neue",
+      "checkout_body_font": "Helvetica Neue",
+      "checkout_accent_color": "#ae9878",
+      "checkout_button_color": "#ae9878",
+      "checkout_error_color": "#ff6d6d",
+      "color_image_2": "#cf2424",
+      "color_image_2_opacity": 0,
+      "color_image_1": "#6d1414",
+      "color_image_1_opacity": 0,
+      "type_accent_style": "body",
+      "type_accent_bold": true,
+      "type_accent_capitalize": true,
+      "type_button_font": "heading",
+      "type_button_capitalize": false,
+      "type_header_accent_transform": true,
+      "type_base_accent_transform": true,
+      "collection_grid_font": "heading",
+      "color_image_bg": "#000000",
+      "breadcrumb": true,
+      "color_sale_tag": "#990000",
+      "color_input": "#ffffff",
+      "checkout_banner_background_color": "#ffffff",
+      "checkout_call_to_action_color": "#a26b25",
+      "sections": {
+        "header": {
+          "type": "header",
+          "blocks": {
+            "1524768779513": {
+              "type": "logo",
+              "settings": {}
+            }
+          },
+          "block_order": [
+            "1524768779513"
+          ],
+          "settings": {
+            "main_menu_link_list": "main-menu"
+          }
+        },
+        "collection-template": {
+          "type": "collection-template",
+          "settings": {
+            "subcollection_style": "above",
+            "subcollections_per_row": 3,
+            "per_row": 5,
+            "mobile_flush_grid": true
+          }
+        },
+        "product-template": {
+          "type": "product-template",
+          "settings": {
+            "social_enable": true,
+            "image_size": "large"
+          }
+        },
+        "article-template": {
+          "type": "article-template",
+          "settings": {
+            "blog_show_tags": true,
+            "blog_show_date": true,
+            "blog_show_comments": true,
+            "blog_show_author": false,
+            "social_sharing_blog": true
+          }
+        },
+        "blog-template": {
+          "type": "blog-template",
+          "settings": {
+            "blog_show_tag_filter": true,
+            "blog_show_rss": false,
+            "blog_show_tags": true,
+            "blog_show_date": true,
+            "blog_show_comments": true,
+            "blog_show_author": false,
+            "blog_image_size": "wide"
+          }
+        },
+        "product-sections-template": {
+          "type": "product-sections-template",
+          "blocks": {
+            "sections-1592408474529": {
+              "type": "text-and-image",
+              "settings": {
+                "image": "",
+                "image_width": 500,
+                "subtitle": "Improved",
+                "button_label": "Optional button",
+                "button_link": "",
+                "layout": "right"
+              }
+            },
+            "sections-1592410313636": {
+              "type": "background-image-text",
+              "settings": {
+                "subtitle": "Why choose us?",
+                "title": "Explain your brand philosophy",
+                "text": "<p>Use this section to explain your company philosophy or standards. Showcase lifestyle photography for added emphasis. This content will appear on all products.</p>",
+                "button_label": "",
+                "button_link": "",
+                "image": "",
+                "alignment": "center",
+                "layout": "right",
+                "height": 650,
+                "parallax": true
+              }
+            },
+            "sections-1592408476245": {
+              "type": "testimonials",
+              "settings": {
+                "title": "Testimonials",
+                "align_text": "center",
+                "round_images": false,
+                "testimonial_1": "<p>Add customer reviews and testimonials to showcase your store&rsquo;s happy customers and to provide social proof.</p>",
+                "image_1": "",
+                "author_1": "Author's name",
+                "testimonial_2": "<p>Add customer reviews and testimonials to showcase your store&rsquo;s happy customers and to provide social proof.</p>",
+                "image_2": "",
+                "author_2": "Author's name"
+              }
+            },
+            "sections-1592410272428": {
+              "type": "image-hero",
+              "settings": {
+                "parallax": true,
+                "title": "Two line\ntitle image",
+                "title_size": 80,
+                "subheading": "And optional subtext",
+                "link": "",
+                "link_text": "Optional button",
+                "link_2": "",
+                "link_text_2": "",
+                "color_accent": "#ffffff",
+                "text_align": "vertical-center horizontal-center",
+                "image": "",
+                "focal_point": "center center",
+                "section_height": "650px",
+                "mobile_height": "auto"
+              }
+            },
+            "sections-1592410318615": {
+              "type": "text-and-image",
+              "settings": {
+                "image": "",
+                "image_width": 500,
+                "subtitle": "Improved",
+                "button_label": "Optional button",
+                "button_link": "",
+                "layout": "left"
+              }
+            }
+          },
+          "block_order": [
+            "sections-1592410313636",
+            "sections-1592408476245",
+            "sections-1592408474529",
+            "sections-1592410318615",
+            "sections-1592410272428"
+          ],
+          "settings": {}
+        },
+        "product-story-sections": {
+          "type": "product-story-sections",
+          "blocks": {
+            "1592408474529": {
+              "type": "text-and-image",
+              "settings": {
+                "image": "",
+                "image_width": 500,
+                "subtitle": "Improved",
+                "button_label": "Optional button",
+                "button_link": "",
+                "layout": "right"
+              }
+            },
+            "1592410313636": {
+              "type": "background-image-text",
+              "settings": {
+                "subtitle": "Why choose us?",
+                "title": "Explain your brand philosophy",
+                "text": "<p>Use this section to explain your company philosophy or standards. Showcase lifestyle photography for added emphasis. This content will appear on all products.</p>",
+                "button_label": "",
+                "button_link": "",
+                "image": "",
+                "alignment": "center",
+                "layout": "right",
+                "height": 650,
+                "parallax": true
+              }
+            },
+            "1592408476245": {
+              "type": "testimonials",
+              "settings": {
+                "title": "Testimonials",
+                "align_text": "center",
+                "round_images": false,
+                "testimonial_1": "<p>Add customer reviews and testimonials to showcase your store&rsquo;s happy customers and to provide social proof.</p>",
+                "image_1": "",
+                "author_1": "Author's name",
+                "testimonial_2": "<p>Add customer reviews and testimonials to showcase your store&rsquo;s happy customers and to provide social proof.</p>",
+                "image_2": "",
+                "author_2": "Author's name"
+              }
+            },
+            "1592410272428": {
+              "type": "image-hero",
+              "settings": {
+                "parallax": true,
+                "title": "Two line\ntitle image",
+                "title_size": 80,
+                "subheading": "And optional subtext",
+                "link": "",
+                "link_text": "Optional button",
+                "link_2": "",
+                "link_text_2": "",
+                "color_accent": "#ffffff",
+                "text_align": "vertical-center horizontal-center",
+                "image": "",
+                "focal_point": "center center",
+                "section_height": "650px",
+                "mobile_height": "auto"
+              }
+            },
+            "1592410318615": {
+              "type": "text-and-image",
+              "settings": {
+                "image": "",
+                "image_width": 500,
+                "subtitle": "Improved",
+                "button_label": "Optional button",
+                "button_link": "",
+                "layout": "left"
+              }
+            }
+          },
+          "block_order": [
+            "1592410313636",
+            "1592408476245",
+            "1592408474529",
+            "1592410318615",
+            "1592410272428"
+          ],
+          "settings": {}
+        },
+        "newsletter-popup": {
+          "type": "newsletter-popup",
+          "settings": {}
+        },
+        "1526048620689": {
+          "type": "blog-posts",
+          "settings": {
+            "title": "Our blog",
+            "blog": "news",
+            "post_limit": 3,
+            "blog_show_tags": false,
+            "blog_show_date": true,
+            "blog_show_comments": false,
+            "blog_show_author": false,
+            "view_all": true,
+            "blog_image_size": "wide",
+            "divider": false
+          }
+        }
+      },
+      "content_for_index": [
+        "1526048620689"
+      ]
+    }
+  }
+}

@@ -1,0 +1,410 @@
+{% assign upsellProduct = product.metafields.custom.upsell_product.value %}
+
+{% if upsellProduct %}
+<div class="upsell__bundle">
+  <h2>{{ product.metafields.custom.upsell_text.value }}</h2>
+  <div class="upsell__checkbox">
+    <div class="product-image">
+      <img src="{{ upsellProduct.featured_image | img_url: 'medium' }}" alt="{{ upsellProduct.title }}">
+    </div>
+    <div class="product-title">
+      <label for="upsell">
+        <span class="uTitle">{{ upsellProduct.title }}</span>
+        <span class="r_price">{{ upsellProduct.price | money }}</span>
+        <a href="#lm_modal" class="lm_button">Læs mere</a>
+      </label>
+    </div>
+    <input 
+      type="checkbox" 
+      id="upsell" 
+      class="addOn_teddy" 
+      name="upsell" 
+      data-value="{{ upsellProduct.selected_or_first_available_variant.id }}" 
+      value="{{ upsellProduct.selected_or_first_available_variant.id }}">
+  </div>
+</div>
+{% endif %}
+<div id="lm_modal" class="lm_modal">
+  <div class="lm_modal-content">
+    <a href="#" title="Close" class="lm_modal-close">X</a>
+    <div class="lm_modal-content-inner">
+      <img class="lm_modal-content-img" src="{{ upsellProduct.featured_image | img_url: 'medium' }}" alt="{{ upsellProduct.title }}">
+      <div><p>{{ upsellProduct.description }}</p></div>
+    </div>  
+    </div>
+</div>
+<style>
+  .lm_modal-content-inner{
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .lm_modal-content-inner h2{
+    font-size: 24px;
+    line-height: 120%;
+    padding-bottom: 10px;
+  }
+  .product-image img {
+    max-width: 84px;
+    margin: 0 auto;
+    background: unset !important;
+  }
+
+  .product-title label a {
+    color: #6E4695 !important;
+    font-size: 16px;
+    text-decoration: underline;
+    font-weight: 500;
+    z-index: 99;
+    pointer-events: auto !important;
+  }
+
+  .product-title p {
+    font-size: 13px;
+    max-width: 90%;
+    margin: 0;
+    line-height: 120%;
+  }
+
+  .r_price {
+    font-size: 24px;
+    color: #FFAD05;
+  }
+  .upsell__bundle h2{
+    font-size: 26px;
+    color: #000;
+    font-weight: 600;
+    padding-bottom: 10px;
+    line-height: 110%;
+  }
+
+  #upsell {
+    width: 50px;
+    height: 23px;
+    background: #e9dae8;
+    margin: 0px !important;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: background .1s ease-in;
+    position: relative;
+  }
+
+  .checked #upsell {
+    background: #ffad05 !important;
+  }
+
+  #upsell::before {
+    left: 3px;
+    z-index: 9;
+    content: "";
+    background: #FFFFFF;
+    border-radius: 100%;
+    width: 14px;
+    height: 14px;
+    transition: transform .1s ease-in;
+    display: block;
+    position: absolute;
+    top: 3px;
+    box-shadow: 0 1px 1px #0003;
+    width: 19px;
+    height: 19px;
+    top: 2px;
+  }
+
+  .checked #upsell::before {
+    transform: translateX(calc(100% + 6px));
+  }
+
+  .upsell__bundle {
+    padding: 10px;
+    border-radius: 6px;
+    width: 100%;
+  }
+
+  .upsell__checkbox {
+    position: relative;
+    border: 3px solid #D3B5D1;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 2fr 5fr 1fr;
+    gap: 5px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .upsell__checkbox.loading {
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  .upsell__checkbox.loading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    border: 3px solid #D3B5D1;
+    border-top-color: #FFAD05;
+    border-radius: 50%;
+    animation: spinner 0.6s linear infinite;
+    z-index: 10;
+  }
+
+  @keyframes spinner {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  .product-image{
+    border-right: 3px solid #D3B5D1;
+    padding: 10px;
+  }
+
+  .upsell__bundle input[type=checkbox] {
+    cursor: pointer;
+  }
+
+  .upsell__bundle label {
+    font-size: 20px;
+    line-height: 20px;
+    font-weight: 700;
+    color: #000;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 10px;
+    pointer-events: none;
+  }
+
+  .upsell__bundle label a {
+    color: #7aafb2;
+  }
+
+  .upsell__bundle label .price {
+    display: block;
+    font-size: 20px;
+  }
+  .upsell_desc{
+    width: 100%;
+  }
+  @media(max-width: 767px) {
+
+  .upsell__bundle label,
+  .upsell__bundle label .r_price {
+    font-size: 20px !important;
+  }
+  .upsell__bundle label {
+    gap: 6px !important;
+  }
+  .upsell__checkbox {
+    padding-right: 10px;
+}
+  .product-image img {
+    max-width: 50px !important;
+}
+    .lm_modal .lm_modal-content {
+    padding: 40px 20px !important;
+}  
+  }
+
+
+/* modal   */
+.lm_modal {
+  position: fixed;
+  background: rgba(0, 0, 0, 0.5);
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 5% 10%;
+  z-index: 999;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s;
+  z-index: 9999;
+}
+.lm_modal:target {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+.lm_modal .lm_modal-content {
+  max-height: 95%;
+  padding: 40px;
+  background: white;
+  border-radius: 5px;
+  overflow: auto;
+  position: relative;
+}
+
+.lm_modal-close {
+  color: #ffad05;
+  line-height: 50px;
+  font-size: 20px;
+  font-weight: 600;
+  position: absolute;
+  right: 0;
+  text-align: center;
+  top: 0;
+  width: 42px;
+  text-decoration: none;
+}
+.lm_modal-close:hover {
+  color: #363636;
+}  
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var addOns_teddy = document.querySelectorAll('.addOn_teddy');
+    var upsellPriceElement = document.getElementById("dis_upsellPrice");
+    var upsellPrice = {{ upsellProduct.price }}; // Properly formatted price
+    var isLoading = false;
+
+    // Inject metafield-based data
+    var upsellVariantId = {{ upsellProduct.selected_or_first_available_variant.id }};
+    var upsellTitle = "{{ upsellProduct.title | escape }}";
+
+    addOns_teddy.forEach(function (addOn) {
+      addOn.addEventListener('change', function (e) {
+        if (isLoading) {
+          e.preventDefault();
+          return;
+        }
+        validate();
+      });
+    });
+
+    async function validate() {
+      try {
+        // Set loading state
+        isLoading = true;
+        var checkboxContainer = document.querySelector('.upsell__checkbox');
+        checkboxContainer.classList.add('loading');
+
+        let $cart = $("[data-cart-count]");
+        let currentCount = parseInt($cart.attr("data-cart-count")) || 0;
+
+        if (document.getElementById("upsell").checked) {
+          await addOrUpdateItemInCart(upsellVariantId, 1, upsellTitle);
+          upsellPriceElement.textContent = upsellPrice.toFixed(2);
+          $cart.attr("data-cart-count", currentCount + 1);
+        } else {
+          // Don't remove item from cart when unchecked, just update price display
+          upsellPriceElement.textContent = "0";
+        }
+
+        var changeEvent = new Event('change', { bubbles: true });
+        document.dispatchEvent(changeEvent);
+
+        updateCartBubble();
+
+        // Remove loading state after 500ms
+        setTimeout(function() {
+          checkboxContainer.classList.remove('loading');
+          isLoading = false;
+        }, 500);
+      } catch (error) {
+        console.error("Error during item push:", error);
+        // Remove loading state on error
+        var checkboxContainer = document.querySelector('.upsell__checkbox');
+        checkboxContainer.classList.remove('loading');
+        isLoading = false;
+      }
+    }
+
+    async function addOrUpdateItemInCart(productId, quantity, productTitle) {
+      // First check if item already exists in cart
+      const cartResponse = await fetch(window.Shopify.routes.root + "cart.js");
+      const cart = await cartResponse.json();
+
+      // Find if the variant already exists in cart
+      const existingItem = cart.items.find(item => item.variant_id == productId);
+
+      if (existingItem) {
+        // Item exists, update quantity
+        const newQuantity = existingItem.quantity + quantity;
+        await updateCartItemQuantity(productId, newQuantity);
+        console.log("Item quantity updated:", newQuantity);
+      } else {
+        // Item doesn't exist, add new
+        let data = {
+          items: [{
+            id: productId,
+            quantity: quantity,
+            properties: {
+              "Name": productTitle,
+              "ID": productId,
+              "name": "hot-deals",
+              "value": true
+            }
+          }]
+        };
+
+        const response = await fetch(window.Shopify.routes.root + "cart/add.js", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(data)
+        });
+
+        const responseData = await response.json();
+        console.log("New item added with properties:", responseData);
+      }
+    }
+
+    async function updateCartItemQuantity(productId, newQuantity) {
+      let data = {
+        updates: {
+          [productId]: newQuantity
+        }
+      };
+
+      const response = await fetch(window.Shopify.routes.root + "cart/update.js", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      });
+
+      const responseData = await response.json();
+      console.log("Cart updated:", responseData);
+    }
+
+    function updateCartBubble() {
+      var xhr = new XMLHttpRequest();
+      var url = "/cart.js";
+      xhr.open("GET", url, true);
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+          var parsedState = JSON.parse(xhr.responseText);
+          var htmlToAppend = '<div class="cart-count-bubble">' + parsedState.item_count + '</div>';
+          $("#cart-icon-bubble").find('.cart-count-bubble').remove();
+          $("#cart-icon-bubble").append(htmlToAppend);
+        }
+      };
+      xhr.send();
+    }
+  });
+
+  $(document).ready(function () {
+    $('#upsell').change(function () {
+      if ($(this).is(':checked')) {
+        $(this).parent().addClass('checked');
+      } else {
+        $(this).parent().removeClass('checked');
+      }
+    });
+  });
+</script>

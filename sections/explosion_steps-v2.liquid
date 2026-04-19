@@ -1,0 +1,3591 @@
+<style>
+    
+    #shopify-section-{{ section.id }} .options {
+      display: grid;
+      gap: 20px;
+      padding: 20px 0 80px 0;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+
+    #shopify-section-{{ section.id }} .option-card_wrapper {
+      width: 100%;
+      border: 2px solid #FFAD05;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    #shopify-section-{{ section.id }} .option-card-info-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #ffad06;
+      border: 1px solid #FFAD05;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      z-index: 10;
+    }
+    #shopify-section-{{ section.id }} .option-info-modal-overlay .descrip{
+      padding-top: 20px;
+    }
+
+    #shopify-section-{{ section.id }} .option-card-info-btn:hover {
+      background: #FFAD05;
+      transform: scale(1.04);
+    }
+
+    #shopify-section-{{ section.id }} .option-card-info-btn img {
+      width: 18px;
+      height: 18px;
+    }
+
+    #shopify-section-{{ section.id }} .option-card:hover .option-card_wrapper{
+      border-color: #6E4695;
+    }
+    #shopify-section-{{ section.id }} .option-card:hover .option-card_image{
+      background-color: #6E4695;
+    }
+    #shopify-section-{{ section.id }} .option-card img {
+      width: 100%;
+      height: auto;
+      max-height: 180px;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+    #shopify-section-{{ section.id }} .options_card img {
+      width: 100%;
+      height: 250px;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
+    #shopify-section-{{ section.id }} .option-card .price {
+      color: #cf7300;
+      margin-top: 0.5rem;
+      font-weight: bold;
+    }
+    #shopify-section-{{ section.id }} .option-card {
+      padding-bottom: 40px;
+    }
+    #shopify-section-{{ section.id }} .step {
+      margin-bottom: 40px;
+    }
+
+    #shopify-section-{{ section.id }} .step-6:not(.step-6-visible) {
+      display: none;
+    }
+
+    /* New step title styling */
+    #shopify-section-{{ section.id }} .step-title {
+      text-align: center;
+      padding:  0;
+      font-size: 36px;
+      font-weight: 600;
+      color: #6E4695;
+      position: relative;
+      display: inline-block;
+      transition: color 0.3s ease;
+    }
+
+    #shopify-section-{{ section.id }} .step-title-tick{
+      display: none;
+    }
+    #shopify-section-{{ section.id }} .step-title-arrow{
+      display: none;
+    }
+    #shopify-section-{{ section.id }} .step-title.error-blink {
+      animation: blinkRed 0.5s ease-in-out 4;
+    }
+
+    @keyframes blinkRed {
+      0%, 100% { color: #6E4695; }
+      50% { color: #ff0000; }
+    }
+
+
+    #shopify-section-{{ section.id }} .option-card_image {
+      background-color: #FFF1D4;
+      padding: 12px;
+      transition: 0.3s ease;
+      border-radius: 6px;
+    }
+    #shopify-section-{{ section.id }} .options h4{
+      color: #6E4695;
+      font-size: 18px;
+      padding-bottom: 8px;
+      font-weight: 600;
+      text-wrap-mode: nowrap;
+    }
+    #shopify-section-{{ section.id }} .usp {
+      color: #6E4695;
+      line-height: 18px;
+      padding-left: 12px;
+      margin: 8px 0;
+      text-align: left;
+    }
+
+    #shopify-section-{{ section.id }} .price-label {
+      font-weight: 700;
+      color: #FFAD05;
+      font-size: 28px;
+      margin-top: 8px;
+      padding-bottom: 16px;
+    }
+
+    #shopify-section-{{ section.id }} .usp p {
+      position: relative;
+      padding-left: 22px;
+      margin: 0;
+      font-size: 16px;
+      color: #5c469c;
+      line-height: 1.5em;
+    }
+
+    #shopify-section-{{ section.id }} .usp p::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 18px;
+      height: 18px;
+      background-image: url('https://cdn.shopify.com/s/files/1/0555/3461/6756/files/tjek-ikon-gul.png?v=1745482932');
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+
+    /* Progress bar styling */
+    #shopify-section-{{ section.id }} .progress-container {
+      display: none !important;
+      width: 90%;
+      max-width: 350px;
+      z-index: 100;
+      flex-direction: row-reverse;
+      gap: 6px;
+      align-items: center;
+    }
+
+    #shopify-section-{{ section.id }} .progress-bar {
+      width: 100%;
+      height: 8px;
+      background-color: #D3B5D1;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    #shopify-section-{{ section.id }} .progress-fill {
+      height: 100%;
+      background-color: #fff;
+      border-radius: 4px;
+      transition: width 0.3s ease;
+      width: 20%; /* Default for step 1 */
+    }
+
+    #shopify-section-{{ section.id }} .progress-text {
+      text-align: center;
+      font-size: 14px;
+      color: #fff;
+      font-weight: 600;
+      text-wrap-mode: nowrap;
+    }
+    #shopify-section-{{ section.id }} .bottom-controls-wrapper{
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: #6E4695;
+      padding: 8px 20px;
+      align-items: center;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    /* Bottom control bar */
+    #shopify-section-{{ section.id }} .bottom-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 101;
+      gap: 10px;
+      min-width: 350px;
+    }
+
+    #shopify-section-{{ section.id }} .back-button {
+      background-color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      line-height: 120%;
+      font-weight: 600;
+      color: #6d4893;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      display: none; /* Hidden by default, shown when needed */
+      pointer-events: auto;
+      position: relative;
+      z-index: 10000;
+      touch-action: manipulation;
+    }
+
+    #shopify-section-{{ section.id }} .back-button.visible {
+      display: block !important;
+    }
+
+    #shopify-section-{{ section.id }} .price-display {
+      font-size: 18px;
+      color: #000;
+      font-weight: 600;
+      background-color: #C7F0BD;
+      padding: 11px 20px;
+      min-height: 24px;
+      border-radius: 8px;
+      line-height: 120%;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    #shopify-section-{{ section.id }} .backIcon{
+      max-width: 16px;
+    }
+
+    #shopify-section-{{ section.id }} .step6_button{
+      background: #C7F0BD;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      gap: 30px;
+      cursor: pointer;
+      transition: 0.3s ease-in-out;
+      align-items: center;
+      justify-content: center;
+      display: none;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+  .msgcarselected .price-display{
+      pointer-events: auto !important;
+      opacity: 1 !important;
+    }
+
+
+  /* Hide old header styles */
+  #shopify-section-{{ section.id }} .step_header_wrapper {
+    display: none;
+  }
+  #shopify-section-{{ section.id }} .tprice{
+    margin-left: 2px;
+  }
+  @media (min-width: 768px) and (max-width: 1149px) {
+  #explosion-giftflow .page-container {
+    max-width: 90% !important;
+  }
+  #shopify-section-{{ section.id }} .options {
+    grid-template-columns: 1fr 1fr 1fr !important;
+  }
+}
+@media only screen and (min-width: 991px){
+    #explosion-giftflow .main-content{
+      padding-top: 60px !important;
+    }
+    #shopify-section-{{ section.id }} .stepmsgcard-upsell-wrapper{
+      padding-top: 56px;
+    }
+    #shopify-section-{{ section.id }} .card-selection {
+      padding-top: 40px;
+  }
+}  
+@media only screen and (max-width: 767px){
+  #shopify-section-{{ section.id }} .step {
+    padding-top: 0px !important;
+    display: block !important;
+    margin-bottom: 0 !important;
+  }
+  #shopify-section-{{ section.id }} .step-6:not(.step-6-visible) {
+    display: none !important;
+  }
+  #shopify-section-{{ section.id }} .options {
+    display: flex !important;
+    overflow-x: auto;
+    gap: 6px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 20px 0px 20px !important;
+    flex-wrap: unset !important;
+    max-height: 3000px;
+    opacity: 1;
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, transform 0.3s ease;
+  }
+  #shopify-section-{{ section.id }} .options_card {
+    justify-content: flex-start !important;
+  }
+  #shopify-section-{{ section.id }} .step-title-tick {
+    display: flex;
+    margin-left: 12px;
+    color: #4CAF50;
+    font-size: 18px;
+    border: 1px solid #4CAF50;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    line-height: 26px;
+    text-align: center;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.3s ease;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #shopify-section-{{ section.id }} .step-title-tick.show {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  #shopify-section-{{ section.id }} .step-title-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .step-title-arrow {
+    display: inline-block;
+    margin-left: auto;
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+
+  #shopify-section-{{ section.id }} .step-title-arrow img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  #shopify-section-{{ section.id }} .step-title-arrow.collapsed {
+    transform: rotate(-180deg);
+  }
+
+  #shopify-section-{{ section.id }} .options.collapsed {
+    max-height: 0 !important;
+    opacity: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    transform: translateY(-10px);
+  }
+  #shopify-section-{{ section.id }} .option-card img {
+    max-height: 120px !important;
+    object-fit: contain;
+}
+  #shopify-section-{{ section.id }} .option-card {
+    flex: 0 0 45%;
+    scroll-snap-align: start;
+    padding-bottom: 20px !important;
+  }
+
+  #shopify-section-{{ section.id }} .option-card.selected .option-card_wrapper {
+    background-color: #6E4695 !important;
+  }
+
+  #shopify-section-{{ section.id }} .option-card.selected .option-card_image {
+    background-color: #6e4695 !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+  }
+
+  #shopify-section-{{ section.id }} .option-card:first-child {
+    padding-left: 20px;
+  }
+
+  #shopify-section-{{ section.id }} .options::-webkit-scrollbar {
+    display: none;
+  }
+  #shopify-section-{{ section.id }} .continue-without-card .option-card_wrapper{
+    height: 100% !important;
+  }
+    #shopify-section-{{ section.id }} .option-card_wrapper {
+      width: auto !important;
+      height: auto !important;
+    }
+    #shopify-section-{{ section.id }} .option-card-info-btn {
+      width: 16px !important;
+      height: 16px !important;
+      top: 2px !important;
+      right: 2px !important;
+    }
+    #shopify-section-{{ section.id }} .option-card-info-btn img {
+      width: 12px !important;
+      height: 12px !important;
+    }
+    #shopify-section-{{ section.id }} .price-label {
+      font-size: 16px !important;
+      margin-top: 6px !important;
+      padding-bottom: 4px !important;
+    }
+    #shopify-section-{{ section.id }} .options h4 {
+      font-size: 12px !important;
+      padding-bottom: 0px !important;
+    }
+    #shopify-section-{{ section.id }} .option-card_image {
+      padding: 6px !important;
+    }
+    #shopify-section-{{ section.id }} .usp {
+      display: none !important;
+    }
+    #shopify-section-{{ section.id }} .step-title {
+      font-size: 16px !important;
+      line-height: 20px;
+      text-align: left !important;
+      padding-left: 20px !important;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+    }
+
+    #shopify-section-{{ section.id }} .step-title-arrow {
+      width: 16px !important;
+      height: 16px !important;
+      margin-right: 20px;
+    }
+    #shopify-section-{{ section.id }} .progress-container {
+      width: 95%;
+      bottom: 50px;
+    }
+    #shopify-section-{{ section.id }} .bottom-controls {
+      padding: 10px 15px;
+    }
+    #shopify-section-{{ section.id }} .back-button {
+      padding: 13px 18px;
+      font-size: 14px;
+    }
+    #shopify-section-{{ section.id }} .price-display {
+      font-size: 20px;
+    }
+    #shopify-section-{{ section.id }} .backIcon {
+      max-width: 12px !important;
+    }
+    #shopify-section-{{ section.id }} .card-selection{
+      padding: 0 20px;
+    }
+    #shopify-section-{{ section.id }} .stepmsgcard-upsell-wrapper{
+      padding: 0 20px;
+    }
+    #shopify-section-{{ section.id }} .card-selection {
+      padding-top: 20px;
+    }
+    #shopify-section-{{ section.id }} .stepmsgcard-upsell-wrapper{
+      padding-top: 20px;
+    }
+}
+
+  #shopify-section-{{ section.id }} .continue-without-card .option-card_wrapper {
+    border: 2px dashed #FFAD05;
+    background-color: #f8f9fa;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s ease;
+    border-radius: 12px;
+  }
+  #shopify-section-{{ section.id }} .continue-without-card{
+    border: unset !important;
+  }
+
+  #shopify-section-{{ section.id }} .continue-without-card:hover .option-card_wrapper {
+    border-color: #6200ea;
+    background-color: #f0f0f0;
+  }
+  #shopify-section-{{ section.id }} .continue-without-card:hover {
+    border-color: unset !important;
+}
+
+  #shopify-section-{{ section.id }} .continue-without-card h4 {
+    color: #6E4695 !important;
+    font-size: 24px !important;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  #shopify-section-{{ section.id }} .continue-without-card .description {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 15px;
+  }
+
+  #shopify-section-{{ section.id }} .continue-without-card .skip-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 15px;
+    background-color: #FFAD05;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: white;
+  }
+  #shopify-section-{{ section.id }} .options_card{
+    justify-content: center;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+   #shopify-section-{{ section.id }} #go-to-cart{
+    width: auto !important;
+  }
+  
+  @media only screen and (max-width: 767px) {
+    #shopify-section-{{ section.id }} .continue-without-card h4 {
+      font-size: 14px !important;
+      line-height: 100%;
+      padding: 0 4px;
+    }
+
+    #shopify-section-{{ section.id }} .continue-without-card .description {
+      font-size: 14px !important;
+    }
+
+    #shopify-section-{{ section.id }} .continue-without-card .skip-icon {
+      width: 36px !important;
+      height: 36px !important;
+      font-size: 18px !important;
+    }
+    #shopify-section-{{ section.id }} .step-4 .options{
+      display: grid !important;
+    }
+    #shopify-section-{{ section.id }} .step-4 .option-card:first-child{
+      padding-left: 0 !important;
+    }
+    #shopify-section-{{ section.id }} .step-4 .options_card {
+      grid-template-columns: 1fr 1fr !important;
+    }
+    #shopify-section-{{ section.id }} .options_card img {
+      height: 170px !important;
+    }
+    {% comment %} .no_butterflies .option-card_image img {
+      height: 140px !important;
+    } {% endcomment %}
+    #shopify-section-{{ section.id }} .no_butterflies .option-card_image{
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  /* Step completion tracker styles */
+  #shopify-section-{{ section.id }} .step-tracker {
+    background: #FFF;
+    padding: 20px 15px;
+    border-radius: 8px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    height: fit-content;
+    border: 1px solid #ffad06;
+  }
+
+  /* Desktop layout container */
+  #shopify-section-{{ section.id }} .custom-builder-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+  }
+
+  #shopify-section-{{ section.id }} .step-tracker-sidebar {
+    flex: 0 0 calc(17.333% - 20px);
+    position: sticky;
+    top: 40px;
+    padding-top: 100px;
+  }
+
+  #shopify-section-{{ section.id }} .steps-content {
+    flex: 1;
+  }
+
+
+  #shopify-section-{{ section.id }} .step-tracker-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+    padding: 8px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  #shopify-section-{{ section.id }} .step-tracker-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+  }
+
+  #shopify-section-{{ section.id }} .step-tracker-item.completed {
+    background: rgba(199, 240, 189, 0.2);
+  }
+
+  #shopify-section-{{ section.id }} .step-tracker-item.active {
+    background: rgba(255, 173, 5, 0.2);
+  }
+
+  #shopify-section-{{ section.id }} .step-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+  }
+
+
+  #shopify-section-{{ section.id }} .step-icon.pending {
+    background: rgb(255 173 6);
+    color: rgb(110 70 149);
+  }
+
+  #shopify-section-{{ section.id }} .step-icon.active {
+    background: #FFAD05;
+    color: #6E4695;
+  }
+
+  #shopify-section-{{ section.id }} .step-icon.completed {
+    background: #C7F0BD;
+    color: #6E4695;
+  }
+
+  #shopify-section-{{ section.id }} .step-icon.completed::before {
+    content: '✓';
+    font-size: 14px;
+  }
+  #shopify-section-{{ section.id }} #custom-builder {
+    margin-top: 30px;
+  }
+  
+  /* Mobile responsive styles */
+  @media only screen and (max-width: 991px) {
+    /* Small confetti animation for completed steps - mobile only */
+    #shopify-section-{{ section.id }} .step-tracker-item.completed {
+      position: relative;
+      overflow: hidden;
+    }
+
+    #shopify-section-{{ section.id }} .step-tracker-item.completed::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: radial-gradient(circle at 30% 30%, #FFAD05 2px, transparent 2px),
+                  radial-gradient(circle at 70% 20%, #C7F0BD 1px, transparent 1px),
+                  radial-gradient(circle at 20% 70%, #6E4695 1.5px, transparent 1.5px),
+                  radial-gradient(circle at 80% 80%, #FF6B6B 1px, transparent 1px),
+                  radial-gradient(circle at 60% 60%, #4ECDC4 1.5px, transparent 1.5px);
+      background-size: 40px 40px, 30px 30px, 35px 35px, 25px 25px, 30px 30px;
+      animation: small-confetti-float 3s ease-in-out infinite;
+      opacity: 0;
+    }
+
+    #shopify-section-{{ section.id }} .step-tracker-item.completed:hover::after {
+      opacity: 0.6;
+    }
+
+    @keyframes small-confetti-float {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+        opacity: 0;
+      }
+      50% {
+        transform: translateY(-3px) rotate(5deg);
+        opacity: 0.4;
+      }
+    }
+  }
+
+  #shopify-section-{{ section.id }} .step-text {
+    color: #5c469c;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  #shopify-section-{{ section.id }} .step-tracker-item.completed .step-text {
+    text-decoration: line-through;
+    opacity: 0.8;
+  }
+
+  /* Video/Image display area for step 1 */
+  #shopify-section-{{ section.id }} .step-media-container {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(110, 70, 149, 0.05);
+    border-radius: 12px;
+    border: 2px dashed #6E4695;
+  }
+
+  #shopify-section-{{ section.id }} .step-media-container video, #shopify-section-{{ section.id }} .step-media-container img {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  #shopify-section-{{ section.id }} .step-media-container video {
+    width: 100%;
+    height: auto;
+  }
+
+  #shopify-section-{{ section.id }} .step-media-placeholder {
+    color: #6E4695;
+    font-style: italic;
+    padding: 40px 20px;
+  }
+
+  /* Mobile responsive styles */
+  @media only screen and (max-width: 991px) {
+    #shopify-section-{{ section.id }} .custom-builder-container {
+      display: block;
+    }
+
+    #shopify-section-{{ section.id }} .step-tracker-sidebar {
+      position: relative;
+      flex: none;
+      width: 90%;
+      margin: 0 auto;
+      margin-bottom: 20px;
+      top: auto;
+      padding-top: 0 !important;
+    }
+
+    #shopify-section-{{ section.id }} .step-tracker {
+      position: relative;
+      padding: 2px;
+    }
+
+    #shopify-section-{{ section.id }} .step-tracker-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      justify-content: center;
+      padding: 2px 0;
+    }
+
+    #shopify-section-{{ section.id }} .step-tracker-item {
+      margin-bottom: 0;
+      padding: 6px;
+      flex: 0 0 auto;
+    }
+
+    /* Hide step text in mobile except for current step */
+    #shopify-section-{{ section.id }} .step-tracker-item .step-text {
+      display: none;
+    }
+
+    #shopify-section-{{ section.id }} .step-tracker-item.active .step-text {
+      display: block;
+    }
+
+    #shopify-section-{{ section.id }} .step-icon {
+      width: 20px;
+      height: 20px;
+      font-size: 10px;
+    }
+
+    #shopify-section-{{ section.id }} .step-text {
+      font-size: 12px;
+    }
+
+    #shopify-section-{{ section.id }} .step-media-container {
+      margin-bottom: 20px;
+      padding: 15px;
+    }
+
+    #shopify-section-{{ section.id }} .step-media-container video, #shopify-section-{{ section.id }} .step-media-container img {
+      max-height: 200px;
+    }
+    #shopify-section-{{ section.id }} .explosion_steps_container{
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+  }
+
+  /* Success Modal Styles */
+  #shopify-section-{{ section.id }} .bland-selv-slik__success-modal {
+    background-color: white;
+    padding: 0px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  #shopify-section-{{ section.id }} .success-modal-overlay {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #shopify-section-{{ section.id }} .bland-selv-slik__success-modal__inner {
+    text-align: center;
+    padding: 0px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* Hide custom builder container when success modal is visible */
+  .is--visible .custom-builder-container {
+    display: none !important;
+  }
+
+  /* Hide bottom controls when success modal is visible */
+  .is--visible .bottom-controls-wrapper {
+    display: none !important;
+  }
+  .bland-selv-slik__success-modal.isVisible {
+    display: block !important;
+}
+.bland-selv-slik__success-modal.isVisible {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 999;
+}
+  /* Alternative approach - hide elements when body has success class */
+  body.success-modal-active .custom-builder-container,
+  body.success-modal-active .bottom-controls-wrapper {
+    display: none !important;
+  }
+
+  #shopify-section-{{ section.id }} .success-modal-title {
+    font-size: 48px;
+    font-weight: 700;
+    color: #333;
+    margin: 0 0 16px 0;
+  }
+
+  #shopify-section-{{ section.id }} .success-modal-subtitle {
+    font-size: 18px;
+    color: #666;
+    font-weight: 400;
+    margin: 0 0 8px 0;
+  }
+
+  #shopify-section-{{ section.id }} .success-modal-question {
+    font-size: 18px;
+    color: #666;
+    font-weight: 400;
+    margin: 0 0 40px 0;
+  }
+
+  #shopify-section-{{ section.id }} .success-modal-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 30px;
+  }
+
+  #shopify-section-{{ section.id }} .success-btn-primary {
+    background-color: #F5A623 !important;
+    color: white !important;
+    padding: 16px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  #shopify-section-{{ section.id }} .success-btn-primary:hover {
+    background-color: #E09612 !important;
+    transform: translateY(-2px);
+  }
+
+  #shopify-section-{{ section.id }} .success-btn-secondary {
+    background-color: #C7F0BD !important;
+    color: #333 !important;
+    padding: 16px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  #shopify-section-{{ section.id }} .success-btn-secondary:hover {
+    background-color: #B5E6AA !important;
+    transform: translateY(-2px);
+  }
+
+  #shopify-section-{{ section.id }} .success-modal-image {
+    max-width: 300px;
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .gift-box-image {
+    width: 100%;
+    height: auto;
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  /* Show success modal when visible */
+  #shopify-section-{{ section.id }} .bland-selv-slik__success-modal.is--visible {
+    display: block !important;
+  }
+
+  /* Mobile responsive styles for success modal */
+  @media only screen and (max-width: 767px) {
+    #shopify-section-{{ section.id }} .success-modal-title {
+      font-size: 32px;
+    }
+
+    #shopify-section-{{ section.id }} .success-modal-subtitle, #shopify-section-{{ section.id }} .success-modal-question {
+      font-size: 16px;
+    }
+    #shopify-section-{{ section.id }} .success-modal-question {
+     margin: 0 0 20px 0 !important;
+   }
+
+    #shopify-section-{{ section.id }} .success-modal-buttons {
+      max-width: 280px;
+    }
+
+    #shopify-section-{{ section.id }} .success-btn-primary, #shopify-section-{{ section.id }} .success-btn-secondary {
+      font-size: 14px;
+      padding: 14px 20px;
+    }
+
+    #shopify-section-{{ section.id }} .success-modal-image {
+      max-width: 250px;
+    }
+
+    #shopify-section-{{ section.id }} .bland-selv-slik__success-modal__inner {
+      padding: 20px 0 !important;
+    }
+  }
+
+  /* Option Card Info Modal Styles */
+  #shopify-section-{{ section.id }} .option-info-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 10, 10, 0.6);
+    backdrop-filter: blur(6px);
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 9999;
+  }
+
+  #shopify-section-{{ section.id }} .option-info-modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  #shopify-section-{{ section.id }} .option-info-modal {
+    background: #fff;
+    padding: 2rem;
+    width: 90%;
+    max-width: 700px;
+    max-height: 600px;
+    border-radius: 16px;
+    transform: translateY(30px) scale(0.95);
+    opacity: 0;
+    display: none;
+    transition: all 0.35s ease;
+    position: relative;
+  }
+
+  #shopify-section-{{ section.id }} .option-info-modal-overlay.active .option-info-modal {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    display: block;
+  }
+
+  #shopify-section-{{ section.id }} .option-info-close-btn {
+    background: transparent;
+    font-size: 44px;
+    color: #000;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s;
+    padding-right: 20px;
+    transform: translate(0px, -4px);
+  }
+
+  #shopify-section-{{ section.id }} .option-info-close-btn:hover {
+    color: #000;
+  }
+
+  #shopify-section-{{ section.id }} .option-info-modal h2 {
+    margin-bottom: 10px;
+    font-size: 1.6rem;
+  }
+
+  #shopify-section-{{ section.id }} .option-info-modal p {
+    font-size: 18px;
+    line-height: 1.4;
+    font-weight: 400;
+    font-family: Amsi Pro Normal !important;
+  }
+
+  #shopify-section-{{ section.id }} .option-info-desc-header {
+    position: absolute;
+    top: 0;
+    display: flex;
+    width: 100%;
+    left: 0;
+    right: 0;
+    align-items: center;
+    justify-content: space-between;
+    background: #faf2f6;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    padding: 4px 0;
+  }
+
+  #shopify-section-{{ section.id }} .option-info-desc-header img {
+    padding-left: 28px;
+  }
+
+  #shopify-section-{{ section.id }} .option-info-desc-header span {
+    font-size: 20px;
+    font-family: var(--fontNormal);
+    font-style: normal;
+    line-height: 100%;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #shopify-section-{{ section.id }} .option-info-desc-header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  #shopify-section-{{ section.id }} .option-info-modal .the-content {
+    font-family: var(--fontNormal);
+    font-style: normal;
+    line-height: 111%;
+    padding-top: 36px;
+  }
+  .card-selected .custom-builder-container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  #shopify-section-{{ section.id }} .step6_atc{
+    display: none;
+  }
+  .msgcarselected .step6_atc{
+    display: block !important;
+  }
+  .msgcarselected .step6_pris{
+    display: none;
+  }
+  .msgcarselected .step6_button{
+    display: flex !important;
+    gap: 0px !important;
+  }
+
+  /* Alert message for disabled button clicks */
+  #shopify-section-{{ section.id }} .completion-alert {
+    position: fixed;
+    bottom: calc(100px + 20px); /* 20px above bottom-controls-wrapper */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #fcaa04;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    z-index: 10000;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    width: max-content;
+  }
+
+  #shopify-section-{{ section.id }} .completion-alert.show {
+    opacity: 1;
+  }
+  #shopify-section-{{ section.id }} #optionInfoModalOverlay .descrip ul{
+    list-style: disc;
+    padding-top: 8px;
+    margin-left: 14px;
+  }
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .option-info-modal {
+      padding: 1.5rem;
+      max-height: 400px !important;
+      width: 80% !important;
+    }
+
+    #shopify-section-{{ section.id }} .option-info-modal-overlay.active .option-info-modal {
+      overflow: scroll;
+      text-wrap: auto;
+    }
+  }
+
+  /* Intro Popup Styles */
+  #shopify-section-{{ section.id }} .explosion-intro-popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+  }
+
+  #shopify-section-{{ section.id }} .explosion-intro-popup-overlay.active {
+    display: flex;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  #shopify-section-{{ section.id }} .explosion-intro-popup-content {
+    background: white;
+    border-radius: 16px;
+    max-width: 900px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: slideUp 0.4s ease;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  @keyframes slideUp {
+    from {
+      transform: translateY(50px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  #shopify-section-{{ section.id }} .explosion-intro-popup-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    font-size: 32px;
+    font-weight: 300;
+    color: #333;
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    z-index: 10;
+  }
+
+  #shopify-section-{{ section.id }} .explosion-intro-popup-close:hover {
+    background: #f0f0f0;
+    transform: rotate(90deg);
+  }
+
+  #shopify-section-{{ section.id }} .explosion-intro-popup-body {
+    padding: 60px 50px 50px;
+  }
+
+  #shopify-section-{{ section.id }} .explosion-intro-title {
+    font-size: 36px;
+    font-weight: 600;
+    color: #44337a;
+    margin: 0 0 10px 0;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .explosion-intro-title p {
+    margin: 0;
+  }
+
+  #shopify-section-{{ section.id }} .explosion-intro-title strong, #shopify-section-{{ section.id }} .explosion-intro-title b {
+    color: #ff9500;
+    font-weight: 600;
+  }
+
+  #shopify-section-{{ section.id }} .explosion-intro-highlight {
+    color: #ff9500;
+  }
+
+  #shopify-section-{{ section.id }} .explosion-intro-content-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  #shopify-section-{{ section.id }} .explosion-intro-features {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    text-align: left;
+  }
+
+  #shopify-section-{{ section.id }} .explosion-intro-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  #shopify-section-{{ section.id }} .explosion-intro-checkmark {
+    color: #ff9500;
+    font-weight: bold;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  #shopify-section-{{ section.id }} .explosion-intro-feature-text {
+    flex: 1;
+  }
+
+  #shopify-section-{{ section.id }} .explosion-intro-feature-text p {
+    margin: 0;
+  }
+
+  #shopify-section-{{ section.id }} .explosion-intro-feature-text strong, #shopify-section-{{ section.id }} .explosion-intro-feature-text b {
+    color: #ff9500;
+    font-weight: bold;
+  }
+
+  #shopify-section-{{ section.id }} .explosion-intro-image-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #shopify-section-{{ section.id }} .explosion-intro-image {
+    max-width: 60%;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+
+  #shopify-section-{{ section.id }} .explosion-intro-button-wrapper {
+    margin-top: 40px;
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .explosion-intro-button {
+    background-color: #E5AB3B;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 16px 48px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    text-transform: uppercase;
+    display: inline-block;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+  }
+
+  #shopify-section-{{ section.id }} .explosion-intro-button:hover {
+    background-color: #d49a2a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(229, 171, 59, 0.4);
+  }
+
+  /* Mobile Responsive Styles for Intro Popup */
+  @media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} .explosion-intro-popup-content {
+      max-width: 95%;
+      width: 95%;
+      border-radius: 12px;
+    }
+
+    #shopify-section-{{ section.id }} .explosion-intro-popup-close {
+      top: 12px;
+      right: 12px;
+      font-size: 28px;
+      width: 32px;
+      height: 32px;
+    }
+
+    #shopify-section-{{ section.id }} .explosion-intro-popup-body {
+      padding: 50px 24px 30px;
+    }
+
+    #shopify-section-{{ section.id }} .explosion-intro-title {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    #shopify-section-{{ section.id }} .explosion-intro-content-wrapper {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    #shopify-section-{{ section.id }} .explosion-intro-features {
+      gap: 0;
+    }
+
+    #shopify-section-{{ section.id }} .explosion-intro-feature {
+      font-size: 14px;
+      gap: 10px;
+    }
+
+    #shopify-section-{{ section.id }} .explosion-intro-checkmark {
+      font-size: 18px;
+    }
+
+    #shopify-section-{{ section.id }} .explosion-intro-image {
+      max-width: 200px;
+    }
+  }
+
+  @media only screen and (max-width: 480px) {
+    #shopify-section-{{ section.id }} .explosion-intro-title {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    #shopify-section-{{ section.id }} .explosion-intro-popup-body {
+      padding: 45px 20px 25px;
+    }
+
+    #shopify-section-{{ section.id }} .explosion-intro-content-wrapper {
+      gap: 24px;
+    }
+
+    #shopify-section-{{ section.id }} .explosion-intro-feature {
+      font-size: 13px;
+    }
+
+    #shopify-section-{{ section.id }} .explosion-intro-image {
+      max-width: 180px;
+    }
+  }
+
+</style>
+{% assign selected_product = section.settings.custom_product %}
+{% assign product_obj = all_products[selected_product] %}
+
+{% if product_obj != blank %}
+  
+  <div class="page-container explosion_steps_container">
+
+    <!-- Intro Popup Modal -->
+    <div id="explosion-intro-popup" class="explosion-intro-popup-overlay">
+      <div class="explosion-intro-popup-content">
+        <button class="explosion-intro-popup-close" aria-label="Close">&times;</button>
+
+        <div class="explosion-intro-popup-body">
+          <div class="explosion-intro-title">
+            {{ section.settings.intro_popup_title }}
+          </div>
+
+          <div class="explosion-intro-content-wrapper">
+            <div class="explosion-intro-features">
+              <div class="explosion-intro-feature">
+                <span class="explosion-intro-checkmark">✓</span>
+                <div class="explosion-intro-feature-text">{{ section.settings.intro_popup_feature1 }}</div>
+              </div>
+              <div class="explosion-intro-feature">
+                <span class="explosion-intro-checkmark">✓</span>
+                <div class="explosion-intro-feature-text">{{ section.settings.intro_popup_feature2 }}</div>
+              </div>
+              <div class="explosion-intro-feature">
+                <span class="explosion-intro-checkmark">✓</span>
+                <div class="explosion-intro-feature-text">{{ section.settings.intro_popup_feature3 }}</div>
+              </div>
+              <div class="explosion-intro-feature">
+                <span class="explosion-intro-checkmark">✓</span>
+                <div class="explosion-intro-feature-text">{{ section.settings.intro_popup_feature4 }}</div>
+              </div>
+            </div>
+
+            <div class="explosion-intro-image-wrapper">
+              {% if section.settings.intro_popup_image %}
+                <img src="{{ section.settings.intro_popup_image | image_url }}" alt="Explosion Box" class="explosion-intro-image">
+              {% else %}
+                <img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/explosion.png?v=1759301588" alt="Explosion Box" class="explosion-intro-image">
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="explosion-intro-button-wrapper">
+            {% if section.settings.intro_popup_button_link != blank %}
+              <a href="{{ section.settings.intro_popup_button_link }}" class="explosion-intro-button">
+                {{ section.settings.intro_popup_button_text | default: "START YOUR BOX" }}
+              </a>
+            {% else %}
+              <button class="explosion-intro-button" id="explosion-intro-start-btn">
+                {{ section.settings.intro_popup_button_text | default: "START YOUR BOX" }}
+              </button>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="custom-builder">
+      <div class="custom-builder-container">
+        <div class="step-tracker-sidebar">
+          <!-- Move step-tracker here for desktop -->
+          <div class="step-tracker" id="step-tracker">
+            <div class="step-tracker-items">
+              <div class="step-tracker-item active" data-step="1">
+                <div class="step-icon active">1</div>
+                <div class="step-text">Yderste boks</div>
+              </div>
+              <div class="step-tracker-item" data-step="2">
+                <div class="step-icon pending">2</div>
+                <div class="step-text">Inderste boks</div>
+              </div>
+              <div class="step-tracker-item" data-step="3">
+                <div class="step-icon pending">3</div>
+                <div class="step-text">Slik i centrum</div>
+              </div>
+              <div class="step-tracker-item" data-step="4">
+                <div class="step-icon pending">4</div>
+                <div class="step-text">Sommerfugle</div>
+              </div>
+              <div class="step-tracker-item" data-step="5">
+                <div class="step-icon pending">5</div>
+                <div class="step-text">Lav et kort</div>
+              </div>
+              <div class="step-tracker-item" data-step="6">
+                <div class="step-icon pending">6</div>
+                <div class="step-text">Skriv en besked</div>
+              </div>
+            </div>
+          </div>
+
+
+
+        </div>
+
+        <div class="steps-content">
+
+      <!-- Step 1 -->
+      <div class="step step-1">
+        {% assign min_price = product_obj.variants.first.price %}
+        {% for variant in product_obj.variants %}
+          {% if variant.price < min_price %}
+            {% assign min_price = variant.price %}
+          {% endif %}
+        {% endfor %}
+
+        <div class="step-title-wrapper">
+          <h2 class="step-title">{{ section.settings.step1_title | default: 'Vælg slik til yderste boks' }}<span class="step-title-tick">✓</span></h2>
+          <span class="step-title-arrow"><img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/down-arrow.png?v=1761618145" alt="arrow"></span>
+        </div>
+
+        <div class="options" data-step="1">
+          {% assign index = 0 %}
+          {% for opt1_value in product_obj.options_by_name['The outer layer'].values %}
+            {% assign variant_to_display = null %}
+            {% for variant in product_obj.variants %}
+              {% if variant.option1 == opt1_value %}
+                {% assign variant_to_display = variant %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+      
+            {% if variant_to_display %}
+              {% assign index = index | plus: 1 %}
+              {% assign image_setting_id = 'opt1_image_' | append: index %}
+              {% assign display_image_setting_id = 'opt1_image_' | append: index | append: '_display' %}
+              {% assign usp_setting_id = 'opt1_usp_' | append: index %}
+              {% assign price_label_id = 'opt1_price_label_' | append: index %}
+              {% assign custom_image = section.settings[image_setting_id] %}
+              {% assign custom_display_image = section.settings[display_image_setting_id] %}
+              {% assign custom_usp = section.settings[usp_setting_id] %}
+              {% assign custom_price = section.settings[price_label_id] %}
+      
+              <div class="option-card" data-display-image="{{ custom_display_image | img_url: '400x' }}" onclick="selectOption(1, '{{ opt1_value }}')">
+                <h4>{{ opt1_value }}</h4>
+                <div class="option-card_wrapper"> 
+                  <button class="option-card-info-btn" onclick="event.stopPropagation(); openOptionInfoModal(1, {{ index }}, '{{ opt1_value }}', '{{ custom_image | default: variant_to_display.featured_image.src | default: product_obj.featured_image | img_url: '400x' }}')">
+                    <img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/Ikon-information.svg?v=1746779225" alt="Information">
+                  </button>
+                  <div class="option-card_image">
+                    <img src="{{ custom_image | default: variant_to_display.featured_image.src | default: product_obj.featured_image | img_url: '400x' }}" alt="{{ opt1_value }}">
+                  </div>  
+        
+                  <div class="usp">
+                    {{ custom_usp }}
+                  </div>
+        
+                  <div class="price-label">
+                    {{ custom_price }}
+                  </div>
+                </div>
+              </div>  
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step step-2" style="display: none;">
+        <div class="step-title-wrapper">
+          <h2 class="step-title">{{ section.settings.step2_title | default: 'Vælg slik til inderste boks' }}<span class="step-title-tick">✓</span></h2>
+          <span class="step-title-arrow"><img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/down-arrow.png?v=1761618145" alt="arrow"></span>
+        </div>
+
+        <div class="options" data-step="2">
+          {% assign index2 = 0 %}
+          {% for opt2_value in product_obj.options_by_name['The inner layer'].values %}
+            {% assign matching_variant = null %}
+            {% for variant in product_obj.variants %}
+              {% if variant.option2 == opt2_value %}
+                {% assign matching_variant = variant %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+
+            {% if matching_variant %}
+              {% assign index2 = index2 | plus: 1 %}
+              
+              <!-- Create dynamic image settings based on step 1 selection -->
+              {% assign image_setting_1 = 'opt2_image_' | append: index2 | append: '_1' %}
+              {% assign image_setting_2 = 'opt2_image_' | append: index2 | append: '_2' %}
+              {% assign image_setting_3 = 'opt2_image_' | append: index2 | append: '_3' %}
+              {% assign image_setting_4 = 'opt2_image_' | append: index2 | append: '_4' %}
+              
+              {% assign display_image_setting_id = 'opt2_image_' | append: index2 | append: '_display' %}
+              {% assign usp_setting_id = 'opt2_usp_' | append: index2 %}
+              {% assign price_label_id = 'opt2_price_label_' | append: index2 %}
+              
+              {% assign custom_display_image = section.settings[display_image_setting_id] %}
+              {% assign custom_usp = section.settings[usp_setting_id] %}
+              {% assign custom_price = section.settings[price_label_id] %}
+
+              <div class="option-card" 
+                   data-display-image="{{ custom_display_image | img_url: '400x' }}" 
+                   data-step1-image-1="{{ section.settings[image_setting_1] | img_url: '400x' }}"
+                   data-step1-image-2="{{ section.settings[image_setting_2] | img_url: '400x' }}"
+                   data-step1-image-3="{{ section.settings[image_setting_3] | img_url: '400x' }}"
+                   data-step1-image-4="{{ section.settings[image_setting_4] | img_url: '400x' }}"
+                   onclick="selectOption(2, '{{ opt2_value }}')">
+                <h4>{{ opt2_value }}</h4>
+                <div class="option-card_wrapper"> 
+                  <button class="option-card-info-btn" onclick="event.stopPropagation(); openOptionInfoModal(2, {{ index2 }}, '{{ opt2_value }}', '{{ section.settings[image_setting_1] | default: matching_variant.featured_image.src | default: product_obj.featured_image | img_url: '400x' }}')">
+                    <img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/Ikon-information.svg?v=1746779225" alt="Information">
+                  </button>
+                  <div class="option-card_image">
+                    <!-- Default image, will be updated by JavaScript -->
+                    <img src="{{ section.settings[image_setting_1] | default: matching_variant.featured_image.src | default: product_obj.featured_image | img_url: '400x' }}" alt="{{ opt2_value }}">
+                  </div>  
+
+                  <div class="usp">
+                    {{ custom_usp }}
+                  </div>
+
+                  <div class="price-label">
+                    {{ custom_price }}
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step step-3" style="display: none;">
+        <div class="step-title-wrapper">
+          <h2 class="step-title">{{ section.settings.step3_title | default: 'Vælg slik i centrum' }}<span class="step-title-tick">✓</span></h2>
+          <span class="step-title-arrow"><img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/down-arrow.png?v=1761618145" alt="arrow"></span>
+        </div>
+
+        <div class="options" data-step="3">
+          {% assign index3 = 0 %}
+          {% for opt3_value in product_obj.options_by_name['The center candy'].values %}
+            {% assign matching_variant = null %}
+            {% for variant in product_obj.variants %}
+              {% if variant.option3 == opt3_value %}
+                {% assign matching_variant = variant %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+
+            {% if matching_variant %}
+              {% assign index3 = index3 | plus: 1 %}
+              {% assign image_setting_id = 'opt3_image_' | append: index3 %}
+              {% assign usp_setting_id = 'opt3_usp_' | append: index3 %}
+              {% assign price_label_id = 'opt3_price_label_' | append: index3 %}
+              {% assign custom_image = section.settings[image_setting_id] %}
+              {% assign custom_usp = section.settings[usp_setting_id] %}
+              {% assign custom_price = section.settings[price_label_id] %}
+
+              <div class="option-card" data-display-image="" onclick="selectOption(3, '{{ opt3_value }}')">
+                <h4>{{ opt3_value }}</h4>
+                <div class="option-card_wrapper"> 
+                  <button class="option-card-info-btn" onclick="event.stopPropagation(); openOptionInfoModal(3, {{ index3 }}, '{{ opt3_value }}', '{{ custom_image | default: matching_variant.featured_image.src | default: product_obj.featured_image | img_url: '400x' }}')">
+                    <img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/Ikon-information.svg?v=1746779225" alt="Information">
+                  </button>
+                  <div class="option-card_image">
+                    <img src="{{ custom_image | default: matching_variant.featured_image.src | default: product_obj.featured_image | img_url: '400x' }}" alt="{{ opt3_value }}">
+                  </div>  
+
+                  <div class="usp">
+                    {{ custom_usp }}
+                  </div>
+
+                  <div class="price-label">
+                    {{ custom_price }}
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step step-4" style="display: none;">
+        <div class="step-title-wrapper">
+          <h2 class="step-title">{{ section.settings.step4_title | default: 'Vil du have sommerfugle?' }}<span class="step-title-tick">✓</span></h2>
+          <span class="step-title-arrow"><img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/down-arrow.png?v=1761618145" alt="arrow"></span>
+        </div>
+
+        <div class="options options_card" data-step="4">
+          <!-- No Butterflies -->
+          <div class="option-card no_butterflies" onclick="selectButterflies(false)">
+            <h4>{{ section.settings.step4_no_butterflies_title | default: "No Butterflies" }}</h4>
+            <div class="option-card_wrapper">
+              <div class="option-card_image">
+                <img src="{{ section.settings.step4_no_butterflies_image | default: 'https://cdn.shopify.com/s/files/1/0686/3811/4030/files/Group_1516_2.png?v=1755498884' | img_url: '400x' }}" alt="{{ section.settings.step4_no_butterflies_title | default: 'No Butterflies' }}">
+              </div>
+              {% if section.settings.step4_no_butterflies_usp != blank %}
+                <div class="usp">
+                  {{ section.settings.step4_no_butterflies_usp }}
+                </div>
+              {% endif %}
+              <div class="price-label">{{ section.settings.step4_no_butterflies_price | default: "Free" }}</div>
+            </div>
+          </div>
+
+          <!-- With Butterflies -->
+          <div class="option-card" onclick="selectButterflies(true)">
+            <h4>{{ section.settings.step4_with_butterflies_title | default: "With Butterflies" }}</h4>
+            <div class="option-card_wrapper">
+              <div class="option-card_image">
+                <img src="{{ section.settings.step4_with_butterflies_image | default: 'https://cdn.shopify.com/s/files/1/0686/3811/4030/files/Group_1517_2.png?v=1755498884' | img_url: '400x' }}" alt="{{ section.settings.step4_with_butterflies_title | default: 'With Butterflies' }}">
+              </div>
+              {% if section.settings.step4_with_butterflies_usp != blank %}
+                <div class="usp">
+                  {{ section.settings.step4_with_butterflies_usp }}
+                </div>
+              {% else %}
+                <div class="usp">
+                    <p>3 butterflies fly out</p>
+                    <p>Fun gift open effect</p>
+                    <p>Record reaction</p>
+                    <p>Be careful with older people</p>
+                </div>
+              {% endif %}
+              <div class="price-label">{{ section.settings.step4_with_butterflies_price | default: "+20 DKK" }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="step step-5" style="display: none;">
+        <div class="step-title-wrapper">
+          <h2 class="step-title">{{ section.settings.step5_title | default: 'Lav et kort' }}<span class="step-title-tick">✓</span></h2>
+          <span class="step-title-arrow"><img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/down-arrow.png?v=1761618145" alt="arrow"></span>
+        </div>
+        {% render 'explosion_giftCards-v2' %}
+      </div>
+
+      <!-- Step 6 -->
+      <div class="step step-6" style="display: none;">
+        <h2 class="step-title">{{ section.settings.step6_title | default: 'Skriv en besked' }}</h2>
+        {% render 'explosion_message_card' %}
+    
+      </div>
+
+     <div class="bottom-controls-wrapper">
+       <!-- Progress Bar and Bottom Controls -->
+        <div class="progress-container">
+          <div class="progress-text">Trin <span id="current-step">1</span> af 6</div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="bottom-controls">
+          <button class="back-button" id="back-button" onclick="goBack()">
+            <img src="https://cdn.shopify.com/s/files/1/0686/3811/4030/files/Union.png?v=1752638384" class="backIcon">
+          </button>
+          <div class="price-display">
+            <button onclick="addallsteps(productData)" class="step6_button"><span class="step6_atc">Læg i kurv - </span><span class="step6_pris">Pris: </span><span class="tprice">{{ min_price | money_without_trailing_zeros }}</span></button><span class="step6_pricetext">Pris:</span> <span class="tprice tprice_hide">{{ min_price | money_without_trailing_zeros }}</span>
+          </div>
+        </div>
+        </div> <!-- End steps-content -->
+      </div> <!-- End custom-builder-container -->
+      </div>  
+
+      <!-- Completion Alert -->
+      <div class="completion-alert" id="completion-alert">{{ section.settings.completion_alert_message | default: 'Please complete the steps' }}</div>
+
+      <!-- Success Modal -->
+      <div class="bland-selv-slik__success-modal" data-success-modal="" style="display: none;">
+        <div id="success-modal" class="success-modal-overlay">
+          <div class="bland-selv-slik__success-modal__inner">
+            <h2 class="success-modal-title">{{ section.settings.success_modal_title | default: 'Hurrah 🎉' }}</h2>
+            <p class="success-modal-subtitle">{{ section.settings.success_modal_subtitle | default: 'This product is now in the basket.' }}</p>
+            <p class="success-modal-question">{{ section.settings.success_modal_question | default: 'What do you want now??' }}</p>
+            
+            <div class="success-modal-buttons">
+              <a href="/cart" class="btn bg-purple btn-full-width mx-0 type-style-button-text success-btn-primary" id="go-to-cart">{{ section.settings.success_modal_cart_button | default: 'GÅ TIL KURV' }}</a>
+              <button class="btn success-btn-secondary" id="create-another-box" style="display: none;">{{ section.settings.success_modal_create_another_button | default: 'Create another box' }}</button>
+              <a href="/" class="btn success-btn-secondary">{{ section.settings.success_modal_continue_shopping | default: 'CONTINUE SHOPPING' }}</a>
+            </div>
+            
+            <div class="success-modal-image">
+              <img src="https://cdn.shopify.com/s/files/1/0686/3811/4030/files/ChatGPT_Image_28._mar._2025_19.57.56.png?v=1757385920" alt="Gift box" class="gift-box-image">
+            </div>
+          </div>
+        </div>
+      </div>  
+
+      <!-- Option Info Modal -->
+      <div id="optionInfoModalOverlay" class="option-info-modal-overlay" role="dialog" aria-modal="true">
+        <div class="option-info-modal" tabindex="-1">
+          <div class="option-info-desc-header">
+            <div class="option-info-desc-header-left">
+              <img id="optionInfoModalImage" src="" alt="" style="width: 3rem; height: 3rem; object-fit: cover;">
+              <span id="optionInfoModalTitle" class="max-w-[80%] text-purple font-bold"></span>
+            </div>  
+            <button class="option-info-close-btn" id="closeOptionInfoModal" aria-label="Close modal">&times;</button>
+          </div>
+
+          <div class="the-content" id="optionInfoModalContent">
+            <!-- Content will be populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs" type="module"></script>
+  <script>
+  </script>
+  <script>
+    // Insert your JavaScript code here
+    {{ your_js_code }}
+    
+    // Load product JSON
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        window.productData = {{ product_obj | json }};
+      } catch (e) {
+        console.error("❌ Product JSON parse failed", e);
+      }
+
+      // Show intro popup on page load
+      const introPopup = document.getElementById('explosion-intro-popup');
+      const closeBtn = document.querySelector('.explosion-intro-popup-close');
+
+      // Show popup on every page load
+      if (introPopup) {
+        setTimeout(() => {
+          introPopup.classList.add('active');
+        }, 500); // Small delay for smoother appearance
+      }
+
+      // Close popup when clicking close button
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          introPopup.classList.remove('active');
+        });
+      }
+
+      // Close popup when clicking outside the content
+      if (introPopup) {
+        introPopup.addEventListener('click', (e) => {
+          if (e.target === introPopup) {
+            introPopup.classList.remove('active');
+          }
+        });
+      }
+
+      // Close popup on Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && introPopup && introPopup.classList.contains('active')) {
+          introPopup.classList.remove('active');
+        }
+      });
+
+      // Close popup when clicking start button (if no link is set)
+      const startBtn = document.getElementById('explosion-intro-start-btn');
+      if (startBtn) {
+        startBtn.addEventListener('click', () => {
+          introPopup.classList.remove('active');
+        });
+      }
+    });
+
+    // Initialize base price
+    window.basePrice = {{ min_price | divided_by: 100 }};
+
+    // Option Info Modal Functions
+    function openOptionInfoModal(step, optionIndex, optionName, optionImage) {
+      console.log(`Opening info modal for step ${step}, option ${optionIndex}: ${optionName}`);
+      
+      const modalOverlay = document.getElementById('optionInfoModalOverlay');
+      const modalImage = document.getElementById('optionInfoModalImage');
+      const modalTitle = document.getElementById('optionInfoModalTitle');
+      const modalContent = document.getElementById('optionInfoModalContent');
+      
+      // Set image and title
+      modalImage.src = optionImage;
+      modalImage.alt = optionName;
+      
+      // Get content from section settings based on step and option
+      let headerText = optionName;
+      let contentText = 'No information available.';
+      
+      // Get settings from Liquid template
+      const sectionSettings = {
+        // Layer 1 settings
+        opt1_info_header_1: {{ section.settings.opt1_info_header_1 | json }},
+        opt1_info_content_1: {{ section.settings.opt1_info_content_1 | json }},
+        opt1_info_header_2: {{ section.settings.opt1_info_header_2 | json }},
+        opt1_info_content_2: {{ section.settings.opt1_info_content_2 | json }},
+        opt1_info_header_3: {{ section.settings.opt1_info_header_3 | json }},
+        opt1_info_content_3: {{ section.settings.opt1_info_content_3 | json }},
+        opt1_info_header_4: {{ section.settings.opt1_info_header_4 | json }},
+        opt1_info_content_4: {{ section.settings.opt1_info_content_4 | json }},
+        
+        // Layer 2 settings
+        opt2_info_header_1: {{ section.settings.opt2_info_header_1 | json }},
+        opt2_info_content_1: {{ section.settings.opt2_info_content_1 | json }},
+        opt2_info_header_2: {{ section.settings.opt2_info_header_2 | json }},
+        opt2_info_content_2: {{ section.settings.opt2_info_content_2 | json }},
+        opt2_info_header_3: {{ section.settings.opt2_info_header_3 | json }},
+        opt2_info_content_3: {{ section.settings.opt2_info_content_3 | json }},
+        opt2_info_header_4: {{ section.settings.opt2_info_header_4 | json }},
+        opt2_info_content_4: {{ section.settings.opt2_info_content_4 | json }},
+        
+        // Layer 3 settings
+        opt3_info_header_1: {{ section.settings.opt3_info_header_1 | json }},
+        opt3_info_content_1: {{ section.settings.opt3_info_content_1 | json }},
+        opt3_info_header_2: {{ section.settings.opt3_info_header_2 | json }},
+        opt3_info_content_2: {{ section.settings.opt3_info_content_2 | json }},
+        opt3_info_header_3: {{ section.settings.opt3_info_header_3 | json }},
+        opt3_info_content_3: {{ section.settings.opt3_info_content_3 | json }},
+        opt3_info_header_4: {{ section.settings.opt3_info_header_4 | json }},
+        opt3_info_content_4: {{ section.settings.opt3_info_content_4 | json }}
+      };
+      
+      const headerKey = `opt${step}_info_header_${optionIndex}`;
+      const contentKey = `opt${step}_info_content_${optionIndex}`;
+      
+      if (sectionSettings[headerKey]) {
+        headerText = sectionSettings[headerKey];
+      }
+      if (sectionSettings[contentKey]) {
+        contentText = sectionSettings[contentKey];
+      }
+      
+      modalTitle.textContent = headerText;
+      modalContent.innerHTML = `<div class="descrip">${contentText}</div>`;
+      
+      // Show modal
+      modalOverlay.classList.add('active');
+      document.querySelector('.option-info-modal').focus();
+      document.documentElement.style.overflow = 'hidden';
+    }
+    
+    function closeOptionInfoModal() {
+      const modalOverlay = document.getElementById('optionInfoModalOverlay');
+      modalOverlay.classList.remove('active');
+      document.documentElement.style.overflow = '';
+    }
+    
+    // Modal event listeners
+    document.addEventListener('DOMContentLoaded', function() {
+      const modalOverlay = document.getElementById('optionInfoModalOverlay');
+      const closeBtn = document.getElementById('closeOptionInfoModal');
+      
+      if (closeBtn) {
+        closeBtn.addEventListener('click', closeOptionInfoModal);
+      }
+      
+      if (modalOverlay) {
+        modalOverlay.addEventListener('click', (e) => {
+          if (e.target === modalOverlay) {
+            closeOptionInfoModal();
+          }
+        });
+      }
+      
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeOptionInfoModal();
+        }
+      });
+    });
+  </script>
+
+{% else %}
+  <p>No product selected. Please select a product in the section settings.</p>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Explosion layers v2",
+  "settings": [
+    {
+      "type": "product",
+      "id": "custom_product",
+      "label": "Choose a product for customization"
+    },
+    {
+      "type": "header",
+      "content": "Layer 1: Option 1"
+    },
+
+    {
+      "type": "image_picker",
+      "id": "opt1_image_1",
+      "label": "Layer 1 - image 1"
+    },
+    {
+      "type": "richtext",
+      "id": "opt1_usp_1",
+      "label": "Layer 1: USPs for Option 1"
+    },
+    {
+      "type": "text",
+      "id": "opt1_price_label_1",
+      "label": "Layer 1: Price Label for Option 1"
+    },
+    {
+      "type": "text",
+      "id": "opt1_info_header_1",
+      "label": "Layer 1: Info Modal Header for Option 1"
+    },
+    {
+      "type": "richtext",
+      "id": "opt1_info_content_1",
+      "label": "Layer 1: Info Modal Content for Option 1"
+    },
+    
+    {
+      "type": "header",
+      "content": "Layer 1: Option 2"
+    },
+
+    {
+      "type": "image_picker",
+      "id": "opt1_image_2",
+      "label": "Layer 1 - image 2"
+    },
+    {
+      "type": "richtext",
+      "id": "opt1_usp_2",
+      "label": "Layer 1: USPs for Option 2"
+    },
+    {
+      "type": "text",
+      "id": "opt1_price_label_2",
+      "label": "Layer 1: Price Label for Option 2"
+    },
+    {
+      "type": "text",
+      "id": "opt1_info_header_2",
+      "label": "Layer 1: Info Modal Header for Option 2"
+    },
+    {
+      "type": "richtext",
+      "id": "opt1_info_content_2",
+      "label": "Layer 1: Info Modal Content for Option 2"
+    },
+    
+    {
+      "type": "header",
+      "content": "Layer 1: Option 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "opt1_image_3",
+      "label": "Layer 1 - image 3"
+    },
+    {
+      "type": "richtext",
+      "id": "opt1_usp_3",
+      "label": "Layer 1: USPs for Option 3"
+    },
+    {
+      "type": "text",
+      "id": "opt1_price_label_3",
+      "label": "Layer 1: Price Label for Option 3"
+    },
+    {
+      "type": "text",
+      "id": "opt1_info_header_3",
+      "label": "Layer 1: Info Modal Header for Option 3"
+    },
+    {
+      "type": "richtext",
+      "id": "opt1_info_content_3",
+      "label": "Layer 1: Info Modal Content for Option 3"
+    },
+    
+    {
+      "type": "header",
+      "content": "Layer 1: Option 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "opt1_image_4",
+      "label": "Layer 1 - image 4"
+    },
+    {
+      "type": "richtext",
+      "id": "opt1_usp_4",
+      "label": "Layer 1: USPs for Option 4"
+    },
+    {
+      "type": "text",
+      "id": "opt1_price_label_4",
+      "label": "Layer 1: Price Label for Option 4"
+    },
+    {
+      "type": "text",
+      "id": "opt1_info_header_4",
+      "label": "Layer 1: Info Modal Header for Option 4"
+    },
+    {
+      "type": "richtext",
+      "id": "opt1_info_content_4",
+      "label": "Layer 1: Info Modal Content for Option 4"
+    },
+    {
+      "type": "header",
+      "content": "Layer 2: Inner Layer Options"
+    },
+    {
+      "type": "image_picker",
+      "id": "opt2_image_1_1",
+      "label": "Layer 2 - image 1.1"
+    },
+    {
+      "type": "image_picker",
+      "id": "opt2_image_1_2",
+      "label": "Layer 2 - image 1.2"
+    },
+    {
+      "type": "image_picker",
+      "id": "opt2_image_1_3",
+      "label": "Layer 2 - image 1.3"
+    },
+    {
+      "type": "image_picker",
+      "id": "opt2_image_1_4",
+      "label": "Layer 2 - image 1.4"
+    },
+    {
+      "type": "richtext",
+      "id": "opt2_usp_1",
+      "label": "Layer 2: USPs for Option 1"
+    },
+    {
+      "type": "text",
+      "id": "opt2_price_label_1",
+      "label": "Layer 2: Price Label for Option 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "opt2_image_2_1",
+      "label": "Layer 2 - image 2.1"
+    },
+    {
+      "type": "image_picker",
+      "id": "opt2_image_2_2",
+      "label": "Layer 2 - image 2.2"
+    },
+    {
+      "type": "image_picker",
+      "id": "opt2_image_2_3",
+      "label": "Layer 2 - image 2.3"
+    },
+    {
+      "type": "image_picker",
+      "id": "opt2_image_2_4",
+      "label": "Layer 2 - image 2.4"
+    },
+    {
+      "type": "richtext",
+      "id": "opt2_usp_2",
+      "label": "Layer 2: USPs for Option 2"
+    },
+    {
+      "type": "text",
+      "id": "opt2_price_label_2",
+      "label": "Layer 2: Price Label for Option 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "opt2_image_3_1",
+      "label": "Layer 2 - image 3.1"
+    },
+    {
+      "type": "image_picker",
+      "id": "opt2_image_3_2",
+      "label": "Layer 2 - image 3.2"
+    },
+    {
+      "type": "image_picker",
+      "id": "opt2_image_3_3",
+      "label": "Layer 2 - image 3.3"
+    },
+    {
+      "type": "image_picker",
+      "id": "opt2_image_3_4",
+      "label": "Layer 2 - image 3.4"
+    },
+    {
+      "type": "richtext",
+      "id": "opt2_usp_3",
+      "label": "Layer 2: USPs for Option 3"
+    },
+    {
+      "type": "text",
+      "id": "opt2_price_label_3",
+      "label": "Layer 2: Price Label for Option 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "opt2_image_4_1",
+      "label": "Layer 2 - image 4.1"
+    },
+    {
+      "type": "image_picker",
+      "id": "opt2_image_4_2",
+      "label": "Layer 2 - image 4.2"
+    },
+    {
+      "type": "image_picker",
+      "id": "opt2_image_4_3",
+      "label": "Layer 2 - image 4.3"
+    },
+    {
+      "type": "image_picker",
+      "id": "opt2_image_4_4",
+      "label": "Layer 2 - image 4.4"
+    },
+    {
+      "type": "richtext",
+      "id": "opt2_usp_4",
+      "label": "Layer 2: USPs for Option 4"
+    },
+    {
+      "type": "text",
+      "id": "opt2_price_label_4",
+      "label": "Layer 2: Price Label for Option 4"
+    },
+    {
+      "type": "text",
+      "id": "opt2_info_header_1",
+      "label": "Layer 2: Info Modal Header for Option 1"
+    },
+    {
+      "type": "richtext",
+      "id": "opt2_info_content_1",
+      "label": "Layer 2: Info Modal Content for Option 1"
+    },
+    {
+      "type": "text",
+      "id": "opt2_info_header_2",
+      "label": "Layer 2: Info Modal Header for Option 2"
+    },
+    {
+      "type": "richtext",
+      "id": "opt2_info_content_2",
+      "label": "Layer 2: Info Modal Content for Option 2"
+    },
+    {
+      "type": "text",
+      "id": "opt2_info_header_3",
+      "label": "Layer 2: Info Modal Header for Option 3"
+    },
+    {
+      "type": "richtext",
+      "id": "opt2_info_content_3",
+      "label": "Layer 2: Info Modal Content for Option 3"
+    },
+    {
+      "type": "text",
+      "id": "opt2_info_header_4",
+      "label": "Layer 2: Info Modal Header for Option 4"
+    },
+    {
+      "type": "richtext",
+      "id": "opt2_info_content_4",
+      "label": "Layer 2: Info Modal Content for Option 4"
+    },
+  
+    {
+      "type": "header",
+      "content": "Layer 3: Center Candy Options"
+    },
+    {
+      "type": "image_picker",
+      "id": "opt3_image_1",
+      "label": "Layer 3 - image 1"
+    },
+    {
+      "type": "richtext",
+      "id": "opt3_usp_1",
+      "label": "Layer 3: USPs for Option 1"
+    },
+    {
+      "type": "text",
+      "id": "opt3_price_label_1",
+      "label": "Layer 3: Price Label for Option 1"
+    },
+    
+    {
+      "type": "image_picker",
+      "id": "opt3_image_2",
+      "label": "Layer 3 - image 2"
+    },
+    {
+      "type": "richtext",
+      "id": "opt3_usp_2",
+      "label": "Layer 3: USPs for Option 2"
+    },
+    {
+      "type": "text",
+      "id": "opt3_price_label_2",
+      "label": "Layer 3: Price Label for Option 2"
+    },
+    
+    {
+      "type": "image_picker",
+      "id": "opt3_image_3",
+      "label": "Layer 3 - image 3"
+    },
+    {
+      "type": "richtext",
+      "id": "opt3_usp_3",
+      "label": "Layer 3: USPs for Option 3"
+    },
+    {
+      "type": "text",
+      "id": "opt3_price_label_3",
+      "label": "Layer 3: Price Label for Option 3"
+    },
+    
+    {
+      "type": "image_picker",
+      "id": "opt3_image_4",
+      "label": "Layer 3 - image 4"
+    },
+    {
+      "type": "richtext",
+      "id": "opt3_usp_4",
+      "label": "Layer 3: USPs for Option 4"
+    },
+    {
+      "type": "text",
+      "id": "opt3_price_label_4",
+      "label": "Layer 3: Price Label for Option 4"
+    },
+    {
+      "type": "text",
+      "id": "opt3_info_header_1",
+      "label": "Layer 3: Info Modal Header for Option 1"
+    },
+    {
+      "type": "richtext",
+      "id": "opt3_info_content_1",
+      "label": "Layer 3: Info Modal Content for Option 1"
+    },
+    {
+      "type": "text",
+      "id": "opt3_info_header_2",
+      "label": "Layer 3: Info Modal Header for Option 2"
+    },
+    {
+      "type": "richtext",
+      "id": "opt3_info_content_2",
+      "label": "Layer 3: Info Modal Content for Option 2"
+    },
+    {
+      "type": "text",
+      "id": "opt3_info_header_3",
+      "label": "Layer 3: Info Modal Header for Option 3"
+    },
+    {
+      "type": "richtext",
+      "id": "opt3_info_content_3",
+      "label": "Layer 3: Info Modal Content for Option 3"
+    },
+    {
+      "type": "text",
+      "id": "opt3_info_header_4",
+      "label": "Layer 3: Info Modal Header for Option 4"
+    },
+    {
+      "type": "richtext",
+      "id": "opt3_info_content_4",
+      "label": "Layer 3: Info Modal Content for Option 4"
+    },
+    {
+      "type": "header",
+      "content": "Step 4: Butterflies Options"
+    },
+    {
+      "type": "text",
+      "id": "step4_no_butterflies_title",
+      "label": "No Butterflies - Title",
+      "default": "No Butterflies"
+    },
+    {
+      "type": "image_picker",
+      "id": "step4_no_butterflies_image",
+      "label": "No Butterflies - Image"
+    },
+    {
+      "type": "richtext",
+      "id": "step4_no_butterflies_usp",
+      "label": "No Butterflies - USPs"
+    },
+    {
+      "type": "text",
+      "id": "step4_no_butterflies_price",
+      "label": "No Butterflies - Price Label",
+      "default": "Free"
+    },
+    {
+      "type": "text",
+      "id": "step4_with_butterflies_title",
+      "label": "With Butterflies - Title",
+      "default": "With Butterflies"
+    },
+    {
+      "type": "image_picker",
+      "id": "step4_with_butterflies_image",
+      "label": "With Butterflies - Image"
+    },
+    {
+      "type": "richtext",
+      "id": "step4_with_butterflies_usp",
+      "label": "With Butterflies - USPs"
+    },
+    {
+      "type": "text",
+      "id": "step4_with_butterflies_price",
+      "label": "With Butterflies - Price Label",
+      "default": "+20 DKK"
+    },
+    {
+      "type": "header",
+      "content": "Step Titles"
+    },
+    {
+      "type": "text",
+      "id": "step1_title",
+      "label": "Step 1 Title",
+      "default": "Vælg slik til yderste boks"
+    },
+    {
+      "type": "text",
+      "id": "step2_title",
+      "label": "Step 2 Title",
+      "default": "Vælg slik til inderste boks"
+    },
+    {
+      "type": "text",
+      "id": "step3_title",
+      "label": "Step 3 Title",
+      "default": "Vælg slik i centrum"
+    },
+    {
+      "type": "text",
+      "id": "step4_title",
+      "label": "Step 4 Title",
+      "default": "Vil du have sommerfugle?"
+    },
+    {
+      "type": "text",
+      "id": "step5_title",
+      "label": "Step 5 Title",
+      "default": "Lav et kort"
+    },
+    {
+      "type": "text",
+      "id": "step6_title",
+      "label": "Step 6 Title",
+      "default": "Skriv en besked"
+    },
+    {
+      "type": "header",
+      "content": "Intro Popup Settings"
+    },
+    {
+      "type": "richtext",
+      "id": "intro_popup_title",
+      "label": "Intro Popup Title (Use bold for orange highlight)",
+      "default": "<p>Make someone happy with <strong>An Explosion Box</strong></p>"
+    },
+    {
+      "type": "richtext",
+      "id": "intro_popup_feature1",
+      "label": "Feature 1 (Use bold for orange highlight)",
+      "default": "<p>Pick your favourite candy in the box</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "intro_popup_feature2",
+      "label": "Feature 2 (Use bold for orange highlight)",
+      "default": "<p>Choose to include butterflies or not 🦋</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "intro_popup_feature3",
+      "label": "Feature 3 (Use bold for orange highlight)",
+      "default": "<p>Include a fun card</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "intro_popup_feature4",
+      "label": "Feature 4 (Use bold for orange highlight)",
+      "default": "<p>Send a truly unique celebration gift</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "intro_popup_image",
+      "label": "Intro Popup Image"
+    },
+    {
+      "type": "text",
+      "id": "intro_popup_button_text",
+      "label": "Button Text",
+      "default": "START YOUR BOX"
+    },
+    {
+      "type": "url",
+      "id": "intro_popup_button_link",
+      "label": "Button Link (Optional - if empty, button will just close popup)",
+      "info": "Leave empty to make button close the popup. Add a URL to make it navigate instead."
+    },
+    {
+      "type": "header",
+      "content": "Success Modal Settings"
+    },
+    {
+      "type": "text",
+      "id": "success_modal_title",
+      "label": "Success Modal Title",
+      "default": "Hurrah 🎉"
+    },
+    {
+      "type": "text",
+      "id": "success_modal_subtitle",
+      "label": "Success Modal Subtitle",
+      "default": "This product is now in the basket."
+    },
+    {
+      "type": "text",
+      "id": "success_modal_question",
+      "label": "Success Modal Question",
+      "default": "What do you want now??"
+    },
+    {
+      "type": "text",
+      "id": "success_modal_cart_button",
+      "label": "Go to Cart Button Text",
+      "default": "GÅ TIL KURV"
+    },
+    {
+      "type": "text",
+      "id": "success_modal_create_another_button",
+      "label": "Create Another Box Button Text",
+      "default": "Create another box"
+    },
+    {
+      "type": "text",
+      "id": "success_modal_continue_shopping",
+      "label": "Continue Shopping Button Text",
+      "default": "CONTINUE SHOPPING"
+    },
+    {
+      "type": "text",
+      "id": "completion_alert_message",
+      "label": "Completion Alert Message",
+      "default": "Please complete the steps"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Explosion layers v2"
+    }
+  ]
+}
+{% endschema %}
+<script>
+  // Global variables
+  let selections = {
+    option1: null,
+    option2: null,
+    option3: null,
+    option4: null
+  };
+
+  let includeButterflies = false;
+  let selectedGiftCard = null;
+  let sharedId = '';
+  let currentStepNumber = 1;
+  let step1SelectedIndex = 0; // Track which option was selected in step 1 (1, 2, 3, or 4)
+  
+  // Store layer selections with name and image URL
+  let layerSelections = {
+    Layer1: [],
+    Layer2: [],
+    Layer3: [],
+    Layer4: [{"name": "Butterfly", "image_url": "https://cdn.shopify.com/s/files/1/0686/3811/4030/files/Group_1517_2.png"}]
+  };
+
+  // Price tracking
+  window.basePrice = {{ min_price | divided_by: 100 }};
+  let totalPrice = window.basePrice || 0;
+  const priceMap = {};
+  const AddedPriceKey = "AddedPrice";
+
+  // Utility functions
+  function generateRandomSegment(length) {
+    return [...Array(length)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
+  }
+
+  function generateRandomId() {
+    return generateRandomSegment(4) + '-' + generateRandomSegment(4) + '-' + generateRandomSegment(4);
+  }
+
+  // Price management functions
+  function loadPriceMapFromStorage() {
+    const stored = localStorage.getItem(AddedPriceKey);
+    if (stored) {
+      try {
+        const parsed = JSON.parse(stored);
+        Object.assign(priceMap, parsed);
+      } catch (e) {
+        console.warn("Price map load failed", e);
+      }
+    }
+  }
+
+  function savePriceMapToStorage() {
+    localStorage.setItem(AddedPriceKey, JSON.stringify(priceMap));
+  }
+
+  function updateTotalPrice() {
+    let sum = window.basePrice || 0;
+    Object.values(priceMap).forEach(val => {
+      if (!isNaN(val)) sum += val;
+    });
+
+    totalPrice = sum;
+
+    document.querySelectorAll('.tprice').forEach(el => {
+      el.textContent = sum.toFixed(2);
+    });
+
+    savePriceMapToStorage();
+    console.log("💰 Updated total price:", sum, "Price map:", priceMap);
+  }
+
+  // Progress bar functions
+  function updateProgressBar() {
+    const progressText = document.getElementById("current-step");
+    const progressFill = document.getElementById("progress-fill");
+    const backButton = document.getElementById("back-button");
+    
+    if (progressText) {
+      progressText.textContent = currentStepNumber;
+    }
+    
+    if (progressFill) {
+      const progressPercentage = (currentStepNumber / 6) * 100;
+      progressFill.style.width = progressPercentage + "%";
+    }
+    
+    if (backButton) {
+      if (currentStepNumber > 1) {
+        backButton.classList.add("visible");
+      } else {
+        backButton.classList.remove("visible");
+      }
+    }
+  }
+
+  // Navigation functions
+  function goToStep(currentStep) {
+    const current = document.querySelector('.step-' + currentStep);
+    const next = document.querySelector('.step-' + (currentStep + 1));
+    const isMobile = window.innerWidth <= 767;
+
+    if (current && next) {
+      // Only hide/show steps on desktop, not on mobile
+      if (!isMobile) {
+        current.style.display = 'none';
+        next.style.display = 'block';
+      }
+
+      currentStepNumber = currentStep + 1;
+      updateProgressBar();
+      updateStepTracker();
+
+      // If navigating to step 2 and we have a step 1 selection, update the images
+      if (currentStep + 1 === 2 && step1SelectedIndex > 0) {
+        setTimeout(() => {
+          updateStep2Images();
+        }, 50);
+      }
+    }
+  }
+
+  // Step tracker update function
+  function updateStepTracker() {
+    const trackerItems = document.querySelectorAll('.step-tracker-item');
+
+    trackerItems.forEach((item, index) => {
+      const stepNumber = index + 1;
+      const icon = item.querySelector('.step-icon');
+
+      // Check if this step has been completed by checking for tick mark
+      const stepTick = document.querySelector(`.step-${stepNumber} .step-title-tick`);
+      const isStepCompleted = stepTick && stepTick.classList.contains('show');
+
+      // Remove all status classes
+      item.classList.remove('active', 'completed');
+      icon.classList.remove('active', 'completed', 'pending');
+
+      if (isStepCompleted) {
+        // Completed steps (based on tick mark, not currentStepNumber)
+        item.classList.add('completed');
+        icon.classList.add('completed');
+        icon.textContent = '';
+      } else if (stepNumber === currentStepNumber) {
+        // Current step
+        item.classList.add('active');
+        icon.classList.add('active');
+        icon.textContent = stepNumber;
+      } else {
+        // Pending steps
+        icon.classList.add('pending');
+        icon.textContent = stepNumber;
+      }
+    });
+  }
+
+  // Validation failure handler - scroll to incomplete step and blink
+  function showStepValidationError(incompleteStepNumber) {
+    // Scroll to top smoothly
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Find the incomplete step's title
+    const incompleteStepTitle = document.querySelector(`.step-${incompleteStepNumber} .step-title`);
+
+    if (incompleteStepTitle) {
+      // Add blink animation class
+      incompleteStepTitle.classList.add('error-blink');
+
+      // Remove the class after animation completes (2 seconds = 4 blinks at 0.5s each)
+      setTimeout(() => {
+        incompleteStepTitle.classList.remove('error-blink');
+      }, 2000);
+    }
+  }
+
+
+  function goBack() {
+    if (currentStepNumber <= 1) return;
+
+    const currentStep = currentStepNumber;
+    const targetStep = currentStepNumber - 1;
+    const isMobile = window.innerWidth <= 767;
+
+    console.log(`🔙 Going back from step ${currentStep} to step ${targetStep}`);
+
+    // Only hide/show steps on desktop, not on mobile
+    if (!isMobile) {
+      document.querySelector(".step-" + currentStep).style.display = "none";
+      document.querySelector(".step-" + targetStep).style.display = "block";
+    }
+    
+    // Remove the price/selection from the step we're backing away from
+    switch(currentStep) {
+      case 2: // Going back from step 2 to step 1
+        delete priceMap["step1"];
+        selections.option1 = null;
+        step1SelectedIndex = 0; // Reset step 1 selection index
+        layerSelections.Layer1 = []; // Clear Layer1 selection
+        console.log("🗑️ Removed step1 price and selection");
+        break;
+        
+      case 3: // Going back from step 3 to step 2  
+        delete priceMap["step2"];
+        selections.option2 = null;
+        layerSelections.Layer2 = []; // Clear Layer2 selection
+        console.log("🗑️ Removed step2 price and selection");
+        break;
+        
+      case 4: // Going back from step 4 to step 3
+        delete priceMap["step3"];
+        selections.option3 = null;
+        layerSelections.Layer3 = []; // Clear Layer3 selection
+        console.log("🗑️ Removed step3 price and selection");
+        break;
+        
+      case 5: // Going back from step 5 (butterflies) to step 4
+        delete priceMap["butterfly"];
+        includeButterflies = false;
+        console.log("🗑️ Removed butterfly price and selection");
+        break;
+        
+      case 6: // Going back from step 6 (message) to step 5 (gift card)
+        delete priceMap["giftcard"];
+        selectedGiftCard = null;
+        
+        // Hide step6 specific elements and show step5 elements
+        $(".step6_button").hide();
+        $(".step6_pricetext").show();
+        $(".tprice_hide").show();
+        
+        // Remove card-selected class from body tag
+        document.body.classList.remove("card-selected");
+        
+        // Clear the Quill editor content
+        const quillEditor = document.querySelector(".ql-editor");
+        if (quillEditor) {
+          quillEditor.innerHTML = "<p><br></p>";
+        }
+        
+        console.log("🗑️ Removed gift card price and cleared message, removed card-selected class");
+        break;
+    }
+    
+    // Update current step number
+    currentStepNumber = targetStep;
+
+    // Re-open the accordion and hide tick for the target step
+    const targetOptionsDiv = document.querySelector(`.step-${targetStep} .options`);
+    const targetTickElement = document.querySelector(`.step-${targetStep} .step-title-tick`);
+    const targetArrowElement = document.querySelector(`.step-${targetStep} .step-title-arrow`);
+
+    if (targetOptionsDiv && targetTickElement) {
+      targetOptionsDiv.classList.remove('collapsed');
+      targetTickElement.classList.remove('show');
+    }
+
+    if (targetArrowElement) {
+      targetArrowElement.classList.remove('collapsed');
+    }
+
+    updateTotalPrice();
+    updateProgressBar();
+    updateStepTracker();
+
+    console.log(`✅ Successfully moved back to step ${targetStep}, current priceMap:`, priceMap);
+  }
+
+  // Function to update Step 2 images based on Step 1 selection
+  function updateStep2Images() {
+    const step2Cards = document.querySelectorAll('.step-2 .option-card');
+    
+    step2Cards.forEach(card => {
+      const img = card.querySelector('.option-card_image img');
+      const dataAttr = `data-step1-image-${step1SelectedIndex}`;
+      const newImageSrc = card.getAttribute(dataAttr);
+      
+      if (img && newImageSrc && newImageSrc !== 'https://') {
+        img.src = newImageSrc;
+        console.log(`🖼️ Updated step 2 image for step 1 option ${step1SelectedIndex}:`, newImageSrc);
+      }
+    });
+  }
+
+  // Selection functions with dynamic media update
+  function selectOption(step, value) {
+    // Validate that previous steps are completed
+    for (let i = 1; i < step; i++) {
+      const previousStepTick = document.querySelector(`.step-${i} .step-title-tick`);
+      if (!previousStepTick || !previousStepTick.classList.contains('show')) {
+        showStepValidationError(i);
+        return;
+      }
+    }
+
+    selections[`option${step}`] = value;
+
+    const cards = document.querySelectorAll(`.step-${step} .option-card`);
+    let foundPrice = 0;
+    let displayImage = '';
+
+    // Remove selected class from all cards in this step
+    cards.forEach(card => card.classList.remove('selected'));
+
+    cards.forEach((card, index) => {
+      const title = card.querySelector("h4")?.textContent.trim();
+      if (title === value) {
+        // Add selected class to the chosen card
+        card.classList.add('selected');
+        // For step 1, track which option was selected
+        if (step === 1) {
+          step1SelectedIndex = index + 1;
+          console.log(`📌 Step 1 option ${step1SelectedIndex} selected: ${value}`);
+        }
+        
+        // Get display image from data attribute
+        displayImage = card.getAttribute('data-display-image') || '';
+        
+        // Get the actual image src being displayed
+        const imgElement = card.querySelector('.option-card_image img');
+        let imageUrl = '';
+        if (imgElement) {
+          imageUrl = imgElement.src;
+        }
+        
+        // Store layer information
+        const layerKey = `Layer${step}`;
+        if (layerSelections[layerKey]) {
+          // Clear previous selection for this layer
+          layerSelections[layerKey] = [];
+          // Add new selection
+          layerSelections[layerKey].push({
+            name: value,
+            image_url: imageUrl
+          });
+          
+          console.log(`🎯 Stored ${layerKey} selection:`, layerSelections[layerKey]);
+        }
+        
+        const priceLabel = card.querySelector(".price-label");
+        if (priceLabel) {
+          const priceText = priceLabel.textContent.replace(/[^\d.,]/g, '').replace(',', '.');
+          const numericPrice = parseFloat(priceText);
+          if (!isNaN(numericPrice) && numericPrice > 0) {
+            priceMap[`step${step}`] = numericPrice;
+            foundPrice = numericPrice;
+            console.log(`✅ Added price for step${step}:`, numericPrice);
+          } else {
+            priceMap[`step${step}`] = 0;
+            console.log(`✅ Added price for step${step}: 0 (free option)`);
+          }
+        } else {
+          priceMap[`step${step}`] = 0;
+          console.log(`✅ Added price for step${step}: 0 (no price label)`);
+        }
+      }
+    });
+
+    updateTotalPrice();
+
+    // Collapse the accordion and show tick
+    const optionsDiv = document.querySelector(`.step-${step} .options`);
+    const tickElement = document.querySelector(`.step-${step} .step-title-tick`);
+    const arrowElement = document.querySelector(`.step-${step} .step-title-arrow`);
+
+    if (optionsDiv && tickElement) {
+      optionsDiv.classList.add('collapsed');
+      tickElement.classList.add('show');
+    }
+
+    if (arrowElement) {
+      arrowElement.classList.add('collapsed');
+    }
+
+    // If moving from step 1 to step 2, update step 2 images
+    if (step === 1) {
+      setTimeout(() => {
+        updateStep2Images();
+      }, 100); // Small delay to ensure step 2 is visible
+    }
+
+    goToStep(step);
+  }
+
+
+  function selectButterflies(addButterfly) {
+    // Validate that previous steps (1, 2, 3) are completed
+    for (let i = 1; i <= 3; i++) {
+      const previousStepTick = document.querySelector(`.step-${i} .step-title-tick`);
+      if (!previousStepTick || !previousStepTick.classList.contains('show')) {
+        showStepValidationError(i);
+        return;
+      }
+    }
+
+    includeButterflies = addButterfly;
+
+    // Remove selected class from all butterfly cards
+    const butterflyCards = document.querySelectorAll('.step-4 .option-card');
+    butterflyCards.forEach(card => card.classList.remove('selected'));
+
+    // Add selected class to the chosen card
+    if (addButterfly) {
+      const withButterflyCard = document.querySelector('.step-4 .option-card:not(.no_butterflies)');
+      if (withButterflyCard) withButterflyCard.classList.add('selected');
+      priceMap["butterfly"] = 20;
+      console.log("🦋 Added butterfly price: 20");
+    } else {
+      const noButterflyCard = document.querySelector('.step-4 .option-card.no_butterflies');
+      if (noButterflyCard) noButterflyCard.classList.add('selected');
+      priceMap["butterfly"] = 0;
+      console.log("🦋 Set butterfly price: 0");
+    }
+
+    updateTotalPrice();
+
+    // Collapse the accordion and show tick
+    const optionsDiv = document.querySelector('.step-4 .options');
+    const tickElement = document.querySelector('.step-4 .step-title-tick');
+    const arrowElement = document.querySelector('.step-4 .step-title-arrow');
+
+    if (optionsDiv && tickElement) {
+      optionsDiv.classList.add('collapsed');
+      tickElement.classList.add('show');
+    }
+
+    if (arrowElement) {
+      arrowElement.classList.add('collapsed');
+    }
+
+    goToStep(4);
+  }
+
+  // Helper function to reset all selections and state
+  function resetAllSelections() {
+    // Reset selections and state
+    selections = { option1: null, option2: null, option3: null, option4: null };
+    includeButterflies = false;
+    selectedGiftCard = null;
+    step1SelectedIndex = 0;
+    
+    // Reset layer selections
+    layerSelections = {
+      Layer1: [],
+      Layer2: [],
+      Layer3: [],
+      Layer4: [{"name": "Butterfly", "image_url": "https://cdn.shopify.com/s/files/1/0686/3811/4030/files/Group_1517_2.png"}]
+    };
+
+    // Reset to step 1
+    document.querySelectorAll(".step").forEach(step => step.style.display = "none");
+    document.querySelector(".step-1").style.display = "block";
+    document.querySelector(".step-6").classList.remove('step-6-visible');
+
+    // Reset progress bar
+    currentStepNumber = 1;
+    updateProgressBar();
+    updateStepTracker();
+    
+    // Generate new random ID for next use
+    sharedId = generateRandomId();
+
+    // Clear any message editor content
+    const quillEditor = document.querySelector(".ql-editor");
+    if (quillEditor) {
+      quillEditor.innerHTML = "<p><br></p>";
+    }
+
+    // Clear all price tracking and localStorage
+    Object.keys(priceMap).forEach(key => delete priceMap[key]);
+    localStorage.removeItem(AddedPriceKey);
+    updateTotalPrice();
+
+    
+    // Add class to body to hide other elements
+    document.body.classList.add("success-modal-active");
+    
+    console.log("🔄 All selections and prices reset");
+  }
+
+  // Continue without gift card function
+  function continueWithoutGiftCard() {
+    // Validate that previous steps (1, 2, 3, 4) are completed
+    for (let i = 1; i <= 4; i++) {
+      const previousStepTick = document.querySelector(`.step-${i} .step-title-tick`);
+      if (!previousStepTick || !previousStepTick.classList.contains('show')) {
+        showStepValidationError(i);
+        return;
+      }
+    }
+
+    console.log("🚀 Continuing without gift card");
+
+    selectedGiftCard = null;
+    priceMap["giftcard"] = 0;
+    console.log("🎁 Set gift card price: 0");
+    updateTotalPrice();
+    
+    if (!sharedId) {
+      sharedId = generateRandomId();
+    }
+    
+    const variant = window.productData.variants.find(v =>
+      v.option1 === selections.option1 &&
+      v.option2 === selections.option2 &&
+      v.option3 === selections.option3 &&
+      (typeof v.option4 === 'undefined' || v.option4 === selections.option4)
+    );
+
+    if (!variant) {
+      alert("No matching variant found! Please complete all steps.");
+      return;
+    }
+
+    // Create a copy of layerSelections and conditionally include Layer4
+    const layersToSend = {
+      Layer1: layerSelections.Layer1,
+      Layer2: layerSelections.Layer2,
+      Layer3: layerSelections.Layer3
+    };
+    
+    // Only include Layer4 if butterflies are selected
+    if (includeButterflies) {
+      layersToSend.Layer4 = layerSelections.Layer4;
+    }
+
+    const baseProperties = {
+      _bag_type: "explosion_box",
+      Name: "Explosion box",
+      ID: sharedId,
+      Amount: "1",
+      _is_gift: "false",
+      _Note: "",
+      _Gift_LineItems: null,
+      _image_url: "https:{{ product.featured_image | img_url: 'master' }}",
+      _variant_title: variant.title,
+      _variant_id: variant.id,
+      _gift_card_url: "",
+      _gift_card_price: "",
+      _Layers: JSON.stringify(layersToSend)
+    };
+
+    const itemsToAdd = [
+      {
+        id: variant.id,
+        quantity: 1,
+        properties: baseProperties
+      }
+    ];
+
+    if (includeButterflies) {
+      const butterflyProperties = {
+        ...baseProperties,
+        _bag_type: "butterflies",
+        Name: "Explosion box",
+        _Note: " ",
+        _image_url: " ",
+        _gift_card_url: " ",
+        _gift_card_price: " "
+      };
+      delete butterflyProperties._Layers;
+      
+      itemsToAdd.push({
+        id: 54759538360705,
+        quantity: 1,
+        properties: butterflyProperties
+      });
+    }
+
+    console.log("🛒 Adding items to cart without gift card:", itemsToAdd);
+    console.log("🎯 Layer selections being sent (without gift card):", layersToSend);
+    console.log("🦋 Butterflies included:", includeButterflies);
+
+    fetch("/cart/add.js", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ items: itemsToAdd })
+    })
+    .then(res => res.json())
+    .then(data => {
+      console.log("✅ Items added to cart without gift card:", data);
+
+
+      // Show success modal
+        const smodal = document.querySelector(".bland-selv-slik__success-modal");
+        if (smodal) {
+          smodal.classList.add("is--visible");
+          smodal.classList.add("isVisible");
+        }
+      
+      resetAllSelections();
+    })
+    .catch(err => {
+      console.error("❌ Cart add error:", err);
+      alert("Failed to add to cart.");
+    });
+  }
+
+  // Add all steps function
+  function addallsteps(product) {
+    if (!sharedId) {
+      sharedId = generateRandomId();
+    }
+
+    const variant = product.variants.find(v =>
+      v.option1 === selections.option1 &&
+      v.option2 === selections.option2 &&
+      v.option3 === selections.option3 &&
+      (typeof v.option4 === 'undefined' || v.option4 === selections.option4)
+    );
+
+    if (!variant) {
+      alert("No matching variant found! Please complete all steps.");
+      return;
+    }
+
+    const giftMessage = document.querySelector(".ql-editor")?.innerHTML || "Surprise gift!";
+
+    // Create a copy of layerSelections and conditionally include Layer4
+    const layersToSend = {
+      Layer1: layerSelections.Layer1,
+      Layer2: layerSelections.Layer2,
+      Layer3: layerSelections.Layer3
+    };
+    
+    // Only include Layer4 if butterflies are selected
+    if (includeButterflies) {
+      layersToSend.Layer4 = layerSelections.Layer4;
+    }
+
+    const baseProperties = {
+      _bag_type: "explosion_box",
+      Name: "Explosion box",
+      ID: sharedId,
+      Amount: "1",
+      _is_gift: "false",
+      _Note: giftMessage,
+      _Gift_LineItems: null,
+      _image_url: "https:{{ product.featured_image | img_url: 'master' }}",
+      _variant_title: variant.title,
+      _variant_id: variant.id,
+      _gift_card_url: selectedGiftCard ? selectedGiftCard.imageUrl : "",
+      _gift_card_price: selectedGiftCard ? "30" : "",
+      _Layers: JSON.stringify(layersToSend)
+    };
+
+    const itemsToAdd = [];
+
+    // Always add the main explosion box product
+    itemsToAdd.push({
+      id: variant.id,
+      quantity: 1,
+      properties: baseProperties
+    });
+
+    // Add butterfly addon if selected
+    if (includeButterflies) {
+      const butterflyProperties = {
+        ...baseProperties,
+        _bag_type: "butterflies",
+        Name: "Explosion box",
+        _variant_id: 54759538360705,
+        _Note: "",
+        _image_url: "",
+        _gift_card_url: "",
+        _gift_card_price: ""
+      };
+      delete butterflyProperties._Layers;
+      
+      itemsToAdd.push({
+        id: 54759538360705,
+        quantity: 1,
+        properties: butterflyProperties
+      });
+    }
+
+    // Add gift card if selected
+    if (selectedGiftCard) {
+      const giftCardProperties = {
+        ...baseProperties,
+        _bag_type: "message_card",
+        Name: "Explosion box",
+        _variant_id: 47473208525131,
+        _image_url: " ",
+        _gift_card_url: selectedGiftCard.imageUrl,
+        _gift_card_price: "30"
+      };
+      delete giftCardProperties._Layers;
+      
+      itemsToAdd.push({
+        id: 47473208525131,
+        quantity: 1,
+        properties: giftCardProperties
+      });
+    }
+
+    console.log("🛒 Adding items to cart:", itemsToAdd);
+    console.log("🎯 Final layer selections being sent:", layersToSend);
+    console.log("🦋 Butterflies included:", includeButterflies);
+
+    fetch("/cart/add.js", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ items: itemsToAdd })
+    })
+    .then(res => res.json())
+    .then(data => {
+      console.log("✅ All items added to cart:", data);
+
+      // Show success modal
+        const smodal = document.querySelector(".bland-selv-slik__success-modal");
+        if (smodal) {
+          smodal.classList.add("is--visible");
+          smodal.classList.add("isVisible");
+        }
+      
+      resetAllSelections();
+    })
+    .catch(err => {
+      console.error("❌ Cart add error:", err);
+      alert("Failed to add to cart.");
+    });
+  }
+
+  // Document ready handlers
+  document.addEventListener("DOMContentLoaded", function () {
+    // Initialize price tracking
+    localStorage.removeItem(AddedPriceKey);
+    Object.keys(priceMap).forEach(key => delete priceMap[key]);
+    loadPriceMapFromStorage();
+    updateTotalPrice();
+    updateProgressBar();
+    updateStepTracker();
+    
+    console.log("🚀 Price tracking initialized");
+    
+    // Add click handler for disabled price-display button
+    // Since .price-display has pointer-events: none when disabled, we listen on its parent
+    const bottomControls = document.querySelector(".bottom-controls");
+    if (bottomControls) {
+      bottomControls.addEventListener("click", function(e) {
+        // Don't show alert if back-button was clicked
+        if (e.target.closest('.back-button') || e.target.classList.contains('back-button')) {
+          return;
+        }
+
+        const priceDisplay = document.querySelector(".price-display");
+        if (priceDisplay) {
+          const computedStyle = window.getComputedStyle(priceDisplay);
+          const rect = priceDisplay.getBoundingClientRect();
+          const clickX = e.clientX;
+          const clickY = e.clientY;
+
+          // Check if click is within the price-display bounds and it's disabled
+          if (computedStyle.pointerEvents === "none" &&
+              clickX >= rect.left && clickX <= rect.right &&
+              clickY >= rect.top && clickY <= rect.bottom) {
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            // Show completion alert
+            const alert = document.getElementById("completion-alert");
+            if (alert) {
+              alert.classList.add("show");
+
+              // Hide alert after 2.5 seconds
+              setTimeout(() => {
+                alert.classList.remove("show");
+              }, 2500);
+
+              console.log(`🚨 Disabled price-display clicked - showing completion alert`);
+            }
+          }
+        }
+      });
+    }
+
+    // Go to cart button handler
+    const goToCartBtn = document.getElementById("go-to-cart");
+    if (goToCartBtn) {
+      goToCartBtn.addEventListener("click", function (e) {
+        e.preventDefault(); // Prevent default navigation to cart
+
+        // Show success modal
+        const smodal = document.querySelector(".bland-selv-slik__success-modal");
+        if (smodal) {
+          smodal.classList.add("is--visible");
+          smodal.classList.add("isVisible");
+        }
+        
+        // Hide the go-to-cart button itself
+        goToCartBtn.style.display = "none";
+        
+        // Show the "Create another box" button
+        const createAnotherBoxBtn = document.getElementById("create-another-box");
+        if (createAnotherBoxBtn) {
+          createAnotherBoxBtn.style.display = "block";
+        }
+        
+        // Keep the success modal visible, don't navigate away
+        console.log("🛒 Go to cart clicked - showing create another box button");
+      });
+    }
+
+    // Create another box button handler
+    const createAnotherBoxBtn = document.getElementById("create-another-box");
+    if (createAnotherBoxBtn) {
+      createAnotherBoxBtn.addEventListener("click", function () {
+        // Hide success modal
+        // Show success modal
+        const smodal = document.querySelector(".bland-selv-slik__success-modal");
+        if (smodal) {
+          smodal.classList.remove("is--visible");
+          smodal.classList.remove("isVisible");
+        }
+
+        createAnotherBoxBtn.style.display = "none";
+        const goToCartBtn = document.getElementById("go-to-cart");
+        goToCartBtn.style.display = "block";
+
+        // Remove body classes to show other elements
+        document.body.classList.remove("success-modal-active");
+        document.body.classList.remove("card-selected");
+
+        // Show bottom controls and custom builder container (redundant with CSS but keeping as backup)
+        const bottomControls = document.querySelector(".bottom-controls-wrapper");
+        const customBuilderContainer = document.querySelector(".custom-builder-container");
+
+        if (bottomControls) {
+          bottomControls.style.display = "flex";
+        }
+        if (customBuilderContainer) {
+          if (window.innerWidth > 991) {
+            customBuilderContainer.style.display = "flex";
+          } else {
+            customBuilderContainer.style.display = "block";
+          }
+        }
+
+        // Remove all selected states from option-cards
+        document.querySelectorAll(".option-card").forEach(card => {
+          card.classList.remove("selected");
+        });
+
+        // Remove all tick/completed states from step-title-tick elements
+        document.querySelectorAll(".step-title-tick").forEach(tick => {
+          tick.classList.remove("show");
+        });
+
+        // Expand all steps by removing collapsed class from options and arrows
+        document.querySelectorAll(".options, .card-selection").forEach(optionsDiv => {
+          optionsDiv.classList.remove("collapsed");
+        });
+        document.querySelectorAll(".step-title-arrow").forEach(arrow => {
+          arrow.classList.remove("collapsed");
+        });
+
+        // Reset to step 1 and show first step
+        document.querySelectorAll(".step").forEach(step => step.style.display = "none");
+        document.querySelector(".step-1").style.display = "block";
+        document.querySelector(".step-6").classList.remove('step-6-visible');
+        currentStepNumber = 1;
+        updateProgressBar();
+        updateStepTracker();
+
+        console.log("🔄 Returned to custom builder from success modal - all states reset");
+      });
+    }
+  });
+
+  // Load product JSON
+  window.addEventListener('DOMContentLoaded', () => {
+    try {
+      window.productData = {{ product_obj | json }};
+    } catch (e) {
+      console.error("❌ Product JSON parse failed", e);
+    }
+  });
+
+  // jQuery handlers
+  $(document).ready(function () {
+    // Handle cart icon click to hide success page and show builder
+    $(document).on('click', '.cart-icon, [href="/cart"], .cart-link, .header-cart', function(e) {
+ 
+        // Add drawer_locked2 class to HTML tag
+        document.documentElement.classList.add("drawer_locked2");
+    
+    });
+    
+    // Handle scroll to adjust margin-left for mobile options slider
+    $('.options').on('scroll', function() {
+      const scrollLeft = $(this).scrollLeft();
+      if (scrollLeft > 0) {
+        $(this).css('margin-left', '0px');
+      } else {
+        $(this).css('margin-left', '30px');
+      }
+    });
+
+    // Handle accordion toggle on step title click (only on mobile)
+    $('.step-title-wrapper').on('click', function() {
+      const isMobile = window.innerWidth <= 767;
+      if (!isMobile) return; // Only works on mobile
+
+      const step = $(this).closest('.step');
+      const optionsDiv = step.find('.options, .card-selection');
+      const tickElement = step.find('.step-title-tick');
+      const arrowElement = step.find('.step-title-arrow');
+
+      // Get the step number from class
+      const stepClasses = step.attr('class').match(/step-(\d+)/);
+      if (stepClasses) {
+        const currentStepNum = parseInt(stepClasses[1]);
+
+        // Check if trying to open a step (currently collapsed)
+        const isCurrentlyCollapsed = optionsDiv.hasClass('collapsed');
+
+        if (isCurrentlyCollapsed) {
+          // Validate that previous steps are completed when trying to expand
+          for (let i = 1; i < currentStepNum; i++) {
+            const previousStepTick = $(`.step-${i} .step-title-tick`);
+            if (!previousStepTick.hasClass('show')) {
+              showStepValidationError(i);
+              return;
+            }
+          }
+        } else {
+          // Trying to collapse - check if step is completed
+          if (!tickElement.hasClass('show')) {
+            showStepValidationError(currentStepNum);
+            return;
+          }
+        }
+      }
+
+      // Toggle accordion (but don't toggle tick - tick stays once step is completed)
+      optionsDiv.toggleClass('collapsed');
+      arrowElement.toggleClass('collapsed');
+    });
+
+    // Back button event handler - alternative to onclick
+    //$(document).on("click", "#back-button", function(e) {
+    //  e.preventDefault();
+    //  e.stopPropagation();
+    //  console.log("🔙 Back button clicked via jQuery");
+    //  goBack();
+    //});
+    
+    // Gift card selection handler
+    $(document).on("click", ".pp_handleRadioClick", function () {
+      // Validate that previous steps (1, 2, 3, 4) are completed
+      for (let i = 1; i <= 4; i++) {
+        const previousStepTick = document.querySelector(`.step-${i} .step-title-tick`);
+        if (!previousStepTick || !previousStepTick.classList.contains('show')) {
+          showStepValidationError(i);
+          return;
+        }
+      }
+
+      const $card = $(this);
+      const imageUrl = $card.data("image-url");
+
+      if (!imageUrl) {
+        alert("No image found!");
+        return;
+      }
+
+      console.log("🎯 Selected gift card image:", imageUrl);
+
+      selectedGiftCard = {
+        imageUrl: imageUrl
+      };
+
+      priceMap["giftcard"] = 30;
+      console.log("🎁 Added gift card price: 30");
+      updateTotalPrice();
+
+      $(".step-5").hide();
+      $(".step-6").addClass('step-6-visible').show();
+      $(".step6_button").show();
+
+      currentStepNumber = 6;
+      updateProgressBar();
+      updateStepTracker();
+
+      console.log("✅ Gift card selected and moved to step 6");
+    });
+  });
+</script>

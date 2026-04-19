@@ -1,0 +1,572 @@
+<!-- Slick Slider CSS -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+
+<!-- Slick Theme CSS (Optional for styling) -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
+
+<style>
+    .cus_banner--text{
+      width: 50% !important;
+      justify-content: flex-start;
+    }
+    .cus_banner--img{
+      width: 50% !important;
+    }
+    .key_features .twb-container{
+      padding: 50px 0px 250px !important;
+      margin: 0 auto;
+    }
+    .cus_banner--img img{
+      border-radius: 30px;
+      max-width: 300px;
+    }
+     
+    .hero_productSwiperSlider {
+      margin-top: -320px;
+    }
+    .hero_productSwiperSlider .swiper-wrapper {
+      justify-content: center;
+      align-items: flex-end;
+  }
+    .pListHeader {
+      color: #fff;
+      font-weight: 700;
+      padding: 0 20px 0 0;
+  }
+    .hero_productSwiperSlider .candyBoxBuySection {
+      background-color: #FFF3DA !important;
+      box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  }
+    .hero_keyFeature .slick-track{
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-end;
+    }
+    .hero_keyFeature select{
+      display: none;
+    }
+    .hero_keyFeature .atcButton{
+      height: auto !important;
+      margin-top: 10px;
+      padding: 8px 20px !important;
+      font-size: 18px !important;
+    }
+    .hero_productSwiperSlider .candyBoxImage {
+      width: 185px;
+      height: 250px;
+      margin-left: auto;
+      margin-right: auto;
+      display: flex;
+      align-items: flex-end;
+  }
+    .hero_productSwiperSlider .candyBoxName {
+      color: #6E4695 !important;
+      font-size: 24px;
+      max-width: 220px;
+      margin: 0 auto;
+  }
+  .hero_keyFeature .slick-list{
+      margin: 0 auto;
+      width: 100%;
+  }
+  .hero_keyFeature .candyBoxImage img{
+      max-height: 180px;
+      object-fit: contain;
+  }
+    @media only screen and (max-width: 767px) {
+       .cus_banner--text{
+      width: 100% !important;
+      justify-content: center !important;
+    }
+    .cus_banner--img{
+      width: 100% !important;
+      padding: 0 !important;
+    }
+      
+   .hero_keyFeature .candyBox{
+      padding-bottom: 50px;
+    }
+    .hero_keyFeature .candyBoxBuySection{
+      max-width: 300px !important;
+      margin: -47.5px auto !important;
+      padding-bottom: 20px;
+    }
+  
+     #shopify-section-{{section.id}} .slick-dots {
+      text-align: center;
+    }
+     #shopify-section-{{section.id}} .slick-dots li {
+      display: inline-block;
+      vertical-align: top;
+      margin: 0 8px;
+    }
+     #shopify-section-{{section.id}} .slick-dots li button {
+      width: 6px;
+      height: 6px;
+      border: none;
+      cursor: pointer;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 0 transparent;
+      vertical-align: middle;
+      color: #6E4695;
+      background-color: #6E4695;
+      transition: all 0.3s ease;
+      opacity: 0.4;
+      font-size: 0;
+    }
+     #shopify-section-{{section.id}} .slick-dots li button:focus {
+      outline: none;
+    }
+     #shopify-section-{{section.id}} .slick-dots li button:hover {
+      opacity: 1;
+    }
+     #shopify-section-{{section.id}} .slick-dots li.slick-active button {
+      border-color: #2d3042;
+      box-shadow: 0 0 0 2px #fff;
+      opacity: 1;
+    }
+     #shopify-section-{{section.id}} .hero_productSwiperSlider {
+      margin-top: -270px;
+  }
+      #shopify-section-{{section.id}} .twb-container {
+      padding: 50px 0px 160px !important;
+  }
+       #shopify-section-{{section.id}} .candyBoxImage img{
+        max-height: 176px;
+        object-fit: contain;
+      }
+       #shopify-section-{{section.id}} .pListHeader {
+        display: none;
+    }
+       #shopify-section-{{section.id}} .slick-dots li.slick-active button:before {
+        opacity: 0 !important;
+    }
+      
+  #shopify-section-{{section.id}} .cus_banner--img img {
+        display: none;
+}
+   #shopify-section-{{section.id}} .type-style-h1-regular {
+        font-size: 24px !important;
+    }
+    }
+    @media only screen and (min-width: 767px){
+    .hero_productSwiperSlider .candyBox {
+      width: 100% !important;
+      padding-right: 30px !important;
+    }
+    .hero_keyFeature{
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+     
+    }
+  @media (min-width: 1249px) {
+      .key_features .twb-container{
+      padding: 50px 0px 220px !important;
+    }
+    .cus_banner--img img{
+      max-width: 460px;
+    }
+     .pListHeader {
+        transform: translate(0px, 36px);
+    }
+      .hero_keyFeature .slick-track{
+      width: 100% !important;
+    }
+}
+  @media only screen and (min-width: 768px) and (max-width: 1080px){
+    .hero_productSwiperSlider .candyBox {
+      padding-right: 10px !important;
+    }
+    .hero_keyFeature {
+      gap: 20px !important;
+    }
+    .hero_productSwiperSlider {
+      margin-top: -276px !important;
+    }
+    .hero_productSwiperSlider .candyBoxImage {
+      height: 200px !important;
+  }
+   .hero_productSwiperSlider .candyBoxName {
+      font-size: 22px !important;
+  }
+    .hero_keyFeature .atcButton {
+      font-size: 16px !important;
+  }
+    .key_features .twb-container {
+      padding: 50px 0px 250px 25px !important;
+  }
+    .pListHeader {
+      padding: 0 20px 0 20px !important;
+  }
+    .cus_banner--img img {
+    object-fit: contain;
+}
+    [data-floating-cart]{
+          gap: 10px;
+    }
+
+.cus_banner--img::after {
+    display: none !important;
+  } 
+    .cus_banner--img img {
+        z-index: 1;
+    }
+  } 
+  @media only screen and (min-width: 1025px) and (max-width: 1248px){
+  .pListHeader {
+    transform: translate(0px, 40px);
+  }
+  .desktopMenu .menuItem{
+    font-size: 16px !important;
+  }
+
+  }
+   @media only screen and (min-width: 768px) and (max-width: 1129px){
+   .main-content{
+    padding-top: 50px !important;
+   }
+  }
+
+  #shopify-section-{{section.id}} .twb-container{
+      position: relative;
+  }
+.cus_banner--text_inner h1{
+    color: {{ section.settings.headlineColor }};
+    {% if section.settings.headlinebg != 'transparent' %}
+      {% assign opacity = section.settings.headlinebg_transparency | divided_by: 100.0 %}
+      {% assign bg_color = section.settings.headlinebg | color_extract: 'red' %}
+      {% assign bg_color_green = section.settings.headlinebg | color_extract: 'green' %}
+      {% assign bg_color_blue = section.settings.headlinebg | color_extract: 'blue' %}
+      background: rgba({{ bg_color }}, {{ bg_color_green }}, {{ bg_color_blue }}, {{ opacity }});
+    {% else %}
+      background: transparent;
+    {% endif %}
+    border-radius: 12px;
+    padding: 0 40px 40px;
+    text-align: {{ section.settings.headline_alignment }};
+}
+  .cus_banner--text_inner h1 strong{
+    color: {{ section.settings.headlineColorStrong }};
+  }
+
+  @media only screen and (max-width: 767px){
+    .cus_banner--img{
+      position: relative;
+    }
+
+  .cus_banner--img::after {
+    display: none !important;
+  }
+
+   .cus_banner--text_inner h1{
+     z-index: 1;
+     margin: 0 10px;
+   } 
+  }
+  </style>
+  {% assign today_day = 'now' | date: '%a' %}
+  {% assign time_hour = 'now' | date: '%H' %}
+  
+  {% capture timer %}
+    <div class="announcement-link-text type-style-p-regular twb-flex twb-flex-col twb-items-center md:twb-items-start">
+      {% if section.settings.holidaytext != blank %}
+        <span class="twb-text-white">{{ section.settings.holidaytext }}</span>
+      {% elsif today_day == 'Fri' and time_hour >= '14' %}
+        <span class="twb-text-white">{{ section.settings.weekendtext }}</span>
+      {% elsif today_day == 'Sat' %}
+        <span class="twb-text-white">{{ section.settings.weekendtext }}</span>
+      {% elsif today_day == 'Sun' and time_hour < '14' %}
+        <span class="twb-text-white">{{ section.settings.weekendtext }}</span>
+      {% elsif section.settings.order_before != blank %}
+        <div>
+          <span class="twb-text-white">{{ section.settings.order_before }}</span>
+          <span class="time-countdown twb-text-brand-green" data-time></span>
+        </div>
+      {% endif %}
+    </div>
+  {% endcapture %}
+  <div class="section-container key_features" style="margin: 0 auto; {% if section.settings.checkbgimagelarge %}background-image: url({{ section.settings.bgimagelarge | img_url: 'master' }});background-size: cover; background-repeat: no-repeat; background-position: bottom;{% else %}background-image: url({{ section.settings.bgimage | img_url: 'master' }});{% endif %}">
+  <div class="twb-container twb-flex twb-flex-col-reverse md:twb-flex-row">
+    <div class="twb-w-full md:twb-w-400 twb-flex twb-items-center twb-mb-8 md:twb-mb-0 cus_banner--text">
+      <div class="twb-flex twb-flex-col twb-items-center md:twb-items-start cus_banner--text_inner">
+        <h1 class="twb-text-white type-style-h1-regular twb-flex twb-flex-col twb-items-center md:twb-items-start twb-text-center md:twb-text-left">
+          {{ section.settings.headline }}
+        </h1>
+        <div class="type-style-h4-regular twb-my-4 md:twb-my-8">
+          {{ timer }}
+        </div>
+        {% if section.settings.button_text != blank %}
+        <a
+          href="{{ section.settings.button_destination }}"
+          class="normalLink "
+          style="position: relative;">
+          <div class="orangeButton type-style-button-text">
+            {{ section.settings.button_text }}
+          </div>
+        </a>
+        {% endif %}
+      </div>
+    </div>
+    {% if section.settings.image != blank %}
+      <div class="twb-w-full md:twb-w-auto twb-flex twb-justify-center md:twb-justify-end cus_banner--img">
+        {{
+          section.settings.image
+          | image_url: width: 668, height: 533, crop: 'center'
+          | image_tag:
+            alt: 'hero section image',
+            class: 'twb-rounded-3xl md:twb-rounded-none twb-w-4/5 md:twb-w-full twb-my-8 md:twb-my-0'
+        }}
+      </div>
+    {% endif %}
+
+  </div>
+  </div>
+   <!-- product list -->
+       <div class="page-container swiper hero_productSwiperSlider">
+    <h2 class="pListHeader">{{ section.settings.pListHeader }}</h2>
+    <div class="hero_keyFeature">
+      {% for block in section.blocks %}
+        <div
+          class="candyBox relative twb-select-none "
+          data-product-id="{{ block.id }}"
+          data-product-title="{{ block.settings.candyBox_name }}" 
+          data-product-url="{{ block.settings.button_link }}"
+        >
+          <div class="candyBox_wrapper">
+            <div>
+              <div class="candyBoxImage cursor-pointer">
+                <img src="{{ block.settings.candyBox_image | img_url: '300x300' }}" width="300" height="300">
+              </div>
+            </div>
+            <div class="candyBoxBuySection">
+              <div class="candyBoxBuySectionContent">
+                <div class="candyBoxName type-style-card-h">{{ block.settings.candyBox_name }}</div>
+                <a href="{{ block.settings.button_link }}" class="atcButton btn btn--full add-to-cart">
+                  <span id="AddToCartText-{{ block.id }}">
+                    {{ block.settings.button_title }}
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="swiper-pagination"></div>
+  </div>
+  <!-- jQuery (required for Slick Slider) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Slick Slider JS -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+<script>
+  // Dynamically load jQuery
+  var jq = document.createElement('script');
+  jq.src = "https://code.jquery.com/jquery-3.6.4.min.js";
+  jq.onload = function() {
+    // Once jQuery is loaded, load Slick Slider
+    var slickScript = document.createElement('script');
+    slickScript.src = "https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js";
+    slickScript.onload = function() {
+      // Initialize the Slick Slider
+      $('.hero_keyFeature').slick({
+        slidesToShow: 3,
+        slidesToScroll: 1,
+        autoplay: false,
+        infinite: false,
+        arrows: false,
+        dots: false,
+        responsive: [
+          {
+            breakpoint: 1080,
+            settings: {
+              slidesToShow: 2,
+              slidesToScroll: 1,
+              infinite: true,
+              dots: true
+            }
+          },
+          {
+            breakpoint: 600,
+            settings: {
+              slidesToShow: 1,
+              slidesToScroll: 1,
+              autoplay: true,
+              infinite: true,
+              dots: true
+            }
+          }
+        ]
+      });
+    };
+    document.head.appendChild(slickScript);
+  };
+  document.head.appendChild(jq);
+</script>
+
+    <!-- product list end -->
+  {% schema %}
+    {
+      "name": "hero_with_3_key_features",
+      "tag": "section",
+      "class": "shopadjust-top",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "bgimage",
+          "label": "Background image",
+          "info": "Image size 115x93 (for repeated candy image)"
+        },
+        {
+          "type": "checkbox",
+          "id": "checkbgimagelarge",
+          "label": "Enable Large image size"
+        },
+        {
+          "type": "image_picker",
+          "id": "bgimagelarge",
+          "label": "Add large size Background image",
+          "info": "Image size 1980x1000"
+        },
+        {
+          "type": "richtext",
+          "id": "headline",
+          "label": "Overskrift"
+        },
+        {
+          "type": "color",
+          "id": "headlineColor",
+          "label": "Heading color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "id": "headlineColorStrong",
+          "label": "Heading (Strong) color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "id": "headlinebg",
+          "label": "Heading Background color",
+          "default": "transparent"
+        },
+        {
+          "type": "range",
+          "id": "headlinebg_transparency",
+          "label": "Background Transparency (%)",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 100
+        },
+        {
+          "type": "select",
+          "id": "headline_alignment",
+          "label": "Heading Text Alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "richtext",
+          "id": "subheadline",
+          "label": "Subheadline"
+        },
+        {
+          "type": "text",
+          "id": "order_before",
+          "label": "Before timer text",
+          "default": "Bestil indenfor"
+        },
+        {
+          "type": "richtext",
+          "id": "weekendtext",
+          "label": "Weekend text"
+        },
+        {
+          "type": "richtext",
+          "id": "holidaytext",
+          "label": "Holiday text"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Tekst på knap"
+        },
+        {
+          "type": "url",
+          "id": "button_destination",
+          "label": "Side link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Billede"
+        },
+        {
+          "type": "text",
+          "id": "pListHeader",
+          "label": "Bottom title",
+          "default": "Start her:"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "collection",
+          "name": "Candy Box",
+          "settings": [
+            {
+              "type": "image_picker",
+              "id": "candyBox_image",
+              "label": "Candy Box Image"
+            },
+            {
+              "type": "text",
+              "id": "candyBox_name",
+              "label": "Candy Box Name",
+              "default": "Mix det perfekt miks til dig og din familie"
+            },
+            {
+              "type": "text",
+              "id": "button_title",
+              "label": "Button Title",
+              "default": "Start miks her"
+            },
+            {
+              "type": "url",
+              "id": "button_link",
+              "label": "Button Link"
+            }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "name": "hero_with_3_key_features",
+          "blocks": [
+            {
+              "type": "collection"
+            }
+          ]
+        }
+      ]
+    }
+  {% endschema %}
+  

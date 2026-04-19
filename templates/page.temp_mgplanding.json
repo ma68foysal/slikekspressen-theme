@@ -1,0 +1,35 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "template-page",
+      "disabled": true,
+      "settings": {
+      }
+    },
+    "sec_valentine_HcGxc7": {
+      "type": "sec_valentine",
+      "settings": {
+        "featured_product": "1-kilo-blandet-slik-2",
+        "leftimage": "shopify://shop_images/Background_Left.png",
+        "rightimage": "shopify://shop_images/Background_right.png",
+        "addklaviyoform": true,
+        "custom_liquid": "<div class=\"klaviyo-form-TCfyrW\"></div>",
+        "rightside_product": "",
+        "showprodDescription": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sec_valentine_HcGxc7"
+  ]
+}

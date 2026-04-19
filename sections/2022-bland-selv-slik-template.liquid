@@ -1,0 +1,1993 @@
+<style>
+    .bland-selv-slik .filter__item__wrapper{
+      overflow: scroll !important;
+    }
+    .bland-selv-slik .filter__item__wrapper ul{
+      overflow: scroll;
+      max-height: 250px;
+      overflow-x: hidden;
+    }
+    .bland-selv-slik .filter__item__wrapper::-webkit-scrollbar {
+      display: none;
+  }
+    
+    .bland-selv-slik .filter__item__wrapper ul::-webkit-scrollbar {
+    width: 12px;               
+  }
+  
+    {% comment %} .pickNmix_rowAllproducts .candyItems .candyBox{
+      display: none;
+    }
+    .pickNmix_rowAllproducts .candyItems .candyBox:nth-child(-n+40) {
+      display: block;
+  }
+    .pickNmix_rowFirst20 .candyItems .candyBox:nth-child(-n+40) {
+      display: block !important;
+  } {% endcomment %}
+  .pickNmix_rowAllproducts .candyItems .candyItemsCategorized .candyBox{
+    display: none;
+  }
+  .pickNmix_rowAllproducts .candyItems .candyItemsCategorized .candyBox:nth-child(-n+40) {
+    display: block;
+  }
+  .pickNmix_rowFirst20 .candyItems .candyItemsCategorized .candyBox:nth-child(-n+40) {
+    display: block !important;
+  }
+  
+  .bland-selv-slik .filter__item__wrapper ul::-webkit-scrollbar-thumb {
+    background-color: #ffad05;    
+    border-radius: 20px;      
+    border: 3px solid #f2f0f2;  
+  }
+  
+    
+  .filterScroll{
+    overflow: scroll;
+    overflow-x: hidden;
+  }
+  .filterScroll::-webkit-scrollbar {
+    display: none;
+  }
+    .filterScroll::-webkit-scrollbar {
+    width: 0px;               
+  }
+  .filterScroll::-webkit-scrollbar-thumb {
+    background-color: #f2f0f2;     
+    border: 0 !important;  
+  }
+  
+  
+    <!-- modal search -->
+    .show-cus_modal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150px;
+    height: 40px;
+    margin-top: -20px;
+    margin-left: -75px;
+    background: #3c83e7;
+    color: #fff;
+    border-radius: 5px;
+    border: 0;
+    cursor: pointer;
+  }
+  #filter-search-icon {
+      display: flex;
+      align-items: center;
+      margin-right: 26px;
+  }
+  .drawer_locked3 #filter-search-icon{
+    pointer-events: none;
+  }
+  .drawer_locked3 #filter_icon-sticky{
+    pointer-events: none;
+  }  
+  .type-style-button-text {
+      font-size: 16px !important;
+  }
+  
+  @media only screen and (max-width: 380px) {
+    .type-style-button-text {
+      font-size: 14px !important;
+    }
+  }
+  
+  .close-cus_modal {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 35px;
+      height: 30px;
+      background: #ffad05;
+      color: #000000;
+      border-radius: 4px;
+      padding: 2px;
+      font-weight: 600;
+      border: 0;
+      margin: 4px;
+  }
+  
+  
+  .cus_modal {
+    position: fixed;
+    bottom: -98px;
+    width: 100%;
+    padding: 20px 0;
+    justify-content: center;
+    left: 0;
+    background: #00000059;
+    z-index: 11;
+    opacity: 0;
+    transition: 0.3s ease-in-out;
+    transform: translateY(45px);
+    display: flex;
+  }
+  
+  .active {
+    visibility: visible;
+    opacity: 1;
+  }
+  
+  .cus_modal-active {
+    opacity: 1;
+    transform: translateY(0);
+    display: flex;
+    bottom: 96px;
+  }
+   .cus_modal .filter-list{
+      width: 50%;
+    }
+    .bland-selv-slik__sticky {
+      z-index: 111;
+      bottom: 0 !important;
+    }
+    html.drawer_locked3 .bland-selv-slik__sticky {
+      z-index: 99999 !important;
+    }
+    html.drawer_locked3 .bland-selv-slik__visual-bag{
+      z-index: 9999 !important;
+    }
+  
+    #filter_icon-sticky{
+      display: none;
+    }
+  
+    .filter_icon-sticky{
+      display:none;
+    }
+  
+    /* filter button in sticky bar */
+     #filter_icon-sticky .filters{
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      align-content: center;
+      flex-wrap: nowrap;
+    }
+    #filter_icon-sticky .filter-category{
+      padding: 0 15px;
+      background-color: transparent !important;
+      display: block !important;
+  }
+     #filter_icon-sticky .filter-category span{
+          background-color: var(--brandOrange);
+      border-radius: 50%;
+      display: flex;
+      width: 42px;
+      height: 42px;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-content: center;
+      justify-content: center;
+      align-items: center;
+    }
+    #filter_icon-sticky .filter-category:hover span{
+        background-color: #8f93a770 !important;
+    }
+    #filter-iconAllProdBtn:hover svg rect{
+      fill: #8f93a770;
+    }
+    #filter_icon-sticky .filter-category svg{
+      fill: var(--brandWhite);
+      width: 15px;
+      height: 15px;
+     }
+     .Ctemp_bland-slev-slik-withBag .filter-holder{
+       visibility: hidden;
+     }
+    .filter-list_search_mb{
+      display: none;
+    }
+  .bland-selv-slik__sticky .is--hidden{
+    display: block !important;
+  }
+    #filter_icon-sticky .filter-category svg line{
+      stroke: #fff !important;
+    }
+    
+    #filter_icon-sticky .filter-category svg circle{
+      fill: #fff !important;
+    }
+    section.bland-selv-slik__sticky.fixed.left-0.transform.transition-transform.duration-300.ease-out.z-50.w-full.translate-y-full {
+      --tw-translate-y: unset !important;
+  }
+    .close-cus_filter{
+      cursor: pointer;
+    }
+    /* easter egg */
+    .easter_egg{
+      max-width: 42px;
+      cursor: pointer;
+    }
+    #easter_egg_icon-sticky{
+      visibility: hidden;
+    }
+   /* pak selection */
+    #pak_ipose{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #ebebeb;
+      border-radius: 4px 4px 0 0;
+      padding: 8px 30px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    .pak_selection-box-label{
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+     #pak_ibox{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #ebebeb;
+      border-radius:  0 0 4px 4px;
+      padding: 8px 30px;
+      cursor: pointer;
+    }
+    #pak_ibox .pak_selection-box-label label{
+      display: flex;
+      flex-direction: column;
+    }
+    .pak_selection-box-label label{
+      cursor: pointer;
+    }
+    .bland-selv-slik____bagbowl__close{
+      right: 15px;
+      top: 15px;
+    }
+    .bland-selv-slik____bagbowl__inner{
+      width: 400px;
+    }
+    .bland-selv-slik____bagbowl__inner h3{
+      font-size: 30px !important;
+      margin-bottom: 6px !important;
+    }
+    .bland-selv-slik____bagbowl__inner p{
+      font-size: 18px !important;
+      margin-bottom: 6px !important;
+    }
+    .pak_selection-box-button{
+      display: flex;
+      gap: 10px;
+    }
+    .pak_selection-box-label label {
+      font-size: 16px !important;
+  }
+    .bland-selv-slik____bagbowl__inner .is--active .pak_selection-checkmark{
+      background: #6e4695;
+    }
+    .bland-selv-slik____bagbowl__inner .is--active {
+      border: 1px solid #6e4695 !important;
+      background-color: #f6f6f6;
+  }
+    .bland-selv-slik____bagbowl__inner .pak_selection-checkmark{
+      width: 5px;
+      height: 5px;
+      display: block;
+      background: #fff;
+      border-radius: 50%;
+      padding: 5px;
+      border: 2px solid #6e4695;
+  }
+    .bland-selv-slik__bagbowl{
+      display: none;
+      opacity: 0.8;
+      transition: opacity .2s ease-out;
+    }
+    .openbagNbowl .bland-selv-slik__bagbowl{
+      display: flex !important;
+      opacity: 1;
+      background: #0000004d;
+    }
+    .bland-selv-slik____bagbowl__close{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      top: -20px;
+      right: -20px;
+      width: 40px;
+      height: 40px;
+      background: var(--brandOrange);
+      color: #fff;
+      border-radius: 100%;
+      cursor: pointer;
+    }
+    #addbagName{
+      opacity: 0.7;
+      pointer-events: none;
+      margin-top: 16px;
+    }
+    .opened .drawer_overlay, html.drawer_locked .drawer_overlay {
+      opacity: .8;
+      z-index: 999;
+  }
+  .drawer_locked3 .body_overlay{
+      z-index: 999;
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      will-change: opacity;
+      transition: opacity .5s ease;
+      opacity: 0.8;
+      background: #3c3442;
+  }
+  .drawer_locked3{
+    overflow: hidden;
+  }
+    .enableopenNameprompt #addbagName{
+      opacity: 1 !important;
+      pointer-events: auto !important;
+    }
+  
+    .openbagNbowl .bland-selv-slik__name-prompt.is--visible {
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .openNameprompt .bland-selv-slik__name-prompt.is--visible {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 999;
+  }
+  .openreNameprompt .bland-selv-slik__name-prompt.is--visible {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 999;
+  }
+    [data-product-item-id="47811321463115"]{
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+      opacity: 0;
+      visibility: hidden;
+      position: absolute;
+    }
+    [data-product-item-id="47814435930443"]{
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+      opacity: 0;
+      visibility: hidden;
+      position: absolute;
+    } 
+    .openbagNbowl .bland-selv-slik__sticky{
+     z-index: 11 !important;
+    }
+      @media only screen and (max-width: 1300px){
+         .bland-selv-slik .filter__item__wrapper ul{
+      max-height: 116px !important;
+    }
+      }
+    @media only screen and (min-width: 991px){
+      html.drawer_locked3 .bland-selv-slik__visual-bag{
+        top: -2% !important;
+      }
+      #visual-bag__close_cus{
+        max-height: 55vh !important;
+      }
+      .bland-selv-slik__visual-bag__list{
+        max-height: 46vh !important;
+      }
+    } 
+    @media only screen and (max-width: 767px){
+      .usp-list{
+        display: none !important;
+      }
+      .filter-list_search_mb{
+      display: block !important;
+    }
+      .cus_modal-active {
+        bottom: 80px !important;
+        z-index: 1111 !important;
+      }
+      .cus_modal .filter-list {
+      width: 65% !important;
+  }
+      .max767 {
+      display: flex !important;
+      background: #acddd6;
+      padding: 2px 10px;
+      border-radius: 0 10px 0 0;
+  }
+      #filter-iconAllProdBtn2 svg rect{
+        fill: #acddd6 !important;
+      }
+      #filter-iconAllProdBtn2 svg path{
+        stroke: #000 !important;
+      }
+      #filter-iconAllProdBtn2 svg circle{
+        stroke: #000 !important;
+      }
+    .bland-selv-slik____bagbowl__inner {
+      width: 100%;
+      margin: 0 25px;
+  }
+  .pak_selection-box-label label {
+      font-size: 12px !important;
+  }
+  .pak_selection-box-label img{
+    max-width: 60px !important;
+  }
+  #pak_ipose {
+      padding: 8px 16px !important;
+  }
+  #pak_ibox {
+      padding: 8px 16px !important;
+    }
+      .bland-selv-slik____bagbowl__inner h3{
+      font-size: 20px !important;
+    }
+    .bland-selv-slik____bagbowl__inner p{
+      font-size: 14px !important;
+    }
+    }
+    body{
+    height: 100vh !important;
+    }
+  
+    /* style for filtered products */
+    /* css for item info icon */
+    @media only screen and (max-width: 767px) {
+      .item-info-icon {
+        right: 0rem;
+      }
+    }
+    /* css for filter header */
+    
+    .filter-container {
+      max-width: 100%;
+      overflow-x: hidden;
+      z-index: 12;
+      position: sticky;
+      top: 150px;
+      width: max-content;
+    }
+  
+    @media only screen and (max-width: 1024px){
+      .filter-container {
+        top: 50px;
+      }
+    }
+    
+    .filter-items-wrapper {
+      display: flex;
+      overflow-x: auto;
+      margin-left: 10px; 
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    
+    .filter-items {
+      display: flex;
+      gap: 8px;
+      white-space: nowrap;
+      padding-top: 20px;
+      padding-bottom: 10px;
+    }
+  
+    @media only screen and (max-width: 320px) {
+      .filter-items {
+        gap: 4px;
+      }
+    }
+    
+    .scroll-icon {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: white;
+      padding: 0.5rem;
+      font-size: 28px;
+      cursor: pointer;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15); */
+    }
+    
+    .left-scroll {
+      left: 0;
+    }
+    
+    .right-scroll {
+      right: 0;
+    }
+  
+    @media (max-width: 480px) {
+      .scroll-icon {
+        display: none; /* Hide scroll icons on mobile view */
+      }
+    }
+  
+    @media (min-width: 481px) {
+      .filter-items-wrapper {
+        padding-left: 25px; /* Padding-right for non-mobile devices */
+      }
+    }
+  
+    
+    
+    /*css for filter image*/
+    .selected-item {
+      flex-direction: column;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 144px;
+      height: 32px;
+      border-radius: 100px;
+      border: 1px solid #9C6EAA;
+      background-color: white;
+      transition: background-color 0.3s, color 0.3s;
+      cursor: pointer;
+    }
+  
+    .pak_selection-upsell-item.selected .pak_selection-checkmark {
+      background-color: #9C6EAA;
+      border-color: 2px solid #6e4695; /* Optional: Make the border the same color */
+    }
+  
+    @media only screen and (max-width: 320px) {
+      .selected-item {
+        width: 130px;
+      }
+    }
+  
+    .selected-item:hover {
+      box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    }
+  
+    /* @media only screen and (max-width: 426px) {
+      .selected-item {
+        width: 252px;
+        height: 96px;
+      }
+    } */
+    
+    #hidden_products {
+      display: none;
+    }
+    
+    .selected-item.is--active {
+      background-color: #9C6EAA;
+      color: white;
+      box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    }
+  
+    .selected-item-header {
+      color: #9C6EAA;
+      font-size: 14px;
+      font-weight: 700;
+      padding-top: 6px;
+      padding-bottom: 6px;
+      padding-left: 2px;
+      padding-right: 2px;
+  
+    }
+  
+    .selected-item.is--active .selected-item-header {
+      color: white;
+    }
+  
+    .selected-item-img {
+      position: absolute;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      top: 16px;
+      background-color: #FFF3DA;
+      width: 122px;
+      height: auto;
+      padding-right: 8px;
+      padding-left: 8px;
+      padding-top: 12px;
+      padding-bottom: 8px;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+  
+    /* @media only screen and (max-width: 426px) {
+      .selected-item-img {
+        width: 252px;
+      }
+    } */
+  
+    .selected-item-img img {
+      width: 42px;
+      height: 42px;
+    }
+  
+    /* @media only screen and (max-width: 426px) {
+      .selected-item-img img {
+        width: 60px;
+        height: 60px;
+      }
+    } */
+  
+    .swiper-container {
+      overflow: hidden;
+      width: 100%;
+      max-width: 100vw;
+    }
+    
+    .swiper-wrapper {
+      display: flex;
+      width: auto !important;
+      max-width: 100%;
+      transition: transform 0.3s ease;
+      will-change: transform;
+    }
+    
+    .swiper-slide {
+      flex-shrink: 0;
+      width: calc(100% / 2.5);
+      box-sizing: border-box;
+      margin-right: auto !important;
+    }
+  </style>
+  {%- assign class = 'bland-selv-slik' -%}
+  {%- assign s = section.settings -%}
+  {%- assign paginateBy = s.paginate -%}
+  {%- assign delivery_text = 'bland_selv.speech_bubbles.delivery' | t -%}
+  {%- assign price_limit_text = 'bland_selv.speech_bubbles.price_limit' | t -%}
+  
+    {% paginate collection.products by paginateBy %}
+  
+    {%- capture config -%}
+      {
+      "handle": "{{ collection.handle }}",
+      "totalProducts": {{ collection.all_products_count }},
+      "paginate": {{ paginateBy | json }},
+      "currentPage": {{ paginate.current_page | json }},
+      "priceLimit": {{ s.price_limit | json }},
+      "itemWidth": {{ s.width_item | json }},
+      "plusIcon": "{{ 'plus.png' | asset_url }}",
+      "minusIcon": "{{ 'minus.png' | asset_url }}"
+      }
+    {%- endcapture -%}
+  
+    <div
+      class="{{ class }}"
+      data-config='{{ config }}'
+      data-component="speechBubble">
+      <section class="{{ class }}__products">
+        <div class="section-container candySection">
+          <div class="page-container">
+            <div
+              class="filter----product filter fixed top-0  left-0 transform -translate-x-full  transition-transform duration-300 ease-in-out h-full pt-6 lg:pt-10  bg-white shadow-custom z-20"
+              data-filter-drawer
+              data-component="filterSidebar">
+              <div></div>
+              <div class="flex items-center justify-between mt-[20px] mb-4 px-5 lg:pl-[10px] type-style-p-small-bold" data-filter-close>
+                <span class="close-cus_filter">{%- render 'icon' with 'close-dark' -%}</span>
+              </div>
+              
+              <div></div>
+              <div class="filterScroll">
+                <div class="flex items-center justify-between mt-[20px] mb-4 px-5 lg:pl-[10px] type-style-p-small-bold">
+                  <span>{{ 'bland_selv.general.filter_title' | t }}</span>
+                </div>
+  
+                <div class="filter-list h-full px-5 lg:pl-[10px] lg:pr-[30px] sm:pb-0 overflow-auto">
+                  {%- assign filter_cat_arr = blank -%}
+  
+                  {%- for b in section.blocks -%}
+                    {%- case b.type -%}
+                      {%- when 'filter_type' -%}
+                      {%- assign bs = b.settings -%}
+                      {%- assign filter_cat_arr = filter_cat_arr | append: bs.category | append: ',' -%}
+                    {%- endcase -%}
+                  {%- endfor -%}
+  
+                  {%- assign filter_cat_arr = filter_cat_arr | split: ',' | uniq -%}
+  
+                  <ul>
+                    {%- for cat in filter_cat_arr -%}
+                      <li class="mb-3 last:mb-0">
+                        <div class="rounded-md shadow-filterItem">
+                          <div class="filter__item__toggle flex items-center justify-between px-3 py-[10px] border border-filterBorder rounded-md cursor-pointer" data-filter-toggle>
+                            <span class="type-style-p-small-bold">{{ cat | capitalize }}</span>
+                            <span class="flex items-center justify-center w-5 h-5 transition-transform duration-200 ease-in-out" data-filter-icon>{%- render 'icon' with 'chevron-down' -%}</span>
+                          </div>
+  
+                          <div class="filter__item__wrapper transition-maxHeight duration-300 ease-in-out overflow-hidden" data-filter-wrapper>
+                            <ul class="">
+                              {%- for b in section.blocks -%}
+                                {%- case b.type -%}
+                                  {%- when 'filter_type' -%}
+                                  {%- assign bs = b.settings -%}
+                                  {%- assign filter_cat = bs.category -%}
+                                  {%- assign filter_name = bs.filter_name -%}
+                                  {%- assign filter_id = bs.filter_id -%}
+                                  {%- assign filter_type = bs.type -%}
+  
+                                  {%- if filter_cat == cat -%}
+                                    <li
+                                      class="filter__item flex items-center justify-between px-3 py-[10px] first:pt-5 last:pb-5 cursor-pointer"
+                                      data-filter-item
+                                      data-filter-json-name-all
+                                      data-filter-type="{{ filter_type }}"
+                                      data-filter-id="{{ filter_id }}"
+                                      data-filter-name="{{ filter_name }}">
+                                      <p class="transition-color duration-100 ease-out type-style-p-small-regular">{{ filter_name }}</p>
+                                      <div class="filter__item__dot w-2 h-2 ml-5 border-2 border-orange rounded-full transition-color duration-100 ease-out"></div>
+                                    </li>
+                                  {%- endif -%}
+                                {%- endcase -%}
+                              {%- endfor -%}
+                            </ul>
+                          </div>
+                        </div>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              </div>
+              <!-- /filter-list -->
+            </div>
+  
+            {%- if s.title != blank -%}
+              <div class="row">
+                <div class="col-12">
+                  <h2 class="candyHeadline type-style-h2-regular">{{ s.title }}</h2>
+                  {% render 'cl-usp-list' %}
+                </div>
+              </div>
+            {%- endif -%}
+  
+            <!-- Filter list header for specific collections -->
+            <div class="filter-container bg-white">
+            
+            <div class="scroll-icon left-scroll hidden left-0 top-1/2 transform -translate-y-1/2 p-2">
+                &#10094;
+            </div>
+            <div class="scroll-icon right-scroll hidden right-0 top-1/2 transform -translate-y-1/2 p-2">
+                &#10095;
+            </div> 
+            
+            <div class="relative filter-items-wrapper">
+                <div class="flex filter-items">
+                {%- for b in section.blocks -%}
+                    {%- case b.type -%}
+                    {%- when 'filter_type' -%}
+                    {%- assign bs = b.settings -%}
+                    {%- assign filter_cat = bs.category -%}
+                    {%- assign filter_name = bs.filter_name -%}
+                    {%- assign filter_id = bs.filter_id -%}
+                    {%- assign filter_type = bs.type -%}
+            
+                    {%- if filter_cat == "kategori" -%}
+                        <div
+                        id="filter_json"
+                        class="selected-item cursor-pointer"
+                        data-filter-item
+                        data-filter-json-name
+                        data-filter-cat="{{ filter_cat }}"
+                        data-filter-type="{{ filter_type }}"
+                        data-filter-id="{{ filter_id }}"
+                        data-filter-name="{{ filter_name }}">
+                        <span class="selected-item-header">{{ filter_name | capitalize }}</span>
+                        {% comment %} <div class="selected-item-img">
+                            <img src="{{ 'chocolate.svg' | asset_url }}" alt="Chocolate" loading="eager">
+                            <img src="{{ 'chocolate2.svg' | asset_url }}" alt="Chocolate" loading="eager">
+                            <img src="{{ 'chocolate3.svg' | asset_url }}" alt="Chocolate" loading="eager">
+                        </div> {% endcomment %}
+                        </div>
+                    {%- endif -%}
+                    {%- endcase -%}
+                {%- endfor -%}
+                </div>
+            </div>
+            </div>
+            <div class="row pickNmix_row pickNmix_rowAllproducts" id="pickNmix_row">
+              {% comment %} <div class="col-12">
+  
+                {%- comment -%}
+                <ul class="{{ class }}__products-wrapper flex flex-wrap -mt-8 -ml-2" data-product-list>
+                {%- for product in collection.products -%}
+  
+                Products are loaded with javascript 
+                /js/custom/blandSelvSlik.js
+  
+                {%- endfor -%}
+                </ul>
+                {%- endcomment -%}
+                <div class="candyItems " data-product-list></div> 
+              </div> {% endcomment %}
+  
+              <div class="col-12" id="collection-handle" data-collections-handle="{{ collection.handle }}">
+                  <div class="grid candyItemsCategorized" data-product-filtered-list></div>
+              </div>
+  
+  
+            </div>
+  
+          <!-- modal search -->
+              <div class="mask-cus_modal" role="dialog" aria-label="Product search"></div>
+                <div class="cus_modal" role="alert">
+  
+       <div class="filter-list h-full px-5 lg:pl-[10px] lg:pr-[30px] sm:pb-0 overflow-auto">
+                <input placeholder="Søg efter slik her" type="text" id="filter-search" class="flex px-3 py-[10px] border border-filterBorder rounded-md"></input>
+              </div>
+                  <button class="close-cus_modal" id="close-cus_modal" role="button">X</button>
+                </div>
+          <!-- end modal search -->
+      
+            <div class="row">
+              <div class="col-12">
+                <div class="flex justify-center load-more-holder">
+                  <button  data-load-more>
+                  </button>
+                </div>
+              </div>
+  
+            </div>
+          </div>
+        </div>
+  
+        <div class="product-card__info fixed top-0 left-0 w-full h-screen flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-200 ease-out z-100" data-info-modal>
+          <div class="overlay relative max-w-[90%] rounded-md">
+            <div class="product-card__info__inner relative max-w-xl max-h-[75vh] !rounded-md bg-white text-xs sm:text-base shadow-custom">
+              <div class="product-card__info__header flex items-center justify-between px-4 py-2 bg-lightPink rounded-t-md">
+                <div class="flex items-center justify-center">
+                  <img
+                    class="block w-12 h-12 mr-4 md:mr-7"
+                    src=""
+                    alt=""
+                    data-info-modal-image>
+                  <span class="max-w-[80%] text-purple font-bold" data-info-modal-title></span>
+                </div>
+                <span class="cursor-pointer" data-close-info>{%- render 'icon' with 'close' -%}</span>
+              </div>
+  
+              <div class="product-card__info__wrapper max-h-[60vh] p-4 text-purple overflow-auto" data-info-modal-description>{%- comment -%}
+                Info content is inserted via js
+                {%- endcomment -%}
+              </div>
+              
+              <div id="hidden_products"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+  
+      <section class="{{ class }}__sticky fixed left-0 transform transition-transform duration-300 ease-out z-50 w-full" data-sticky-bar>
+        <div class="{{ class }}__sticky__filter-button flex justify-start" data-sticky-filter-btn>
+          <div class="max767">
+            <button class="buttonCorners flex items-center justify-center w-full h-[46px] font-bold text-2xs uppercase rounded-md filter_icon-sticky" data-filter-button aria-label="Open filters">
+              <span class="mr-[6px]">{%- render 'icon' with 'filter' -%}</span>
+            </button>
+            <div id="filter-search-icon2" class="show-cus_modal2 " aria-haspopup="true"><span id="filter-iconAllProdBtn2">{%- render 'icon' with 'search-light' -%}</span></div>
+          </div>
+        </div>
+        <div style="background-color: var(--brandDarkPurple);">
+          <div class="page-container" id="cus_sticky-total-btn" data-sticky-total-btn>
+            <div class="row">
+              <div class="col-12 hideOnMobile">
+                <div class="bottomBar valignMiddle">
+                  <div class="leftSideBar" style="width: 40%;">
+                    <div class="barGramText type-style-p-small-regular">
+                      {{ 'bland_selv.general.grams' | t }}
+                      <span data-gram-elem></span>.
+                    </div>
+                    <div class="barPriceText type-style-p-bold">
+                      <span>
+                        {{ 'bland_selv.general.price' | t }}
+                      </span>
+                      <span data-total-price-elem></span>.
+                    </div>
+                  </div>
+                  <div class="rightSideBar" style="width: 60%;">
+                 <!-- easter egg icon in sticky bar -->
+                 <div class="filters-fixed" id="easter_egg_icon-sticky">
+                    <button class="klaviyo_form_trigger js-confetti"  onclick="applyDiscount()"><img class="easter_egg" src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/Untitled_design__7_-removebg.png?v=1708669904" alt="easter egg"></button>
+                 </div>
+                 <!-- filter icon in sticky bar -->
+                 <div class="filters-fixed" id="filter_icon-sticky">
+                    <div class="filters">
+                      <div class="filter-search cursor-pointer" data-filter-button=""></div>
+                      <div class="filter-category cursor-pointer" data-filter-button="">
+                        <span id="filter-iconAllProdBtn3" class="rounded mr-[6px]"><svg class="Icon Icon--filter" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <line x1="0.5" y1="1.71429" x2="11.5" y2="1.71429" stroke="#5D2E8E" stroke-linecap="round"></line> <line x1="0.5" y1="5.71429" x2="11.5" y2="5.71429" stroke="#5D2E8E" stroke-linecap="round">
+                            </line> <line x1="0.5" y1="9.71429" x2="11.5" y2="9.71429" stroke="#5D2E8E" stroke-linecap="round"></line> <circle cx="7.5" cy="1.71429" r="1.5" fill="#5D2E8E"></circle> 
+                            <circle cx="3.5" cy="5.71429" r="1.5" fill="#5D2E8E">
+                            </circle> <circle cx="10.5" cy="9.71429" r="1.5" fill="#5D2E8E"></circle>
+                          </svg></span>
+                      </div>
+                    </div>
+                  </div>
+  
+      
+                    <div id="filter-search-icon" class="show-cus_modal " aria-haspopup="true"><span id="filter-iconAllProdBtn">{%- render 'icon' with 'search-light' -%}</span></div>
+                    <button class="barSeeBagButton type-style-button-text cursor-pointer" data-toggle-visual-bag>{{ 'bland_selv.general.see_bag' | t }}</button>
+                    <button
+                      class="barColoseBagButton type-style-button-text cursor-pointer" id="LeftbarColoseBagButton" 
+                      disabled
+                      data-submit-button>{{ 'bland_selv.general.bag_empty' | t }}</button>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 hideOnDesktop">
+                <div class="bottomBar valignMiddle">
+                  <div class="flex" style="width: 100%;
+                                                                                                                                      display: flex;
+                                                                                                                                      flex-direction: row;
+                                                                                                                                      flex-wrap: nowrap;
+                                                                                                                                      align-content: center;
+                                                                                                                                      justify-content: space-between;
+                                                                                                                                      align-items: center;">
+                    <div class="barGramText type-style-p-small-regular">
+                      <span>{{ 'bland_selv.general.grams' | t }}</span>
+                      <span data-gram-elem-mobile></span>.
+                    </div>
+                    <div class="barPriceText type-style-p-bold">
+                      <span>
+                        {{ 'bland_selv.general.price' | t }}
+                      </span>
+                      <span data-total-price-elem-mobile></span>.
+                    </div>
+                  </div>
+                  <div class="flex" style="width: 100%;">
+                    <button class="barSeeBagButton cursor-pointer" data-toggle-visual-bag>{{ 'bland_selv.general.see_bag' | t }}</button>
+                    <button
+                      class="barColoseBagButton cursor-pointer" id="LeftbarColoseBagButtonMb" 
+                      disabled
+                      data-submit-button>{{ 'bland_selv.general.bag_empty' | t }}</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  
+    {%- comment -%}
+    Visual bag
+    {%- endcomment -%}<div
+      class="{{ class }}__visual-bag fixed top-0 left-0 w-full h-full pointer-events-none z-[46]"
+      data-component="visualBag"
+      data-visual-bag-wrapper>
+      <div class="page-width relative h-full">
+        <div id="visual-bag__close_cus" class="{{ class }}__visual-bag__inner absolute right-0 sm:right-[17px] md:right-[40px] left-0 sm:left-[unset] bottom-[80px] sm:bottom-[80px] max-h-[55vh] lg:max-h-[50vh] max-w-full sm:min-w-[500px] rounded-tl-md rounded-tr-md bg-white transition-transform ease-out duration-300 transform translate-y-[200%] shadow-subtle" data-visual-bag-inner>
+          <div class="relative pb-10">
+            <div class="flex items-center justify-between px-[35px] py-[15px] rounded-tl-md rounded-tr-md popup-header">
+              <p class="font-body font-bold text-[30px] leading-[1] type-style-card-h">{{ 'bland_selv.general.your_bag' | t }}</p>
+  
+              <div id="visual-bag__close_cusBtn" class="{{ class }}__visual-bag__close flex items-center cursor-pointer" data-close-visual-bag>
+                <span class="mr-[10px] font-heading font-bold text-sm type-style-card-h">{{ 'bland_selv.general.hide' | t }}</span>
+                {%- render 'icon' with 'close-dark' -%}
+              </div>
+            </div>
+  
+            <ul class="{{ class }}__visual-bag__list h-[45vh] lg:h-[43vh] pt-4 pb-[70px] lg:pb-3 px-[15px] overflow-auto" data-visual-bag></ul>
+            <div class="custom-scrollbar" data-custom-scrollbar></div>'
+          </div>
+        </div>
+      </div>
+      <!-- /page-width -->
+    </div>
+  
+    {%- comment -%}
+    Name prompt modal
+    {%- endcomment -%}{%- comment -%}
+    <div class="{{ class }}__name-prompt fixed top-0 left-0 w-full h-screen flex items-center justify-center z-50" data-name-prompt>
+    <div class="{{ class }}__name-prompt__inner flex flex-col relative p-9 rounded-md bg-white shadow-custom">
+    <div class="{{ class }}__name-prompt__close absolute" data-name-prompt-close>
+    {%- render 'icon' with 'close' -%}
+    </div>
+    <p class="mb-3 font-body font-semibold text-2xl">{{ 'bland_selv.name_prompt.write_name' | t }}</p>
+    <input class="mb-5" type="text" placeholder="{{ 'bland_selv.name_prompt.name_placeholder' | t }}" data-name-prompt-input>
+    <button class="btn" type="button" onclick="addPushEvent()" data-final-submit>
+    {{ 'bland_selv.name_prompt.submit' | t }}
+    </button>
+    </div>
+    </div>
+    {%- endcomment -%}
+      <div class="{{ class }}__name-prompt fixed top-0 left-0 w-full h-screen flex items-center justify-center z-50" data-name-prompt>
+      <div class="{{ class }}__name-prompt__inner flex flex-col relative p-9 rounded-md bg-white shadow-custom">
+        <div class="{{ class }}__name-prompt__close absolute" data-name-prompt-close>
+          {%- render 'icon' with 'close' -%}
+        </div>
+  
+        <div class="max-w-xs">
+          <h3 class="mb-3 text-center type-style-h3-bold">{{ 'bland_selv.name_prompt.write_name' | t }}</h3>
+          <p class="mb-3 text-center type-style-p-regular">{{ 'bland_selv.name_prompt.write_description' | t }}</p>
+        </div>
+        <input
+          class="mb-5"
+          type="text"
+          placeholder="{{ 'bland_selv.name_prompt.name_placeholder' | t }}"
+          data-name-prompt-input>
+        <button
+          class="btn type-style-button-text"
+          type="button"
+          onclick="addPushEvent()"
+          data-final-submit disabled>
+          {{ 'bland_selv.name_prompt.submit' | t }}
+        </button>
+  
+        <p class="text-center type-style-p-small-regular">
+          <a
+            data-name-prompt-skip style="opacity: 0; pointer-events: none;"
+            class="underline underline-offset-1"
+            href="javascript:void(0);">{{ 'bland_selv.name_prompt.skip' | t }}</a>
+        </p>
+      </div>
+    </div>
+  
+      <!-- bag n bowl selection -->
+      <div class="{{ class }}__bagbowl fixed top-0 left-0 w-full h-screen flex items-center justify-center z-50">
+      <div class="{{ class }}____bagbowl__inner flex flex-col relative p-9 rounded-md bg-white shadow-custom">
+        <div class="{{ class }}____bagbowl__close absolute" id="bagNbowlclose">
+          {%- render 'icon' with 'close' -%}
+        </div>
+  
+        <div class="max-w-xs">
+          <h3 class="mb-3 text-center type-style-h3-bold">Vælg indpakning</h3>
+          <p class="mb-3 text-center type-style-p-regular">Hvordan skal dette slikmiks pakkes?</p>
+        </div>
+  
+        <div data-id="47811321463115" id="pak_ipose" class="pak_selection-upsell-item first-item" onclick="pak_ipose()">
+            <div class="pak_selection-box-button">
+                <label class="pak_selection-radio-container">
+                    <span class="pak_selection-checkmark"></span>
+                </label>
+                <label class="type-style-card-desc-bold">Pak i pose</label>
+            </div>
+            <div class="pak_selection-box-label">
+                <img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/73fd3a59-eecf-42b9-9b50-8da0c2904713.png?v=1717052550" style="max-width: 80px;">
+            </div>
+        </div>
+        
+        <div data-id="47814435930443" id="pak_ibox" class="pak_selection-upsell-item first-item" onclick="pak_ibox()">
+            <div class="pak_selection-box-button">
+                <label class="pak_selection-radio-container">
+                    <span class="pak_selection-checkmark"></span>
+                </label>
+                <label class="type-style-card-desc-bold">Pak i bøtte <span>(+10 kr.)</span></label>
+            </div>
+            <div class="pak_selection-box-label">
+                <img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/indpakning_boette_1.png?v=1716256556" style="max-width: 80px;">
+            </div>
+        </div>
+  
+        <button
+          class="btn type-style-button-text" data-submit-button
+          type="button" id="addbagName">
+          Add bag name
+        </button>
+      </div>
+    </div>
+  <!-- bag n bowl selection end  -->
+      
+    {%- comment -%}
+    Re Name prompt modal
+    {%- endcomment -%}<div class="{{ class }}__name-prompt fixed top-0 left-0 w-full h-screen flex items-center justify-center z-50" data-ask-rename-prompt>
+      <div class="{{ class }}__name-prompt__inner flex flex-col relative p-9 rounded-md bg-white shadow-custom">
+        <div
+          class="{{ class }}__name-prompt__close absolute"
+          data-ask-rename-prompt-close
+          style="display: none;">
+          {%- render 'icon' with 'close' -%}
+        </div>
+  
+        <div class="max-w-xs">
+          <h3 class="mb-3 text-center type-style-h3-bold" data-ask-rename-headline>{{ "bland_selv.rename_prompt.title" | t | strip_html }}</h3>
+          <p class="mb-3 text-center type-style-p-regular" data-ask-rename-description>{{ "bland_selv.rename_prompt.description" | t | strip_html }}</p>
+        </div>
+  
+        <div class="btn-groups mt-3">
+          <button
+            class="btn type-style-button-text"
+            type="button" disabled style="opacity: 0.5"
+            data-ask-rename-submit>{{ "bland_selv.rename_prompt.accept" | t | strip_html }}</button>
+  
+          <button
+            class="btn type-style-button-text"
+            type="button"
+            data-ask-rename-decline>
+            {{ 'bland_selv.rename_prompt.decline' | t | strip_html }}
+          </button>
+        </div>
+  
+      </div>
+    </div>
+  
+    {%- comment -%}
+    Success modal
+    {%- endcomment -%}<div class="{{ class }}__success-modal fixed top-0 left-0 w-full h-screen flex items-center justify-center z-50" data-success-modal>
+      <div class="{{ class }}__success-modal__inner relative p-9 rounded-md bg-white shadow-custom">
+        <p class="max-w-xs mb-1 font-body font-semibold text-2xl">{{ 'bland_selv.general.success' | t }}</p>
+        <p class="mb-5 font-body">{{ 'bland_selv.general.what_now' | t }}</p>
+        <div class="flex-button items-center justify-center">
+          <a href="/collections/{{ collection.handle }}" class="btn btn-full-width mx-0 mb-2 type-style-button-text" id="mixAgain">{{ 'bland_selv.general.mix_again' | t }}</a>
+          <a
+            data-component="cleanPose"
+            href="/cart"
+            class="btn bg-purple btn-full-width mx-0 type-style-button-text"
+            id="go-to-cart"
+            >{{ 'bland_selv.general.go_to_cart' | t }}</a>
+        </div>
+      </div>
+    </div>
+  
+  {% endpaginate %}
+  
+  <script>
+      var jqmsg = document.createElement('script');
+      jqmsg.src = "https://code.jquery.com/jquery-3.6.4.min.js";
+      jqmsg.onload = function() {
+        jQuery.noConflict();
+        jQuery(document).ready(function($) {
+          
+         
+          $('body').on('click', function() {
+            $('body').removeClass('drawer_locked3');
+          });
+          
+          $('#LeftbarColoseBagButton').click(function(){
+            $('body').addClass('openbagNbowl');
+            $('#pak_ibox').removeClass('selected');
+            $('.product-card__info').removeClass('is--visible');
+            $('#pak_ipose').removeClass('selected');
+            // $(`[data-qty-id="47811321463115"] [data-qty-minus]`).click();
+            // $(`[data-qty-id="47814435930443"] [data-qty-minus]`).click();
+            $('html').removeClass('drawer_locked3');
+            $(`[data-close-visual-bag]`).click();
+            $('[data-final-submit]').prop('disabled', true);
+          });
+          $('#LeftbarColoseBagButtonMb').click(function(){
+            $('body').addClass('openbagNbowl');
+            $('#pak_ibox').removeClass('selected');
+            $('.product-card__info').removeClass('is--visible');
+            $('#pak_ipose').removeClass('selected');
+            // $(`[data-qty-id="47811321463115"] [data-qty-minus]`).click();
+            // $(`[data-qty-id="47814435930443"] [data-qty-minus]`).click();
+            $('html').removeClass('drawer_locked3');
+            $(`[data-close-visual-bag]`).click();
+            $('[data-final-submit]').prop('disabled', true);
+          });
+          $('#bagNbowlclose').click(function(){
+            $('body').removeClass('openbagNbowl');
+          });
+          
+          $('[data-final-submit]').click(function(){
+            $('body').removeClass('openNameprompt');
+            $('body').removeClass('openreNameprompt');
+            $('body').removeClass('enableopenNameprompt');
+            $('#pak_ibox').removeClass('selected');
+            $('#pak_ipose').removeClass('selected');
+          });
+          $('[data-ask-rename-decline]').click(function(){
+            $('body').addClass('openreNameprompt');
+          });
+          $('[data-name-prompt-close]').click(function(){
+            $('body').removeClass('openNameprompt');
+            $('body').removeClass('enableopenNameprompt');
+          });
+          let selectedDataId = '';
+  
+          window.pak_ipose = function() {
+            $('#pak_ibox').removeClass('selected');
+            $('#pak_ipose').addClass('selected');
+            $('body').addClass('enableopenNameprompt');
+            selectedDataId = '47811321463115';
+            window.localStorage.setItem('bagNBowlData', JSON.stringify({
+              amount:1,
+              initPrice:0,
+              initWeight:0,
+              price:0,
+              title:"Pak i pose",
+              weight: 0,
+              count:1,
+              id:47811321463115,
+              img:"//www.slikekspressen.dk/cdn/shop/files/73fd3a59-eecf-42b9-9b50-8da0c2904713.png?v=1717052550"})
+            );
+          };
+      
+          window.pak_ibox = function() {
+            $('#pak_ipose').removeClass('selected');
+            $('#pak_ibox').addClass('selected');
+            $('body').addClass('enableopenNameprompt');
+            selectedDataId = '47814435930443';
+            window.localStorage.setItem('bagNBowlData', JSON.stringify({
+              amount:1,
+              initPrice:1000,
+              initWeight:0,
+              price:1000,
+              title:"Pak i bøtte",
+              weight: 0,
+              count:1,
+              id:47814435930443,
+              img:"//www.slikekspressen.dk/cdn/shop/files/indpakning_boette_1.png?v=1716256556"})
+            );
+          };
+  
+          $('#addbagName').click(function(){
+            $('body').removeClass('openbagNbowl');
+            $('body').addClass('openNameprompt');
+            $(`[data-add-to-bag][data-id="${selectedDataId}"]`).click();
+            $('[data-name-prompt-input]').val('');
+          });
+  
+          $('#mixAgain').click(function(){
+            $(`[data-visual-bag] [data-remove]`).click();
+          });
+  
+          $('[data-name-prompt-input]').on('input', function() {
+              if ($(this).val().trim() !== '') {
+                  $('[data-final-submit]').prop('disabled', false);
+              } else {
+                  $('[data-final-submit]').prop('disabled', true);
+              }
+          });
+      
+        });
+      };
+  
+      document.body.appendChild(jqmsg);
+  </script> 
+  
+  <!--easter_egg TRIGGER-->
+  <script>
+  var jq = document.createElement('script');
+  jq.src = "https://code.jquery.com/jquery-3.6.4.min.js";
+  jq.onload = function() {
+    jQuery.noConflict();
+    jQuery(document).ready(function($) {
+      $(document).on('click', '[data-id="47449666289995"]', function() {
+        $('.klaviyo_form_trigger').click();
+      });
+    });
+  };
+  
+  document.body.appendChild(jq);
+  
+  
+  </script>
+  <script type="text/javascript">
+      document.querySelector('.klaviyo_form_trigger').addEventListener('click', function (){
+          window._klOnsite = window._klOnsite || [];
+          window._klOnsite.push(['openForm', 'WeHSdi']);
+      });
+  </script>
+  <script>
+        function applyDiscount() {
+          // Use JavaScript to make an asynchronous request
+          var xhr = new XMLHttpRequest();
+  
+          // Define the URL with the discount code and redirect
+          var url = "https://www.slikekspressen.dk/discount/easter_eggText?redirect=/collections/bland-selv-slik";
+  
+          // Open the request
+          xhr.open("GET", url, true);
+  
+          // Set up the callback function to handle the response
+          xhr.onreadystatechange = function () {
+              if (xhr.readyState == 4 && xhr.status == 200) {
+                  // Optionally, you can handle the response here
+                  console.log("Discount applied successfully!");
+              }
+          };
+  
+          // Send the request
+          xhr.send();
+      }
+  
+  
+  /* confetti cannon effect made with: https://www.kirilv.com/canvas-confetti/ */
+  
+  const sound = document.getElementById("sound");
+  const triggers = document.querySelectorAll(".js-confetti");
+  const defaults = {
+    disableForReducedMotion: true
+  };
+  
+  function fire(particleRatio, opts) {
+    confetti(
+      Object.assign({}, defaults, opts, {
+        particleCount: Math.floor(200 * particleRatio)
+      })
+    );
+  }
+  
+  function confettiExplosion(origin) {
+    fire(0.25, {
+      spread: 26,
+      startVelocity: 55,
+      origin
+    });
+    fire(0.2, {
+      spread: 60,
+      origin
+    });
+    fire(0.35, {
+      spread: 100,
+      decay: 0.91,
+      origin
+    });
+    fire(0.1, {
+      spread: 120,
+      startVelocity: 25,
+      decay: 0.92,
+      origin
+    });
+    fire(0.1, {
+      spread: 120,
+      startVelocity: 45,
+      origin
+    });
+  }
+  
+  Array.from(triggers).forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      // Add a delay of 500 milliseconds before triggering the confetti explosion
+      setTimeout(() => {
+        const rect = trigger.getBoundingClientRect();
+        const center = {
+          x: rect.left + rect.width / 2,
+          y: rect.top + rect.height / 2
+        };
+        const origin = {
+          x: center.x / window.innerWidth,
+          y: center.y / window.innerHeight
+        };
+  
+        if (sound) {
+          sound.currentTime = 0;
+          sound.play();
+        }
+        confettiExplosion(origin);
+      }, 100);
+    });
+  });
+  
+  
+  </script>
+  <!--search filter-->
+  <script>
+     <!-- click search icon and show all the products -->
+          function handleFilterSearchIconClick() {
+          var pickNmixRowElement = document.getElementById('pickNmix_row');
+  
+          if (pickNmixRowElement) {
+              pickNmixRowElement.classList.remove('pickNmix_rowAllproducts');
+          }
+      }
+  
+  
+            var filterSearchIconElement4 = document.getElementById('close-cus_modal');
+      if (filterSearchIconElement4) {
+          filterSearchIconElement4.addEventListener('click', handleFilterSearchIconClick);
+      }
+  
+    
+      var filterSearchIconElement = document.getElementById('filter-iconAllProdBtn');
+      if (filterSearchIconElement) {
+          filterSearchIconElement.addEventListener('click', handleFilterSearchIconClick);
+      }
+  
+  var filterSearchIconElement2 = document.getElementById('filter-iconAllProdBtn2');
+      if (filterSearchIconElement2) {
+          filterSearchIconElement2.addEventListener('click', handleFilterSearchIconClick);
+      }
+  var filterSearchIconElement3 = document.getElementById('filter-iconAllProdBtn3');
+      if (filterSearchIconElement3) {
+          filterSearchIconElement3.addEventListener('click', handleFilterSearchIconClick);
+      }
+  
+    
+  function handleCandyItems() {
+    var itemsPerPage = 30;
+    var currentPage = 3;
+    var allowPagination = true;
+  
+    function showMoreItems() {
+      var from = currentPage * itemsPerPage;
+      var to = from + itemsPerPage;
+  
+      {% comment %} $('.candyItems .candyBox').slice(from, to).fadeIn(); {% endcomment %}
+      $('.candyItems .candyItemsCategorized .candyBox').slice(from, to).fadeIn();
+      currentPage++;
+    }
+  
+    function loadInitialItems() {
+      showMoreItems();
+      allowPagination = true;
+    }
+  
+    window.onload = function() {
+      setTimeout(function() {
+        loadInitialItems();
+  
+        var event = new MouseEvent('mousemove', {
+          bubbles: true,
+          cancelable: true,
+          clientX: window.innerWidth / 2,
+          clientY: window.innerHeight / 2
+        });
+        document.dispatchEvent(event);
+      }, 1000);
+    };
+  
+    $(window).scroll(function() {
+      if (allowPagination) {
+        var scrollPercent = ($(window).scrollTop() / ($(document).height() - $(window).height())) * 100;
+  
+        if (scrollPercent > 80) {
+          showMoreItems();
+        }
+      }
+    });
+  
+    $("#filter-search").on("input", function() {
+      allowPagination = false;
+    });
+  
+   // Add event listener for closing the modal
+    $(".close-cus_modal").on("click", function() {
+      allowPagination = true;
+      loadInitialItems();
+      $("#filter-search").val("");
+      $("#pickNmix_row").addClass("pickNmix_rowFirst20");
+    });
+  
+     $("#filter-iconAllProdBtn").on("click", function() {
+      $("#pickNmix_row").removeClass("pickNmix_rowFirst20");
+    });
+  $("#filter-iconAllProdBtn2").on("click", function() {
+      $("#pickNmix_row").removeClass("pickNmix_rowFirst20");
+    });
+  
+  }
+  
+  var jq = document.createElement('script');
+  jq.src = "https://code.jquery.com/jquery-3.6.0.min.js";
+  jq.onload = function() {
+    $(document).ready(function() {
+      handleCandyItems();
+    });
+  };
+  
+  document.body.appendChild(jq);
+  
+  // if (window.history.replaceState) {
+  //   window.history.replaceState(null, null, window.location.pathname);
+  // }
+  
+  
+  
+       <!-- overlay -->
+          function checkListAndUpdateButton() {
+          var ulElement = document.querySelector('.bland-selv-slik__visual-bag__list');
+            var cusdrawerElement = document.querySelector('html');
+  
+          if (ulElement && ulElement.querySelectorAll('li').length === 0) {
+            cusdrawerElement.classList.remove('drawer_locked3');
+  
+            var buttoncloseElement = document.getElementById('visual-bag__close_cusBtn'); // Replace 'yourButtonId' with the actual ID of your button
+     if (buttoncloseElement) {
+        buttoncloseElement.click(); 
+     }
+          } else {
+              btnElement.classList.remove('is--hidden');
+          }
+      }
+  
+      checkListAndUpdateButton();
+      var observer = new MutationObserver(function () {
+          checkListAndUpdateButton();
+      });
+      var targetNode = document.querySelector('.bland-selv-slik__visual-bag__list');
+      var config = { childList: true, subtree: true };
+      observer.observe(targetNode, config);
+  
+  
+  <!--remove sticky button when no products into the bag-->
+    function checkListAndUpdateButton() {
+          var ulElement = document.querySelector('.bland-selv-slik__visual-bag__list');
+          var btnElement = document.getElementById('cus_sticky-total-btn');
+  
+          if (ulElement && ulElement.querySelectorAll('li').length === 0) {
+              btnElement.classList.add('is--hidden');
+            document.getElementById("LeftbarColoseBagButton").innerHTML = "DIN POSE ER TOM";
+            document.getElementById("LeftbarColoseBagButtonMb").innerHTML = "DIN POSE ER TOM";
+          } else {
+              btnElement.classList.remove('is--hidden');
+          }
+      }
+  
+      checkListAndUpdateButton();
+      var observer = new MutationObserver(function () {
+          checkListAndUpdateButton();
+      });
+      var targetNode = document.querySelector('.bland-selv-slik__visual-bag__list');
+      var config = { childList: true, subtree: true };
+      observer.observe(targetNode, config);
+    
+  <!-- modal search -->
+  
+    document.addEventListener("DOMContentLoaded", function () {
+      const showBtn = document.querySelector(".show-cus_modal");
+      const showBtn2 = document.querySelector(".show-cus_modal2");
+      const maskModal = document.querySelector(".mask-cus_modal");
+      const cus_modal = document.querySelector(".cus_modal");
+      const closeBtn = document.querySelector(".close-cus_modal");
+      const filter_close = document.querySelector(".filter----product");
+  
+      function openModal() {
+        maskModal.classList.add("active");
+        cus_modal.classList.add("cus_modal-active");
+        filter_close.classList.add("-translate-x-full");
+        
+        // Auto-focus the search input
+        setTimeout(() => {
+          const searchInput = document.getElementById('filter-search');
+          if (searchInput) {
+            searchInput.focus();
+          }
+        }, 100);
+      }
+  
+      function closeModal() {
+        maskModal.classList.remove("active");
+        cus_modal.classList.remove("cus_modal-active");
+      }
+  
+      $("#filter-iconAllProdBtn3").on("click", function() {
+        const cus_modal = document.querySelector(".cus_modal");
+        cus_modal.classList.remove("cus_modal-active");
+    });
+  
+      showBtn.addEventListener("click", openModal);
+      showBtn2.addEventListener("click", openModal);
+      closeBtn.addEventListener("click", closeModal);
+      maskModal.addEventListener("click", closeModal);
+  
+      document.addEventListener("keyup", function (e) {
+        if (e.key === "Escape") closeModal();
+      });
+    });
+  
+  <!-- end modal search -->
+  
+  
+  
+    <!-- search -->
+  const input = document.getElementById('filter-search');
+  
+  input.addEventListener('keyup', () => {
+    const filter = input.value.toUpperCase();
+    const ulp = document.querySelector('.candyItems'); // Changed querySelectorAll to querySelector
+    const lip = ulp?.querySelectorAll('.candyBox');
+  
+    for (let i = 0; i < lip?.length; i++) {
+      const ap = lip[i].querySelector('.candyBoxName'); // Changed querySelectorAll to querySelector
+      const textValue = ap.textContent || ap.innerText;
+      const textUpperCase = textValue.toUpperCase();
+      if (textUpperCase.includes(filter)) {
+        lip[i].style.display = ''; // Show the candy box
+      } else {
+        lip[i].style.display = 'none'; // Hide the candy box
+      }
+    }
+  });
+  
+  <!-- search for categorized candy items -->
+  
+    //Define mobile width
+    const isMobileView = window.innerWidth <= 480;
+      if(isMobileView) {
+        input.addEventListener('keyup', () => {
+          const filter = input.value.toUpperCase();
+      
+          // Select the candy items container
+          const ulp = document.querySelector('.candyItemsCategorized');
+      
+          const categoryHeaders = ulp.querySelectorAll('h2');
+          const candyItemsContainers = ulp.querySelectorAll('.candyFiltered');
+      
+          // Loop through each candy items container and its corresponding h2 header
+          candyItemsContainers.forEach((candyItemsContainer, index) => {
+              const swiperSlides = candyItemsContainer.querySelectorAll('.swiper-slide');
+              let itemsAvailable = false;
+      
+              swiperSlides.forEach((swiperSlide) => {
+                  const candyBoxes = swiperSlide.querySelectorAll('.candyBox');
+                  let slideHasVisibleItems = false;
+      
+                  candyBoxes.forEach((candyBox) => {
+                      const candyBoxName = candyBox.querySelector('.candyBoxName');
+                      const textValue = candyBoxName.textContent || candyBoxName.innerText;
+                      const textUpperCase = textValue.toUpperCase();
+      
+                      if (textUpperCase.includes(filter)) {
+                          candyBox.style.display = '';
+                          slideHasVisibleItems = true;
+                          itemsAvailable = true;
+                      } else {
+                          candyBox.style.display = 'none';
+                      }
+                  });
+      
+                  // Hide the swiper-slide content if no candy boxes within it are visible
+                  swiperSlide.style.display = slideHasVisibleItems ? '' : 'none';
+              });
+      
+              // Show or hide the category header based on the availability of items
+              if (categoryHeaders[index]) {
+                  categoryHeaders[index].style.display = itemsAvailable ? 'block' : 'none';
+              }
+      
+              // Hide the entire container if no items are available
+              candyItemsContainer.style.display = itemsAvailable ? '' : 'none';
+      
+              // Update the swiper instance after modifying slide visibility
+              const swiperInstance = candyItemsContainer.swiper;
+              if (swiperInstance) {
+                  swiperInstance.update();
+              }
+          });
+      });
+      
+      } else {
+        input.addEventListener('keyup', () => {
+          const filter = input.value.toUpperCase();
+      
+          // Select the candy items container
+          const ulp = document.querySelector('.candyItemsCategorized'); 
+          
+          const categoryHeaders = ulp.querySelectorAll('h2');
+          const candyItemsContainers = ulp.querySelectorAll('.candyFiltered');
+          
+          // Loop through each candy items container and its corresponding h2 header
+          candyItemsContainers.forEach((candyItemsContainer, index) => {
+            const candyBoxes = candyItemsContainer.querySelectorAll('.candyBox');
+            let itemsAvailable = false;
+      
+            candyBoxes.forEach((candyBox) => {
+              const candyBoxName = candyBox.querySelector('.candyBoxName');
+              const textValue = candyBoxName.textContent || candyBoxName.innerText;
+              const textUpperCase = textValue.toUpperCase();
+      
+              if (textUpperCase.includes(filter)) {
+                candyBox.style.display = '';
+                itemsAvailable = true;
+              } else {
+                candyBox.style.display = 'none';
+              }
+            });
+      
+            // Show or hide the category header based on the availability of items
+            if (categoryHeaders[index]) {
+              categoryHeaders[index].style.display = itemsAvailable ? 'block' : 'none';
+            }
+          });
+        });
+      }
+  
+      //Reset categorized search filter
+      document.addEventListener("DOMContentLoaded", function() {
+        const input = document.getElementById('filter-search');
+        const filterCloseSearch = document.getElementById("close-cus_modal");
+      
+  
+        function resetFilter() {
+          if (input) {
+            input.value = '';
+            const filter = '';
+            const ulp = document.querySelector('.candyItemsCategorized'); 
+            const categoryHeaders = ulp.querySelectorAll('h2');
+            const candyItemsContainers = ulp.querySelectorAll('.candyFiltered');
+  
+            const isMobileView = window.innerWidth <= 480;
+      
+            if(isMobileView) {
+              candyItemsContainers.forEach((candyItemsContainer, index) => {
+                const swiperSlides = candyItemsContainer.querySelectorAll('.swiper-slide');
+        
+                swiperSlides.forEach((swiperSlide) => {
+                    const candyBoxes = swiperSlide.querySelectorAll('.candyBox');
+        
+                    candyBoxes.forEach((candyBox) => {
+                        // Show all candy boxes
+                        candyBox.style.display = '';
+                    });
+        
+                    // Show all swiper slides
+                    swiperSlide.style.display = '';
+                });
+        
+                // Show all category headers
+                if (categoryHeaders[index]) {
+                    categoryHeaders[index].style.display = 'block';
+                }
+        
+                // Show the entire container
+                candyItemsContainer.style.display = '';
+  
+                // Update the swiper instance after modifying slide visibility
+                const swiperInstance = candyItemsContainer.swiper;
+                if (swiperInstance) {
+                    swiperInstance.update();
+                }
+            });
+            } else {
+              candyItemsContainers.forEach((candyItemsContainer, index) => {
+                const candyBoxes = candyItemsContainer.querySelectorAll('.candyBox');
+                let itemsAvailable = false;
+        
+                candyBoxes.forEach((candyBox) => {
+                  const candyBoxName = candyBox.querySelector('.candyBoxName');
+                  candyBox.style.display = '';
+                  itemsAvailable = true;
+                });
+        
+                // Show or hide the category header based on the availability of items
+                if (categoryHeaders[index]) {
+                  categoryHeaders[index].style.display = itemsAvailable ? 'block' : 'none';
+                }
+        
+                // Show the entire container if items are available
+                candyItemsContainer.style.display = itemsAvailable ? '' : 'none';
+              });
+            }
+          }
+        }
+      
+        // Add event listener to the close button
+        if (filterCloseSearch) {
+          filterCloseSearch.addEventListener('click', resetFilter);
+        }
+      });
+  
+  <!-- search result disappear issue -->
+      // Get the input element
+      var filterInput = document.getElementById('filter-search');
+  
+      // Get all candy boxes
+      var candyBoxes = document.querySelectorAll('.candybox');
+  
+      // Add input event listener
+      filterInput.addEventListener('input', function() {
+        // Get the user input value
+        var filterValue = filterInput.value.toLowerCase();
+  
+        // Loop through each candy box
+        candyBoxes.forEach(function(candyBox) {
+          // Check if the candy box text contains the filter value
+          if (candyBox.textContent.toLowerCase().includes(filterValue)) {
+            // If it does, set display to "block"
+            candyBox.style.display = 'block';
+          } else {
+            // If it doesn't, hide the candy box
+            candyBox.style.display = 'none';
+          }
+        });
+      });
+  
+  
+    //add to cart overlay effect
+  
+    var jq = document.createElement('script');
+      jq.src = "https://code.jquery.com/jquery-3.6.4.min.js";
+      jq.onload = function() {
+  
+        $('#go-to-cart').click(function(){
+            $('.Ctemp_bland-slev-slik-withBag').addClass('drawer_locked3');
+            $(`[data-visual-bag] [data-remove]`).click();
+        });
+  
+        $("#go-to-cart").click(function() {
+            // Trigger a click on the element with the class "cart-link"
+            $(".cart-link").click();
+            $(`[data-visual-bag] [data-remove]`).click();
+        });
+        
+      };
+      document.head.appendChild(jq);
+  </script>
+  
+  <!--//GTM dataLayer add_to_cart event-->
+  <script>
+    function addPushEvent() {
+      
+      fetch(`${window.location.origin}/cart.js`)
+        .then(res => res.clone().json().then(data => {
+          var cart = {
+            total_price: data.total_price/100,
+            $value: data.total_price/100,
+            total_discount: data.total_discount,
+            original_total_price: data.original_total_price/100,
+            items: data.items
+          }
+          _learnq.push(['track', 'Added to Cart', cart]);
+        }))
+      
+      setTimeout(() => {
+        var idsStrArray = [];
+        var a = document.querySelectorAll('div.product-card__qty-wrapper.is--visible');
+        for (var j in a) 
+          if (a.hasOwnProperty(j)) {
+            idsStrArray.push(a[j].getAttribute('data-qty-id'));
+          }
+        
+  
+  
+  
+        var idsNumArray = idsStrArray.map(Number);
+        var cartContents = fetch(window.Shopify.routes.root + 'cart.js').then(response => response.json()).then(data => {
+          var contents = [];
+          var lineproducts = data.items;
+          idsNumArray.forEach(item => {
+            for (let i = 0; i < lineproducts.length; i++) {
+              if (item == lineproducts[i]['id']) {
+                contents.push({
+                  'item_name': lineproducts[i]['title'],
+                  'item_id': lineproducts[i]['product_id'],
+                  'item_sku': lineproducts[i]['sku'],
+                  'item_variant': lineproducts[i]['variant_id'],
+                  'price': lineproducts[i]['price'] / 100,
+                  'item_brand': lineproducts[i]['vendor'],
+                  'item_category': lineproducts[i]['product_type'],
+                  'item_image': lineproducts[i]['image'],
+                  'quantity': lineproducts[i]['quantity']
+                });
+              }
+            }
+          });
+          dataLayer.push({ecommerce: null});
+          dataLayer.push({
+            'event': 'add_to_cart_stape',
+            'ecommerce': {
+              'currency': data.currency,
+              'items': contents
+            }
+          });
+        });
+      }, "500")
+    }
+  
+    document.addEventListener("DOMContentLoaded", function () {
+      document.getElementById("go-to-cart").addEventListener("click", function () {
+        let url = new URL(window.location.href);
+        if(url.searchParams.has("select-product")) {
+          url.searchParams.delete("select-product");
+          history.replaceState(null, "", url.toString());
+        }
+      });
+    });
+  </script>
+  
+  
+  {% schema %}
+    {
+      "name": "Bland-selv-slik settings",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "header",
+          "content": "Paginate products",
+          "info": "How many products to show per page"
+        },
+        {
+          "type": "range",
+          "id": "paginate",
+          "label": "Paginate",
+          "min": 8,
+          "max": 600,   
+          "step": 8,   
+          "default": 240
+        },
+        {
+          "type": "header",
+          "content": "Price limit",
+          "info": "The limit in kilogram to when the user can close the bag"
+        }, {
+          "type": "number",
+          "id": "price_limit",
+          "label": "Price limit",
+          "default": 129
+        }, {
+          "type": "number",
+          "id": "width_item",
+          "label": "Item Width",
+          "default": 275
+        }, {
+          "type": "radio",
+          "id": "autoload",
+          "label": "Pagination Type",
+          "default": "button",
+          "options": [
+            {
+              "value": "button",
+              "label": "By Click Button"
+            }, {
+              "value": "automaticly",
+              "label": "Autoload by cursor"
+            }
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "name": "Filter type",
+          "type": "filter_type",
+          "settings": [
+            {
+              "type": "select",
+              "id": "category",
+              "label": "Filter category",
+              "options": [
+                {
+                  "value": "kategori",
+                  "label": "Kategori"
+                }, {
+                  "value": "indhold",
+                  "label": "Indhold"
+                }, {
+                  "value": "favoritter",
+                  "label": "Favoritter"
+                }
+              ]
+            }, {
+              "type": "select",
+              "id": "type",
+              "label": "Type or Tag",
+              "options": [
+                {
+                  "value": "type",
+                  "label": "Type"
+                }, {
+                  "value": "tags",
+                  "label": "Tags"
+                }
+              ]
+            }, {
+              "type": "text",
+              "id": "filter_id",
+              "label": "Filter id",
+              "info": "Exact name as type or whole tag, eg. 'type_sukkerfri'"
+            }, {
+              "type": "text",
+              "id": "filter_name",
+              "label": "Filter name"
+            }
+          ]
+        }
+      ]
+    }
+  {% endschema %}

@@ -1,0 +1,655 @@
+<!-- Font Awesome for Icons (Optional) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<style>
+  .Ctemp_bland-slev-slik-withBag .global_search{
+    display: none !important;
+  }
+   .cus_giftflowpage2 .global_search{
+    display: none !important;
+  }
+  /* Clear Icon */
+.search-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.clear-icon {
+  position: absolute;
+  right: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #aaa;
+}
+
+.search-results .result-item:nth-child(odd) {
+  background-color: #f9f9f9; /* Light background color */
+}
+
+.cartIcon {
+  display: flex;
+  gap: 26px;
+  position: relative;
+}
+
+.global_search {
+  display: flex;
+  gap: 6px;
+  position: absolute;
+  right: 76px;
+  top: -8px;
+}
+
+/* Search Icon */
+.search-icon {
+  font-size: 18px;
+  cursor: pointer;
+  background-color: orange;
+  padding: 8px;
+  color: white;
+  margin-bottom: 0;
+  display: flex !important;
+  height: 24px;
+  width: 24px;
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  box-shadow: rgba(17, 17, 26, 0.05) 0px 4px 16px, rgba(17, 17, 26, 0.05) 0px 8px 32px;
+}
+
+/* Search Form Input */
+.search-form input {
+  border: 3px solid #efefef !important;
+  border-radius: 8px;
+  height: 22px;
+  width: 300px;
+}
+
+[type=text]:focus {
+  box-shadow: unset !important;
+}
+
+/* Search Form */
+.search-form {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  display: none;
+}
+
+.search-form.show {
+  max-height: 200px; /* Adjust height based on your form size */
+}
+
+/* Search Results */
+.search-results {
+  background-color: #fff;
+  max-height: 300px;
+  overflow-y: auto;
+  position: absolute;
+  width: 100%;
+  z-index: 1000;
+}
+
+.result-item div {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  text-decoration: none;
+  color: black;
+}
+
+.result-item img {
+  width: 50px;
+  height: 50px;
+}
+
+.result-item span {
+  margin-left: 10px;
+  font-size: 16px;
+  max-width: 300px;
+  text-align: left;
+}
+.header__heading-logo{
+  max-height: 150px;
+}
+  .topMenuMain {
+    height: 100px;
+}
+  .logo__menu {
+    bottom: 20px !important;
+}
+  .hideOnMobile .announcement-link-text{
+    display: flex !important;
+    align-items: center;
+    gap: 20px;
+    justify-content: center;
+  }
+  .headerbottombanner{
+    position: absolute;
+    z-index: -1;
+  }
+/* Mobile Specific Styles */
+@media only screen and (max-width: 767px) {
+  .header__heading-logo {
+    max-height: 70px !important;
+}
+  .global_search {
+    position: absolute;
+    right: 60px;
+    top: 6px;
+  }
+
+  .search-icon {
+    background-color: unset !important;
+    padding: 8px 0 !important;
+    box-shadow: unset !important;
+    color: #000 !important;
+  }
+
+  .search-form.show {
+    width: 230px;
+    border: 2px solid #efefef !important;
+    max-height: 35px !important;
+    border-radius: 8px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+  }
+
+  .search-input-container {
+    width: 100%;
+  }
+
+  .search-form input {
+    width: 100%;
+    border: unset !important;
+    border-radius: 8px;
+    height: 100% !important;
+  }
+
+  .result-item span {
+    margin-left: 6px !important;
+    font-size: 10px !important;
+  }
+
+  .result-item img {
+    width: 24px !important;
+    height: 24px !important;
+    margin-right: 0 !important;
+  }
+
+  .search-results {
+    width: 300px !important;
+    box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
+  }
+}
+.announcement-link-text img{
+  max-width: 100px;
+}
+</style>
+{%- assign s = section.settings -%}
+{%- assign show_countdown = s.show_countdown -%}
+{%- assign navMenu = linklists[s.main_menu_link_list] -%}
+
+{% assign today_day = 'now' | date: '%a' %}
+{% assign time_hour = 'now' | date: '%H' %} 
+
+{% capture timer %}
+  <span class="announcement-link-text type-style-p-small-regular">
+    {% if section.settings.holidaytext != blank %}
+      <span>{{ section.settings.holidaytext }}</span>
+    {% elsif today_day == 'Fri' and time_hour >= '14' %}
+      <span>{{ section.settings.weekendtext }}</span>
+    {% elsif today_day == 'Sat' %}
+      <span>{{ section.settings.weekendtext }}</span>
+    {% elsif today_day == 'Sun' and time_hour < '14' %}
+      <span>{{ section.settings.weekendtext }}</span>
+    {% else %}
+       {%- if section.settings.order_before != blank -%}
+        <span>{{ section.settings.order_before }}</span>
+        <span
+          class="time-countdown"
+          style="color:{{ s.topbar_color_accent }};"
+          data-time></span>
+      {%- endif -%}
+    {% endif %}
+  </span>
+{% endcapture %}
+
+<header id="SiteHeader" data-header data-limit-hrs="{{ s.limitHrs }}" data-component="header">
+  <div data-section-id="{{ section.id }}" data-section-type="header" data-topbar>
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'announcement' -%}
+          <div class="section-container timer valignMiddle twb-bg-white md:twb-bg-brand-green">
+            <div class="page-container">
+              <div class="row">
+                <div class="col-12 ">
+                  <div class="hideOnDesktop">
+                    <div class="twb-w-full twb-flex twb-items-center twb-justify-center">
+                      <div class="twb-w-1/3 twb-ml-4" data-mobile-menu-open>
+                        <span>
+                          {%- render 'icon' with 'menu' -%}
+                        </span>
+                      </div>
+                      <div class="twb-w-1/3 twb-flex twb-justify-center">
+                        <a href="/" class="twb-mt-8"  aria-label="cus_accessibilitychecker">
+                          <div class="menu_{{ page_title | handleize }}">
+                            {{ s.logo | image_url: width: s.desktop_logo_width | image_tag:
+                              class: 'header__heading-logo',
+                              widths: '50, 100, 150, 200, 250, 300, 400, 500',
+                              width: s.desktop_logo_width
+                              }}
+                          </div>
+                        </a>
+                      </div>
+                      <div class="twb-w-1/3 twb-mr-4">
+                        <div class="twb-flex twb-justify-end twb-mr-4" data-floating-cart>
+                          
+                          <div class="global_search mobile">
+                            <!-- Search Form (Hidden by Default) for Mobile -->
+                            <form class="search-form" style="opacity: 0;">
+                              <div class="search-input-container">
+                                <input type="text" class="search-input" placeholder="Søg her">
+                                <i class="fas fa-times clear-icon"></i> <!-- Cross Icon -->
+                              </div>
+                              <div class="search-results"></div>
+                            </form>
+                          
+                            <!-- Search Toggle Icon for Mobile -->
+                            <i class="fas fa-search search-toggle search-icon"></i> <!-- Search Icon -->
+                          </div>
+                          
+                          <a href="/cart"  aria-label="cus_accessibilitychecker">
+                            <div class="flex-justify-center cart-icon-holder">
+                              {%- render 'icon' with 'cart' -%}
+                            </div>
+                            <div class="!absolute twb-right-4 twb-top-1 after:!twb-text-brand-black type-style-h3-bold" data-cart-count="0"></div>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="hideOnMobile">
+                    {{ timer }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+      {%- endcase -%}
+    {% endfor %}
+    <div data-topbar></div>
+    <div class="section-container topMenu" data-nav>
+      <div class="page-container">
+        <div class="row">
+          <div class="col-12">
+            <div class="flex topMenuMain">
+              {%- if s.logo != blank -%}
+                <div class="logo__menu">
+                  <div class="logo__menu__item">
+                    {% assign page_handle = page_title | handleize %}
+                    <a href="/" class="cus_noclass {% if page_handle == 'gift' %}menu_gift{% endif %}" aria-label="cus_accessibilitychecker">
+                        {{ s.logo | image_url: width: s.desktop_logo_width | image_tag:
+                        class: 'header__heading-logo',
+                        widths: '50, 100, 150, 200, 250, 300, 400, 500',
+                        width: s.desktop_logo_width
+                        }}
+                      {% comment %} <div class="header__heading-logo">
+                        {%- render 'logo', width: '182', height: '102' -%}
+                      </div> {% endcomment %}
+                    </a>
+                  </div>
+                </div>
+              {% endif %}
+              <div class="desktopMenu menuContainer">
+                <div class="valignMiddle">
+                  {%- for link in navMenu.links -%}
+                    {% if link.links != empty %}
+                      <div class="has-dropdown">
+                        <a href="{{ link.url }}" class="h_link menu_{{ page_title | handleize }} menuItem type-style-nav-link flex p_submenu" aria-label="cus_accessibilitychecker">
+                          {{- link.title -}}
+                          <span class="nav-down-arrow">{%- render 'icon', icon: 'down-arrow' -%}</span></a
+                        >
+                        <ul class="submenu">
+                          {% for sublink in link.links %}
+                            <li>
+                              <a href="{{ sublink.url }}" class="h_link type-style-nav-link" aria-label="cus_accessibilitychecker">{{ sublink.title }}</a>
+                            </li>
+                          {% endfor %}
+                        </ul>
+                      </div>
+                    {% else %}
+                      <a href="{{ link.url }}" aria-label="cus_accessibilitychecker">
+                        <div
+                          class="h_link menu_{{ page_title | handleize }} menuItem type-style-nav-link"
+                          {% if link.url == '/cart' %}
+                            data-floating-cart
+                          {% endif %}
+                        >
+                          {{ link.title }}
+                        </div>
+                      </a>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              </div>
+              <div class="cartIcon">
+                
+                <div class="global_search">
+                  <!-- Search Form (Hidden by Default) for Desktop -->
+                  <form class="search-form" style="opacity: 0;">
+                    <div class="search-input-container">
+                      <input type="text" class="search-input" placeholder="Søg her">
+                      <i class="fas fa-times clear-icon"></i> <!-- Cross Icon -->
+                    </div>
+                    <div class="search-results"></div>
+                  </form>
+                
+                  <!-- Search Toggle Icon for Desktop -->
+                  <i class="fas fa-search search-toggle search-icon"></i> <!-- Search Icon -->
+                </div>
+                
+                  <a href="/cart" id="cartIcon" class="cart-link top-cart-link" aria-label="cus_accessibilitychecker">Kurv
+                      <span data-cart-count="{{ cart.item_count }}">
+                        {%- render 'icon', icon: 'cart' -%}
+                      </span>
+                  </a>
+              </div>
+                                          
+              <!-- Products data now loaded from theme.liquid -->
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% if section.settings.headerbottombanner %}
+    <img
+      src="{{ section.settings.headerbottombanner | img_url: 'master' }}"
+      alt="Banner image" width="100%" height="auto"
+      loading="lazy" class="headerbottombanner"
+    >
+  {% endif %}
+</header>
+{%- render 'mobile-menu',
+  menu: navMenu,
+  logo: s.logo,
+  logo_width: s.mobile_logo_width,
+  menu_background: s.mobile_menu_background
+-%}
+<!-- JavaScript for Search Functionality and Toggle -->
+<script>
+// Function to handle toggling and search for both desktop and mobile
+function initializeSearchForms() {
+  const searchContainers = document.querySelectorAll('.global_search');
+
+  searchContainers.forEach(function(container) {
+    const searchToggle = container.querySelector('.search-toggle');
+    const searchForm = container.querySelector('.search-form');
+    const searchInput = container.querySelector('.search-input');
+    const clearIcon = container.querySelector('.clear-icon');
+    const searchResults = container.querySelector('.search-results');
+
+    // Toggling the Search Form on Icon Click
+    searchToggle.addEventListener('click', function() {
+      if (searchForm.style.opacity === '0' || searchForm.style.opacity === '') {
+        searchForm.style.opacity = '1';
+        searchForm.style.display = 'block';
+        setTimeout(function() {
+          searchForm.classList.add('show');
+        }, 10);
+      } else {
+        searchForm.classList.remove('show');
+        setTimeout(function() {
+          searchForm.style.opacity = '0';
+          searchForm.style.display = 'none';
+        }, 300);
+      }
+    });
+
+    // Real-time Search Filtering
+    searchInput.addEventListener('input', function () {
+      var searchQuery = this.value.toLowerCase();
+      var productList = document.querySelectorAll('#product-data-container .all_product-data');
+      searchResults.innerHTML = ''; // Clear previous results
+    
+      let foundCount = 0; // Counter for found items
+
+      // **Custom result for "blan" should always be on top**
+      if (searchQuery.includes("b")) {
+          var customResult = document.createElement('div');
+          customResult.classList.add('result-item');
+          customResult.innerHTML = `
+            <div data-result-item onclick="window.location.href='/collections/bland-selv-slik'" style="cursor: pointer; display: flex; align-items: center;">
+              <img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/Design_uden_navn_72.png?v=1739340650" alt="'-20% lion white" style="width: 50px; height: 50px; margin-right: 10px;">
+              <span>Bland selv slik</span> 
+            </div>
+          `;
+          searchResults.prepend(customResult); // **Add at the top**
+          foundCount++; // Increase count for tracking
+      }
+    
+      if (searchQuery.length > 0) {
+        productList.forEach(function (product) {
+          var title = product.getAttribute('data-product-title').toLowerCase();
+          var tags = product.getAttribute('data-tag') ? product.getAttribute('data-tag').toLowerCase() : '';
+    
+          // Check if the search query matches either the title or the tags
+          if (title.includes(searchQuery) || tags.includes(searchQuery)) {
+            foundCount++; // Increment the counter for each found item
+    
+            var resultItem = document.createElement('div');
+            resultItem.classList.add('result-item');
+    
+            // Use onclick event for redirection
+            var price = product.getAttribute('data-price');
+            var image = product.getAttribute('data-image');
+            var url = product.getAttribute('data-url');
+            resultItem.innerHTML = `
+              <div data-result-item onclick="window.location.href='${url}'" style="cursor: pointer; display: flex; align-items: center;">
+                <img src="${image}" alt="${title}" style="width: 50px; height: 50px; margin-right: 10px;">
+                <span>${title}</span>
+                <span>${price}</span>
+              </div>
+            `;
+            searchResults.appendChild(resultItem);
+          }
+        });
+    
+        // Store the search keyword and the count in localStorage
+        let searchHistory = JSON.parse(localStorage.getItem('searchHistory')) || [];
+        searchHistory.push({ keyword: searchQuery, count: foundCount });
+        localStorage.setItem('searchHistory', JSON.stringify(searchHistory));
+    
+        // Send POST request with the keyword and count only if the keyword is 3 or more characters long
+        if (searchQuery.length >= 4) {
+          fetch('https://api.candyexpress.com/api/v1/packing-app/web-search/store', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              search: {
+                keyword: searchQuery,
+                count: foundCount,
+              },
+            }),
+          }).then((response) => response.json());
+        }
+      }
+    });
+
+    // Clear Input and Hide Results on Cross Icon Click
+    clearIcon.addEventListener('click', function() {
+      searchForm.classList.remove('show');
+      searchInput.value = '';
+      setTimeout(function() {
+        searchForm.style.opacity = '0';
+        searchForm.style.display = 'none';
+      }, 300);
+    });
+  });
+}
+
+// Initialize the search functionality for both desktop and mobile
+initializeSearchForms();
+
+</script>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+      {
+        "type": "header",
+        "content": "Announcemenet bar"
+      },
+      {
+        "type": "image_picker",
+        "id": "headerbottombanner",
+        "label": "Header bottom banner"
+      },
+      {
+        "type": "text",
+        "id": "text",
+        "label": "Heading",
+        "default": "Hassle-free returns"
+      },
+      {
+        "type": "text",
+        "id": "link_text",
+        "label": "Text",
+        "default": "30-day postage paid returns"
+      },
+      {
+        "type": "url",
+        "id": "link",
+        "label": "Link"
+      },
+      {
+        "type": "text",
+        "id": "order_before",
+        "label": "Before timer text",
+        "default": "Bestil indenfor"
+      },
+      {
+        "type": "richtext",
+        "id": "weekendtext",
+        "label": "Weekend text"
+      },
+      {
+        "type": "richtext",
+        "id": "holidaytext",
+        "label": "Holiday text"
+      },
+    {
+      "type": "header",
+      "content": "Topbar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_countdown",
+      "label": "Show countdown",
+      "default": true
+    },
+    {
+      "type": "number",
+      "id": "limitHrs",
+      "label": "Time limit to delivery",
+      "info": "If it is 18:00, then just type 18",
+      "default": 18
+    },
+    {
+      "type": "link_list",
+      "id": "main_menu_link_list",
+      "label": "Navigation",
+      "default": "main-menu"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "range",
+      "id": "desktop_logo_width",
+      "label": "Desktop logo width",
+      "default": 150,
+      "min": 100,
+      "max": 400,
+      "step": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_logo_width",
+      "label": "Mobile logo width",
+      "default": 100,
+      "min": 60,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "info": "Set as a max-width, may appear smaller"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_menu_background",
+      "label": "Mobile menu background"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo-inverted",
+          "label": "White logo",
+          "info": "Used when on top of an image"
+        },
+        {
+          "type": "range",
+          "id": "desktop_logo_width",
+          "label": "Desktop logo width",
+          "default": 200,
+          "min": 100,
+          "max": 400,
+          "step": 10,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "mobile_logo_width",
+          "label": "Mobile logo width",
+          "default": 140,
+          "min": 60,
+          "max": 200,
+          "step": 10,
+          "unit": "px",
+          "info": "Set as a max-width, may appear smaller"
+        }
+      ]
+    },
+    {
+      "type": "announcement",
+      "name": "Add block",
+      "limit": 3,
+      "settings": [
+        
+      ]
+    }
+  ],
+  "default": {
+    "settings": {}
+  }
+}
+{% endschema %}

@@ -1,0 +1,131 @@
+<div class="variant-wrapper variant-wrapper--{{ settings.variant_type }} js">
+  <!-- Other HTML code for variant dropdowns -->
+
+  <select class="variant__input-{{ section_id }}">
+    {%- for value in option.values -%}
+      {%- liquid
+        assign variant_label_state = true
+        if product.options.size == 1
+          unless product.variants[forloop.index0].available
+            assign variant_label_state = false
+          endunless
+        endif
+      -%}
+      <option
+        value="{{ value | escape }}" data-variant-id="{{ product.variants[forloop.index0].id }}"
+        data-price="{{ product.variants[forloop.index0].price | money }}"
+        data-image-url="https:{{ product.variants[forloop.index0].image.src | img_url: 'master' }}"
+        {% if option.selected_value == value %} selected="selected"{% endif %}
+        {% unless variant_label_state %} disabled="disabled"{% endunless %}
+        name="{{ option.name }}"
+        class="variant-input"
+        data-index="option{{ forloop.index }}">
+        {{ value }} - {{ product.variants[forloop.index0].price | money }}
+      </option>
+    {%- endfor -%}
+  </select>
+</div>
+  <!-- properties added for pre-mix product -->
+
+      {% assign bag_type = "" %}
+      {% if product.type == "Giftcard" %}
+          {% assign bag_type = "gift_card" %}
+      {% elsif product.type == "Other products" or product.type == "Special Product" or product.type == "Bundle" or product.type == "Boxes" or product.type == "Competition" or product.type == "Gift Items" or product.type == "Preorder Product" or product.type == "Upsell product" %}
+          {% assign bag_type = "other_product" %}
+      {% endif %}
+      {% if bag_type == "other_product" %}
+          <input type="hidden" id="p_bagType" name="properties[_bag_type]" value="{{ bag_type }}">
+          <input type="hidden" id="p_pName" name="properties[Name]" value="{{ product.variants.first.title }}">
+          <input type="hidden" id="p_pId" name="properties[ID ]" value=" ">
+          {% if product.variants.first.image %}
+              <input type="hidden" id="vImgUrl_dropdown" name="properties[_image_url]" value="https:{{ product.variants.first.image.src | img_url: 'master' }}">
+          {% else %}
+              <input type="hidden" id="vImgUrl_dropdown" name="properties[_image_url]" value="https:{{ product.featured_image.src | img_url: 'master' }}">
+          {% endif %}
+      {% endif %}
+
+<script>
+ document.addEventListener('DOMContentLoaded', function () {
+  var variantDropdowns = document.querySelectorAll('.variant__input-{{ section_id }}');
+  var properties_pName = document.getElementById('p_pName');
+  var productImageInput = document.getElementById('vImgUrl_dropdown');
+  var productPrice = document.getElementById('productPrice');
+
+  // Function to update values from the URL
+  function updateValuesFromURL() {
+    var urlParams = new URLSearchParams(window.location.search);
+    var variantId = urlParams.get('variant_id');
+
+    if (variantId) {
+      variantDropdowns.forEach(function (dropdown) {
+        for (var i = 0; i < dropdown.options.length; i++) {
+          var option = dropdown.options[i];
+
+          if (option.getAttribute('value') === variantId) {
+            // Get values from the matching option
+            var selectedVname = option.getAttribute('value');
+            var selectedImageUrl = option.getAttribute('data-image-url');
+            var selectedPrice = option.getAttribute('data-price');
+
+            // Update input fields and product price
+            properties_pName.value = selectedVname;
+            productImageInput.value = selectedImageUrl;
+            productPrice.textContent = selectedPrice;
+
+            break; // Stop looping once the correct option is found
+          }
+        }
+      });
+    }
+  }
+
+  // Call the function to set values from URL on page load
+  updateValuesFromURL();
+
+  // Event listener for dropdown change
+  variantDropdowns.forEach(function (dropdown) {
+    dropdown.addEventListener('change', function () {
+      var selectedOption = this.options[this.selectedIndex];
+      var selectedVname = selectedOption.getAttribute('value');
+      var selectedVid = selectedOption.getAttribute('data-variant-id');
+      var selectedImageUrl = selectedOption.getAttribute('data-image-url');
+      var selectedPrice = selectedOption.getAttribute('data-price');
+      selectedOption.setAttribute('selected', 'selected');
+
+      // Update the URL without reloading the page
+      var currentUrl = new URL(window.location);
+      currentUrl.searchParams.set('variant_id', selectedVid);
+      window.history.pushState({}, '', currentUrl);
+
+      // Save the selected option values in localStorage
+      var dataToSave = {
+        selectedVname: selectedVname,
+        selectedImageUrl: selectedImageUrl
+      };
+      localStorage.setItem('selectedValue', JSON.stringify(dataToSave));
+
+      // Update input fields and product price
+      properties_pName.value = selectedVname;
+      productImageInput.value = selectedImageUrl;
+      productPrice.textContent = selectedPrice;
+    });
+  });
+});
+
+
+$(document).ready(function() {
+    setTimeout(function() {
+        // Get the selected option
+        var selectedOption = $(".variant__input-custom option:selected");
+
+        // Get the selected value and image URL
+        var selectedValue = selectedOption.val();
+        var imageUrl = selectedOption.data("image-url");
+
+        // Set the values to the respective elements
+        $("#p_pName").val(selectedValue);
+        $("#vImgUrl_dropdown").val(imageUrl);
+    }, 500); // Delay execution by 500ms
+});
+
+</script>

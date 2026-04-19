@@ -1,0 +1,624 @@
+{{ 'new-custom.css' | asset_url | stylesheet_tag }}
+<style>
+  .v_description ul li{
+    display: flex;
+    gap: 6px;
+  }
+  .product-detail{
+    max-width: 100% !Important;
+  }
+  .gift-message label{
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+  }
+  .noteText{
+    color: #6E4695 !important;
+  }
+  .cart-notes{
+    border-radius: 4px;
+    min-height: 80px;
+  }
+  #toggleSwitch{
+    transform: translate(0px, -10px);
+  }
+  @media only screen and (max-width: 767px) {
+  [for="CartNoteDrawer"]{
+    margin-left: 0 !important;
+  }
+  }
+</style>
+{% assign section_id = "custom" %}
+{%- capture form_id -%}AddToCartForm-{{ section_id }}{%- endcapture -%}
+{%- form 'product', product, id: form_id, class: 'product-single__form' -%}
+  {%- unless product.has_only_default_variant -%}
+    {%- for option in product.options_with_values -%}
+      {%- liquid
+        if settings.product_color_swatches
+          assign is_color = false
+          assign color_option_index = 0
+          assign swatch_trigger = 'products.general.color_swatch_trigger' | t | downcase
+          assign color_option_index = forloop.index0
+          assign downcased_option = option.name | downcase
+          if downcased_option contains swatch_trigger
+            assign is_color = true
+          elsif swatch_trigger == 'color' and downcased_option contains 'colour'
+            assign is_color = true
+          endif
+        endif
+      -%}
+
+	<div class="product-detail">
+      <div class="product-card__title type-style-h3-bold"> Vælg variant </div>
+
+        {%- render 'pp_variants_v2',
+          section_id: section_id,
+          option: option,
+          forloop: forloop
+        -%}
+
+	</div>
+    {%- endfor -%}
+  {%- endunless -%}
+
+
+<div class="main_shipping_protection">
+  <div class="shipping_protection_flex">
+    <div class="toggle_shipping_protection">
+      <div class="switch-container">
+        <label class="switch-track">
+          <input
+            type="checkbox"
+            id="toggleSwitch"
+            class="switch-checkbox click_gift"
+            {% if check_gift %}
+              checked
+            {% endif %}
+          >
+          <span class="option-label"><img class="forDa" src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/Group_1375_3.png?v=1727845130"> <img class="forEn" src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/Group_1375_1.png?v=1727673504"></span>
+        </label>
+
+        <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+<script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+
+        <!-- Input field that will be shown/hidden -->
+<div id="giftMessageContainer" class="gift-message" style="display: none;">
+  <label for="CartNoteDrawer">
+    <span class="noteText">Besked på kortet</span>
+    <span id="characterCount">0 af 500 karakterer</span>
+  </label>
+  <div id="quill-editor" class="input-full cart-notes" style="height: 100px;"></div>
+
+  <!-- Hidden input to store formatted message for order properties -->
+  <input type="hidden" id="giftMessageHidden" name="properties[gift_message]">
+</div>
+<script>
+  // Load jQuery
+  var jqmsg = document.createElement('script');
+  jqmsg.src = "https://code.jquery.com/jquery-3.6.4.min.js";
+  jqmsg.onload = function() {
+    jQuery.noConflict();
+    jQuery(document).ready(function($) {
+      
+      // Initialize Quill editor
+      var quill = new Quill('#quill-editor', {
+        theme: 'snow',
+        placeholder: 'Skriv den hilsen der skal på kortet',
+        modules: {
+          toolbar: [
+            ['bold', 'italic', 'underline'],
+            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+            ['link'],
+          ]
+        }
+      });
+
+      // Update hidden input and count characters
+      quill.on('text-change', function() {
+        var plainText = quill.getText(); // Get plain text (not HTML)
+        var characterCount = plainText.trim().length; // Trim to ignore whitespace
+        $('#characterCount').text(characterCount + ' af 500 karakterer');
+
+        // Limit to 100 characters
+        if (characterCount > 500) {
+          var truncatedText = plainText.trim().slice(0, 500);
+          quill.setText(truncatedText); // Truncate the text
+          $('#characterCount').text('500 af 500 karakterer');
+        }
+
+        // Set the hidden input with HTML content
+        document.getElementById('giftMessageHidden').value = quill.root.innerHTML;
+      });
+
+      // Set the hidden input with formatted content before form submission
+      var form = $('form');
+      form.on('submit', function() {
+        var formattedMessage = quill.root.innerHTML;
+        $('#giftMessageHidden').val(formattedMessage); // Set the hidden input's value
+      });
+    });
+  };
+  document.body.appendChild(jqmsg);
+</script>
+
+
+        
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .forDa{
+    display: none;
+  }
+  .forEn{
+    display: none;
+  }
+  [lang="da"] .forDa{
+    display: block !important;
+  }
+  [lang="en"] .forEn{
+    display: block !important;
+  }
+  .toggle_shipping_protection{
+    padding: 20px 5px;
+    width: 100%;
+  }
+  .main_shipping_protection {
+    display: flex;
+    align-items: center;
+  }
+  .main_shipping_protection .switch-container{
+    width: 100%;
+  }
+  #giftMessageContainer{
+    width: 95%;
+  }
+  .shipping_protection_flex {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  /* Styling for No card */
+  .no_card_option span {
+    background-color: #f0f0f0;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-right: 15px;
+  }
+
+  /* Styling for Card option */
+  .switch-container {
+    position: relative;
+    gap: 20px;
+  }
+.switch-track{
+    display: flex;
+    align-items: center;
+}
+  .option-label {
+    cursor: pointer;
+  }
+
+  /* Checkbox design */
+  .switch-checkbox {
+     width: 1.3em;
+    height: 1.3em;
+    background-color: white;
+    border-radius: 50%;
+    vertical-align: middle;
+    border: 2px solid #FFAD05;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+    cursor: pointer;
+  }
+.gift-message{
+      flex-direction: column;
+    gap: 5px;
+}
+   @media only screen and (max-width: 767px) {
+     .switch-track{
+        padding: 20px 0;
+    }
+     .shipping_protection_flex {
+    padding-right: 30px;
+}
+     .shipping_protection_flex {
+    width: 95% !important;
+  }
+     #giftMessageContainer {
+    width: 90% !important;
+}
+   }
+</style>
+  <select name="id" id="ProductSelect-{{ section_id }}" class="product-single__variants no-js" data-variant-select>
+    {%- for variant in product.variants -%}
+    {%- if variant.available -%}
+    <option {% if variant == product.selected_or_first_available_variant %}
+            selected="selected"{% endif %}
+            value="{{ variant.id }}">
+      {{ variant.title }} - {{ variant.price | money_with_currency }}
+    </option>
+    {%- else -%}
+    <option disabled="disabled">
+      {{ variant.title }} - {{ 'products.product.sold_out' | t }}
+    </option>
+    {%- endif -%}
+    {%- endfor -%}
+  </select>
+  {% if product.type == "Other products" or product.type == "Special Product" or product.type == "Bundle" or product.type == "Boxes" or product.type == "Competition" or product.type == "Gift Items" or product.type == "Preorder Product" or product.type == "Upsell product" %}
+    <input type="hidden" id="allergies" name="properties[_bag_type]" value="other_product">
+  {%- endif -%}
+
+  {%- if settings.quantity_enable -%}
+    <div class="product__quantity product__quantity--{{ settings.variant_type }}">
+      <label for="Quantity-{{ section_id }}">{{ 'products.product.quantity' | t }}</label>
+      {%- render 'quantity-input', id: section_id, qty: 1, min: 1 -%}
+    </div>
+  {%- endif -%}
+
+  {%- assign inventory_visible = false -%}
+  {%- if settings.inventory_enable and current_variant.inventory_management == 'shopify' -%}
+    {%- if current_variant.inventory_quantity <= settings.inventory_threshold and current_variant.inventory_quantity >= 0 -%}
+      {%- assign inventory_visible = true -%}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- liquid
+    if current_variant.inventory_quantity == 0 or current_variant.inventory_policy == 'continue'
+      assign inventory_visible = false
+    endif
+
+    assign show_incoming = false
+    if current_variant.incoming and inventory_visible == false and current_variant.inventory_quantity <= settings.inventory_threshold
+      assign show_incoming = true
+    endif
+  -%}
+
+  {%- if settings.inventory_enable -%}
+    <div
+      id="ProductInventory-{{ section_id }}"
+      class="product__inventory{% unless inventory_visible %} hide{% endunless %}"
+      >
+      {%- if current_variant.available -%}
+        {{ 'products.product.stock_label' | t: count: current_variant.inventory_quantity }}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- if settings.inventory_transfers_enable -%}
+    <div
+      id="ProductIncomingInventory-{{ section_id }}"
+      class="product__inventory{% if inventory_visible %} hide{% endif %}">
+      {%- if show_incoming == true -%}
+        {%- if current_variant.next_incoming_date -%}
+          {%- assign date = current_variant.next_incoming_date | date: format: 'date' -%}
+          {%- if current_variant.available -%}
+            {{ 'products.product.will_not_ship_until' | t: date: date }}
+          {%- else -%}
+            {{ 'products.product.will_be_in_stock_after' | t: date: date }}
+          {%- endif -%}
+        {%- else -%}
+          {{ 'products.product.waiting_for_stock' | t }}
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- liquid
+    assign enable_dynamic_buttons = false
+    if settings.enable_payment_button and template != 'product.preorder'
+      assign enable_dynamic_buttons = true
+    endif
+  -%}
+
+  {%- if enable_dynamic_buttons -%}
+    <div class="payment-buttons">
+  {%- endif -%}
+
+    {%- liquid
+      assign default_text = 'products.product.add_to_cart' | t
+      assign button_text = 'products.product.add_to_cart' | t
+      if template == 'product.preorder'
+        assign default_text = 'products.product.preorder' | t
+        assign button_text = 'products.product.preorder' | t
+      endif
+      unless current_variant.available
+        assign button_text = 'products.product.sold_out' | t
+      endunless
+    -%}
+      <div class="product-detail sticky" id="productDetail">
+        <div class="product-card__title type-style-h3-bold"> Vælg antal </div>
+        <div class="product block-flex">
+          <div class="product-card__btn-wrapper relative mt-auto">
+            <div class="jss-qty__wrapper product-card__qty-wrapper absolute top-0 mt-0 left-0 w-full flex items-center border-2 border-orange bg-light rounded-radius is--visible" data-qty-wrapper="" data-qty-id="39739024703668">
+              <button class="rounded-radius jss-qty__adjust--minus" data-qty-minus=""><img src="{{ 'minus.png' | asset_url }}"></button>
+              <div class="flex items-center justify-center flex-auto flex-col xl:flex-row text-dark text-[20px] sm:text-lg text-center sm:text-left font-bold font-heading tracking-wide uppercase rounded-md">
+                <span></span>
+
+                <span> 
+                  <span class="js-qty__num_text mx-[3px]"> 1 </span> stk.
+                </span>
+              </div>
+              <button class=" rounded-radius jss-qty__adjust--plus " data-qty-plus=""><img src="{{ 'plus.png' | asset_url }}"></button>
+            </div>
+          </div>
+
+          <div class="submit-wrapper">
+            <button
+              {% if product.empty? %}type="button"{% else %}type="submit"{% endif %}
+              name="add"
+              onclick="gtmAddToCartPush()"
+              id="AddToCart-{{ section_id }}"
+              data-submit-button
+              data-component="addToCart"
+              class="candyBoxBuyButton btn bg-orange rounded-radius btn--full add-to-cart{% if enable_dynamic_buttons and product.selling_plan_groups == empty %} btn--secondary{% endif %}"
+              {% unless current_variant.available %} disabled="disabled"{% endunless %}>
+              <span id="AddToCartText-{{ section_id }}" data-default-text="{{ default_text }}">
+                {{ button_text }}
+              </span>
+            </button>
+			      <input type="hidden" name="quantity" class="js-qty__num" value="1"/>
+          </div>
+        </div>
+	</div>
+    
+
+    {%- if enable_dynamic_buttons -%}
+      {{ form | payment_button }}
+    {%- endif -%}
+
+  {%- if enable_dynamic_buttons -%}
+    </div>
+  {%- endif -%}
+
+  <textarea id="VariantsJson-{{ section_id }}" class="hide" aria-hidden="true" aria-label="Product JSON">
+    {{ product.variants | json }}
+  </textarea>
+  {%- if product.options.size > 1 -%}
+    <textarea id="CurrentVariantJson-{{ section_id }}" class="hide" aria-hidden="true" aria-label="Variant JSON">
+      {{ current_variant | json }}
+    </textarea>
+  {%- endif -%}
+{%- endform -%}
+
+
+<script>
+  document.querySelector('.jss-qty__adjust--minus').addEventListener('click', function(event) {
+    event.preventDefault();
+    var qty = document.querySelector(".js-qty__num").value;
+    qty = parseInt(qty) - 1;
+    qty = qty <= 0 ? qty = 1 : qty; 
+	  document.querySelector(".js-qty__num_text").innerText  = qty;
+    document.querySelector(".js-qty__num").value = qty;
+  });
+
+  document.querySelector('.jss-qty__adjust--plus').addEventListener('click', function(event) {
+    event.preventDefault();
+	  var qty = document.querySelector(".js-qty__num").value;
+    qty = parseInt(qty) + 1;
+	  document.querySelector(".js-qty__num_text").innerText  = qty;
+    document.querySelector(".js-qty__num").value = qty;
+  });
+
+  var variants = document.querySelector('#VariantsJson-custom').value;
+  var productJson = JSON.parse(variants);
+  var defaultImage = document.querySelector('.productImage img').src;
+  
+  document.querySelector('.variant__input-custom').addEventListener('change', function(event) {
+    var val = event.target.value;
+    items = Array.from(document.querySelectorAll('#ProductSelect-custom option'));
+    items.find(c => {
+      if(c.text.includes(val)){
+        productJson.forEach(item => {
+          if(item.id == c.value && item.featured_image != null) 
+          document.querySelector('.productImage img').src = item.featured_image.src;
+          
+          if(item.id == c.value && item.featured_image == null) 
+          document.querySelector('.productImage img').src = defaultImage;
+        });
+      	return true;
+      }
+      return false;
+    }).selected = true;
+  });
+  
+  //GTM dataLayer event
+  function gtmAddToCartPush() {
+        dataLayer.push({ ecommerce: null });
+        dataLayer.push({
+            event: 'add_to_cart_stape',
+            {%  if customer %}
+            'CustomerEmail' : '{{ customer.email }}',
+            'CustomerFirstName' : '{{ customer.first_name }}',
+            'CustomerLastName' : '{{ customer.last_name }}',
+            'CustomerId': '{{ customer.id | remove: "'" }}',
+            {%  endif %}
+            'ecommerce': {
+            'currency': '{{ cart.currency.iso_code }}',
+            'items': [{
+                    'item_name': {{ product.title | json }},
+                    'item_id': '{{ product.id }}',
+                    'item_sku': {{ product.selected_or_first_available_variant.sku | json }},
+                    'item_brand': {{ product.vendor | json }},
+                    'item_category': {{ product.type | json }},
+                    'price': {{ product.selected_or_first_available_variant.price | money_without_currency | remove: "," | times: 0.01 }}
+                }]
+            }
+        });
+  }
+
+  
+</script>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+
+<script>
+
+
+ $(document).ready(function() {
+     setTheCookie("ShippingProtection","1", 1);
+     var shippingInsurance = false;
+     $.ajax({
+         type: 'GET',
+         url: '/cart.json',
+         dataType: 'jsonp',
+         success: function(data) {
+             var items = data['items'];
+             for (var i = 0; i < items.length; i++) {
+                 if (items[i]["handle"] == "shipping-protection") {
+                     shippingInsurance = true;
+                     console.log(shippingInsurance);
+                 }
+             }
+             if(getTheCookie("ShippingProtection") != "1") {
+               if (!shippingInsurance) {
+                 shippingAddproduct();
+                 $(".click_gift").prop("checked", true);
+               }
+             }
+         }
+     });
+
+     $(document).on("click", ".click_gift", function() {
+         if ($(this).is(':checked')) {
+           if (!shippingInsurance) {
+             shippingAddproduct();
+           }
+         } else {
+             shippingRemoveproduct();
+         }
+         $(this).parent().addClass('cart_loading');
+     });
+ });
+
+ function shippingAddproduct() {
+     var variantID = 47473208525131;
+     var xhr = new XMLHttpRequest();
+     var url = "/cart/add.js";
+     xhr.open("POST", url, true);
+     xhr.setRequestHeader("Content-Type", "application/json");
+     let currentItemCount = Number($(".q_cart_item").html());
+     $(".q_cart_item").html(currentItemCount + 1);
+     xhr.onreadystatechange = function() {
+         fetch(`${routes.cart_url}?section_id=cart-drawer`)
+          .then((response) => response.text())
+          .then((responseText) => {
+            const html = new DOMParser().parseFromString(responseText, 'text/html');
+            const selectors = ['cart-drawer-items', '.cart-drawer__footer'];
+            for (const selector of selectors) {
+              const targetElement = document.querySelector(selector);
+              const sourceElement = html.querySelector(selector);
+              if (targetElement && sourceElement) {
+                targetElement.replaceWith(sourceElement);
+              }
+            }
+          })
+          .catch((e) => {
+            console.error(e);
+          });
+     };
+     var data = JSON.stringify({
+         "quantity": 1,
+         "id": variantID
+     });
+     xhr.send(data);
+ }
+
+ function shippingRemoveproduct() {
+     var variantID = "47473208525131";
+     var xhr = new XMLHttpRequest();
+     var url = "/cart/change.js";
+     xhr.open("POST", url, true);
+     xhr.setRequestHeader("Content-Type", "application/json");
+     let currentItemCount = Number($(".q_cart_item").html());
+     $(".q_cart_item").html(currentItemCount - 1);
+     xhr.onreadystatechange = function() {
+       fetch(`${routes.cart_url}?section_id=cart-drawer`)
+        .then((response) => response.text())
+        .then((responseText) => {
+          const html = new DOMParser().parseFromString(responseText, 'text/html');
+          const selectors = ['cart-drawer-items', '.cart-drawer__footer'];
+          for (const selector of selectors) {
+            const targetElement = document.querySelector(selector);
+            const sourceElement = html.querySelector(selector);
+            if (targetElement && sourceElement) {
+              targetElement.replaceWith(sourceElement);
+            }
+          }
+        })
+        .catch((e) => {
+          console.error(e);
+        });
+     };
+     var data = JSON.stringify({
+         "quantity": 0,
+         "id": variantID
+     });
+     xhr.send(data);
+ }
+
+function setTheCookie(name,value,days) {
+  var expires = "";
+  if (days) {
+      var date = new Date();
+      date.setTime(date.getTime() + (days*24*60*60*1000));
+      expires = "; expires=" + date.toUTCString();
+  }
+  document.cookie = name + "=" + (value || "")  + expires + "; path=/";
+}
+function getTheCookie(name) {
+    var nameEQ = name + "=";
+    var ca = document.cookie.split(';');
+    for(var i=0;i < ca.length;i++) {
+        var c = ca[i];
+        while (c.charAt(0)==' ') c = c.substring(1,c.length);
+        if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length,c.length);
+    }
+    return null;
+}
+
+
+  document.addEventListener('DOMContentLoaded', function() {
+  var toggleSwitch = document.getElementById('toggleSwitch');
+  var giftMessageContainer = document.getElementById('giftMessageContainer');
+
+  // Check if the checkbox is already checked on page load
+  if (toggleSwitch.checked) {
+    giftMessageContainer.style.display = 'flex';
+  }
+
+  // Add event listener for checkbox toggle
+  toggleSwitch.addEventListener('change', function() {
+    if (this.checked) {
+      giftMessageContainer.style.display = 'flex';
+    } else {
+      giftMessageContainer.style.display = 'none';
+    }
+  });
+});
+
+
+  // character count
+ var jqmsg = document.createElement('script');
+    jqmsg.src = "https://code.jquery.com/jquery-3.6.4.min.js";
+    jqmsg.onload = function() {
+      jQuery.noConflict();
+      jQuery(document).ready(function($) {
+        $('#CartNoteDrawer').on('input', function() {
+            var characterCount = $(this).val().length;
+            $('#characterCount').text(characterCount + ' of 100 characters');
+        });
+      });
+    };
+  
+    document.body.appendChild(jqmsg);
+
+</script>

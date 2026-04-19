@@ -1,0 +1,82 @@
+<div class="section-container">
+	<div class="page-container">
+      <div class="row">
+        <div class="col-1 ">&nbsp;</div>
+      	<div class="col-10 ">
+          <div class="subContent"> 
+            <h1 class="subContent-headline">{{ page.title }}</h1>
+            <div class="subContent-content type-style-p-regular">
+              {{ page.content }}
+            </div>
+          </div>
+        </div>
+        <div class="col-1 ">&nbsp;</div>
+      </div>
+    </div>
+</div>
+
+
+{% if request.page_type == 'page' and request.path == '/pages/tillykke-du-har-faet-et-gratis-produkt' %}
+  <script>
+    const productHandle = "toms-klassisk-mix-konkurrence";
+
+    // Fetch the product's variant ID
+    async function getProductVariantId(handle) {
+      try {
+        const response = await fetch(`/products/${handle}.js`);
+        if (!response.ok) throw new Error(`Product not found for handle: ${handle}`);
+        const product = await response.json();
+        return product.variants[0]?.id;
+      } catch (error) {
+        console.error("Error fetching product:", error);
+      }
+    }
+
+    // Check if the product is in the cart and add it if it's not
+    async function addToCartIfNeeded(productVariantId) {
+      try {
+        const cartResponse = await fetch(`${window.location.origin}/cart.js`);
+        const cartData = await cartResponse.json();
+
+        if (!cartData.items.some(item => item.id === productVariantId)) {
+          const formData = { items: [{ id: productVariantId, quantity: 1 }] };
+
+          const addResponse = await fetch("/cart/add.js", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Requested-With": "XMLHttpRequest",
+            },
+            body: JSON.stringify(formData),
+          });
+
+          if (addResponse.status === 200) {
+            //Ensures that product is added to the cart
+            document.querySelector('[href="/cart"]').click();
+          } else {
+            const addData = await addResponse.json();
+            console.warn("Failed to add product to cart:", addData.description || addData.message);
+          }
+        }
+      } catch (error) {
+        console.error("Error processing cart update:", error);
+      }
+    }
+
+    // Main execution
+    (async () => {
+      const productVariantId = await getProductVariantId(productHandle);
+      if (productVariantId) await addToCartIfNeeded(productVariantId);
+    })();
+
+  </script>
+{% endif %}
+
+
+{% schema %}
+{
+  "name": "Page Default",
+  "tag": "section",
+  "class": "spaced-section"
+}
+{% endschema %} 

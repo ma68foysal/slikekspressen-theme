@@ -1,0 +1,112 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "product-intro",
+      "disabled": true,
+      "settings": {
+        "contents": "{{ product.metafields.mix.contents_label.value }}"
+      }
+    },
+    "p_temp_with_mixing_R3dtfy": {
+      "type": "pTemp_with_mixing",
+      "settings": {
+        "addtopimage": false,
+        "showUSP": true,
+        "showCard": true,
+        "cardTitle": "Want to add a card?",
+        "showSelfMixing": false,
+        "mixingblockTitle": "Select Candy",
+        "showUpsell": false,
+        "addLabel": true,
+        "bgcolor": "",
+        "order_before": "Bestil indenfor",
+        "weekendtext": "",
+        "holidaytext": "",
+        "product_addon": [
+          "message-on-card"
+        ],
+        "addon_bg": "#f0f8ff",
+        "checkbox_active_color": "#000",
+        "checkbox_size": 20,
+        "image_size": 64,
+        "image_size_mb": 56,
+        "image_type": "5",
+        "title_size": 14,
+        "title_size_mb": 12,
+        "font_weight": "bold",
+        "price_size": 12,
+        "price_size_mb": 10,
+        "free_gift_info": "🐀𐁉𘁃laim free gift",
+        "title_color": "#000",
+        "price_color": "#000",
+        "price_opacity": 0.7
+      }
+    },
+    "2023_homepage_usp_iaKfqy": {
+      "type": "2023-homepage-usp",
+      "settings": {}
+    },
+    "2022_subcontent_yw3kqR": {
+      "type": "2022-subcontent",
+      "disabled": true,
+      "settings": {
+        "headline": "Skal din far forkæles?",
+        "content": "<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s</p>"
+      }
+    },
+    "2022_text_left_right_Ww6WrE": {
+      "type": "2022-textLeftRight",
+      "blocks": {
+        "collection_qtBM7Q": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "Du kan også blande dit eget mix",
+            "headline": "Bland mellem +400 varianter",
+            "content": "<p>Fra vores bland-selv side kan du blande en pose til hver familiemedlem:</p><ul><li> - Bland hver person yndlingsmix</li><li>- Giv posen et navn</li><li>- Mix en pose mere til den næste</li></ul><p></p><p></p>",
+            "button_text": "Prøv at mikse poser",
+            "button_destination": "shopify://collections/bland-selv-slik2",
+            "image": "shopify://shop_images/Category.png",
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 0
+          }
+        }
+      },
+      "block_order": [
+        "collection_qtBM7Q"
+      ],
+      "settings": {
+        "page_header": "",
+        "bgcolor": "#f0f0f0",
+        "margintop": 55,
+        "marginbottom": 55
+      }
+    },
+    "product_slider_NK46Y4": {
+      "type": "product-slider",
+      "settings": {
+        "title": "Her er vores udvalgte Halloween slik",
+        "text1": "Find det produkt du elsker og bland løs",
+        "text2": "Det er uhyggeligt sjovt",
+        "products": "halloween"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "p_temp_with_mixing_R3dtfy",
+    "2023_homepage_usp_iaKfqy",
+    "2022_subcontent_yw3kqR",
+    "2022_text_left_right_Ww6WrE",
+    "product_slider_NK46Y4"
+  ]
+}

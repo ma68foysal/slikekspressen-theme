@@ -1,0 +1,309 @@
+<style>
+.bannerCard{
+  margin: 20px 0;
+}  
+.banner_bottle{
+  margin: 20px 0;
+}  
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 800px; /* Adjust based on your design */
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.hero-overlay {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#shopify-section-{{section.id}} .text-box {
+  text-align: left;
+  max-width: 500px;
+  padding: 20px;
+  background: {{section.settings.textboxcolor}};
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  transform: translate(65px, -24px);
+}
+
+.text-box h2 {
+  margin-bottom: 20px;
+  color: var(--brandBlack);
+  font-family: var(--fontNormal);
+  font-weight: var(--fontWeight700);
+  font-size: 30px;
+  font-style: normal;
+  line-height: 125%;
+  letter-spacing: .01em;
+}
+#shopify-section-{{section.id}} .text-box h2 strong{
+  color: {{section.settings.highlightedtextcolor}};
+}
+.text-box .announcement-link-text span {
+  font-size: 20px;
+  max-width: 60%;
+  color: #6E4695;
+  font-weight: 600;
+}
+
+#shopify-section-{{section.id}} .announcement-link-text .time-countdown {
+  font-weight: bold;
+  color: {{section.settings.highlightedtextcolor}};
+}
+
+.hero-button {
+  margin-top: 15px;
+  padding: 10px 40px;
+  color: #fff;
+  background-color: #481864;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s;
+  line-height: 0;
+  padding-top: 2px;
+  height: 30px;
+  width: max-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-button:hover {
+  background-color: #e68a00;
+}
+
+.banner_bottle .text-box p {
+    max-width: 100% !important;
+    color: #1a1a1a !important;
+    font-weight: 500 !important;
+    padding: 2px 0;
+    font-size: 20px;
+}
+.banner_bottle .text-box h2 {
+  color: #000000 !important;
+}
+ .banner_bottle {
+    background-size: contain !important;
+    background-repeat: no-repeat;
+    background-color: #c8f0be;
+}
+.hero_main{
+    background-image: url(https://cdn.shopify.com/s/files/1/0555/3461/6756/files/Untitled_design_36_1.png?v=1744099550);
+    background-size: contain;
+    background-repeat: repeat;
+    background-color: #c8f0be;
+}  
+.hero_main .banner_bottle{
+    background-color: unset !important;
+}  
+@media (min-width: 991px){
+ .bannerCard {
+  background-size: cover !important;
+  background-repeat: no-repeat;
+  max-height: 600px;
+} 
+.banner_bottle .hero-overlay {
+  justify-content: flex-start !important;
+}  
+}
+@media (max-width: 768px) {
+.bannerCard {
+    background-position: top !important;
+}  
+.text-box{
+  padding: 10px !important;
+}
+.main_hero_section .text-box{
+  transform: translate(-40px, -32px) !important;
+  max-width: 63% !important;
+  background: unset !important;
+  box-shadow: unset !important;
+}
+.main_hero_section .announcement-link-text{
+  max-width: 138px;
+}  
+.banner_bottle .text-box p {
+  font-size: 12px !important;
+  padding: 0 !important;
+  margin: 0 auto;
+  text-align: center;
+}
+.banner_bottle .text-box h2 {
+  font-size: 22px !important;
+  text-align: center;
+}
+.banner_bottle .hero-button{
+  margin: 12px auto;
+} 
+.text-box .announcement-link-text span {
+  font-size: 16px !important;
+}
+.banner_bottle .hero-overlay {
+  justify-content: center !important;
+  align-items: flex-end !important;
+}
+ .bannerCard .text-box {
+  transform: translate(0px, 150px) !important;
+  max-width: 88% !important;
+}
+ #shopify-section-{{section.id}} .hero-section{
+    background-image: url({{ section.settings.mb_background_image | img_url: 'master' }}) !important;
+  }
+   
+  .hero-section {
+    height: 500px !important;
+}
+  .banner_bottle {
+    height: 624px !important;
+} 
+  #shopify-section-{{section.id}} .text-box p {
+    font-size: 18px !important;
+    max-width: 80% !important;
+}
+  #shopify-section-{{section.id}} .text-box h2 {
+    font-size: 22px !important;
+    line-height: 26px;
+}
+  .banner_bottle .text-box {
+    max-width: 88% !important;
+    margin-bottom: 20px;
+}    
+}
+</style>
+{% assign today_day = 'now' | date: '%a' %}
+  {% assign time_hour = 'now' | date: '%H' %}
+  
+  {% capture timer %}
+    <div class="announcement-link-text type-style-p-regular twb-flex twb-flex-col twb-items-center md:twb-items-start">
+      {% if section.settings.holidaytext != blank %}
+        <span class="twb-text-white">{{ section.settings.holidaytext }}</span>
+      {% elsif today_day == 'Fri' and time_hour >= '14' %}
+        <span class="twb-text-white">{{ section.settings.weekendtext }}</span>
+      {% elsif today_day == 'Sat' %}
+        <span class="twb-text-white">{{ section.settings.weekendtext }}</span>
+      {% elsif today_day == 'Sun' and time_hour < '14' %}
+        <span class="twb-text-white">{{ section.settings.weekendtext }}</span>
+      {% elsif section.settings.order_before != blank %}
+        <div>
+          <span class="twb-text-white">{{ section.settings.order_before }}</span>
+          <span class="time-countdown twb-text-brand-green" data-time></span>
+        </div>
+      {% endif %}
+    </div>
+  {% endcapture %}
+<div class="{% if section.settings.addMainClass %}hero_main{% endif %}">  
+  <div class="{{section.settings.customclass}} hero-section" style="background-image: url({{ section.settings.background_image | img_url: 'master' }});">
+    <div class="hero-overlay {% if section.settings.addcontainer %}twb-container{% endif %}">
+      <div class="text-box">
+        {{ section.settings.title }}
+        <p>{% if section.settings.enabletimertext %}{{ timer }}{% else %}{{ section.settings.subtext }}{% endif %}</p>
+        <a href="{{ section.settings.button_link }}" class="hero-button" aria-label="cus_accessibilitychecker">{{ section.settings.button_text }}</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Hero Section - 2025",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mb_background_image",
+      "label": "Background Image for mobile"
+    },
+    {
+      "type": "text",
+      "id": "textboxcolor",
+      "label": "Text box background",
+      "default": "#fff3d99c"
+    },
+    {
+      "type": "color",
+      "id": "highlightedtextcolor",
+      "label": "Highlighted text color",
+      "default": "#FFAD05"
+    },
+    {
+      "type": "richtext",
+      "id": "title",
+      "label": "Title",
+      "default": "<h2>Make someone happy with Mixed Candy gift – Add a personal card</h2>"
+    },
+    {
+      "type": "richtext",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "<p>You can add a customized photo with your candy gifts..</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "enabletimertext",
+      "label": "Show timer text",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "order_before",
+      "label": "Before timer text",
+      "default": "Bestil indenfor"
+    },
+    {
+      "type": "richtext",
+      "id": "weekendtext",
+      "label": "Weekend text"
+    },
+    {
+      "type": "richtext",
+      "id": "holidaytext",
+      "label": "Holiday text"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link",
+      "default": "/"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "text",
+      "id": "customclass",
+      "label": "Custom class"
+    },
+    {
+      "type": "checkbox",
+      "id": "addcontainer",
+      "label": "Add container class",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "addMainClass",
+      "label": "Add Main class",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Section - 2025"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,569 @@
+  <style>
+    #shopify-section-{{section.id}}{
+      padding-top: {{ section.settings.padding_top | default: 20 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | default: 20 }}px;
+    }
+    #shopify-section-{{ section.id }} .prod_sec_col4 {
+      padding: 20px;
+      margin: 0 auto;
+    }
+    {% if section.settings.add_image_divider %}
+    #shopify-section-{{section.id}}:before{
+      content: '';
+      background-image: url(https://cdn.shopify.com/s/files/1/0555/3461/6756/files/image_937a0937-b89f-4aca-a014-820e3e03bee3.png?v=1746176625);
+      width: 100%;
+      display: block;
+      background-position: center;
+      background-repeat: repeat;
+      height: 66px;
+      background-size: contain;
+    }
+    {% endif %}
+    #shopify-section-{{ section.id }}  .prod_sec_col4_heading {
+      margin-bottom: 20px;
+      color: var(--brandBlack);
+      font-family: var(--fontNormal);
+      font-weight: var(--fontWeight700);
+      font-size: 30px;
+      font-style: normal;
+      line-height: 125%;
+      letter-spacing: .01em;
+    }
+    
+    #shopify-section-{{ section.id }}  .productgrid_col4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 0;
+    }
+    
+    #shopify-section-{{ section.id }}  .productcard_col4 {
+      background-color: {{section.settings.cardcolor}};
+      {% if section.settings.bg_image != blank %}
+      background-image: url({{ section.settings.bg_image | image_url }});
+      {% else %}
+      background-image: url("https://cdn.shopify.com/s/files/1/0555/3461/6756/files/White_Simple_Creative_Quote_Facebook_Post_7_4.png?v=1736963271");
+      {% endif %}
+      border: 1px solid #ddd;
+      border-radius: 15px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-right: 20px;
+      background-size: contain;
+    }
+    
+    #shopify-section-{{ section.id }}  .productcard_col4 img {
+      width: 100%;
+      height: 310px;
+      border-radius: 10px;
+      object-fit: contain;
+      transform: translate(0px, 20px);
+    }
+    
+    #shopify-section-{{ section.id }}  .productcard_col4 h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+      color: #6E4695;
+      line-height: 100%;
+      max-width: 100%;
+      padding-bottom: 10px;
+    }
+    
+    #shopify-section-{{ section.id }}  .productcard_col4 p {
+      font-size: 16px;
+      color: #323232;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    
+    #shopify-section-{{ section.id }}  .productcard_col4:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+    }
+    
+    #shopify-section-{{ section.id }}  .textpart_col4{
+      display: flex;
+      flex-direction: column !important;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0px;
+      background-color: #fff;
+      margin-bottom: 0 !important;
+      border-radius: 0 0 15px 15px;
+      padding: 0 10px;
+      padding: 10px 0 20px;
+      line-height: 14px;
+    }
+    .productgrid_col4 .slick-track{
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-end;
+      padding: 10px 0;
+    }
+    .productgrid_col4 .slick-list{
+      margin: 0 auto;
+      width: 100%;
+  }
+    #shopify-section-{{section.id}} .slick-dots {
+      text-align: center;
+    }
+     #shopify-section-{{section.id}} .slick-dots li {
+      display: inline-block;
+      vertical-align: top;
+      margin: 0 8px;
+    }
+     #shopify-section-{{section.id}} .slick-dots li button {
+      width: 6px;
+      height: 6px;
+      border: none;
+      cursor: pointer;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 0 transparent;
+      vertical-align: middle;
+      color: #6E4695;
+      background-color: #6E4695;
+      transition: all 0.3s ease;
+      opacity: 0.4;
+      font-size: 0;
+    }
+     #shopify-section-{{section.id}} .slick-dots li button:focus {
+      outline: none;
+    }
+     #shopify-section-{{section.id}} .slick-dots li button:hover {
+      opacity: 1;
+    }
+     #shopify-section-{{section.id}} .slick-dots li.slick-active button {
+      border-color: #2d3042;
+      box-shadow: 0 0 0 2px #fff;
+      opacity: 1;
+    }
+      #shopify-section-{{section.id}} .slick-dots li.slick-active button:before {
+        opacity: 0 !important;
+    }
+      @media (min-width: 1249px) {
+      .productgrid_col4 .slick-track{
+      width: 100% !important;
+    }
+}
+    @media (max-width: 768px) {
+     #shopify-section-{{section.id}}{
+      padding-top: {{ section.settings.mb_padding_top | default: 20 }}px !important;
+      padding-bottom: {{ section.settings.mb_padding_bottom | default: 20 }}px !important;
+      overflow: hidden;
+    }  
+      #shopify-section-{{section.id}}:before{
+      background-repeat: no-repeat !important;
+      height: 30px !important;
+      background-size: cover !important;
+    }
+      #shopify-section-{{ section.id }}  .prod_sec_col4_heading {
+        font-size: 24px !important;
+        font-weight: 600;
+        color: #6e4695 !important;
+      }
+    #shopify-section-{{section.id}} .twb-container {
+        width: 90% !important;
+    }
+      #shopify-section-{{ section.id }}  .textpart_col4{
+        display: flex;
+        flex-direction: column;
+        background-color: #fff;
+        border-radius: 0 0 15px 15px;
+        gap: 0;
+    }
+    #shopify-section-{{ section.id }}  .productcard_col4 h2 {
+      max-width: 100% !important;
+    }
+    #shopify-section-{{ section.id }}  .textpart_col4 h2{
+        padding-top: 10px;
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+    }
+    
+    #shopify-section-{{ section.id }}  .textpart_col4 p{
+        padding: 10px;
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+    }
+      #shopify-section-{{section.id}} .productcard_col4 {
+        margin-right: 0px !important;
+      }
+      #shopify-section-{{section.id}}  .productgrid_col4 .slick-track{
+        gap: 10px;
+      }
+     #shopify-section-{{section.id}}  .product-grid{
+      transform: translate(-6px, 0px);
+    } 
+  }
+
+  </style>
+
+  <section class="prod_sec_col4 twb-container">
+  <h2 class="prod_sec_col4_heading">{{ section.settings.heading }}</h2>
+  <div class="productgrid_col4">
+    <!-- Product 1 -->
+    {% if section.settings.product_1_product and section.settings.product_1_product.available %}
+    <a href="{{ section.settings.product_1_product.url }}" class="productcard_col4" aria-label="View product: {{ section.settings.product_1_product.title }}">
+      {% if section.settings.product_1_custom_image %}
+        <img
+          src="{{ section.settings.product_1_image | img_url: 'medium' }}"
+          alt="{{ section.settings.product_1_image.alt | escape }}">
+      {% else %}
+        <img
+          src="{{ section.settings.product_1_product.featured_image | img_url: 'medium' }}"
+          alt="{{ section.settings.product_1_product.featured_image.alt | escape }}">
+      {% endif %}
+
+      <div class="textpart_col4">
+        <h2>{% if section.settings.product_1_custom_title %}{{ section.settings.product_1_custom_text }}{% else %}{{ section.settings.product_1_product.title }}{% endif %}</h2>
+        <p>
+          {% if section.settings.product_1_custom_price %}
+          {{ section.settings.add_product_1_custom_price | times: 100 | money }}
+         {% else %}
+          {% assign product_1_product = section.settings.product_1_product %}
+          {% if product_1_product.variants.size > 1 %}
+            {% assign min_price = product_1_product.variants.first.price %}
+            {% for variant in product_1_product.variants %}
+              {% if variant.price < min_price %}
+                {% assign min_price = variant.price %}
+              {% endif %}
+            {% endfor %}
+            {{ section.settings.fromtext }}: {{ min_price | money }}
+          {% else %}
+            {{ product_1_product.price | money }}
+          {% endif %}
+          {% endif %}
+        </p>
+      </div>
+    </a>
+    {% endif %}
+
+    <!-- Product 2 -->
+    {% if section.settings.product_2_product and section.settings.product_2_product.available %}
+    <a href="{{ section.settings.product_2_product.url }}" class="productcard_col4" aria-label="View product: {{ section.settings.product_2_product.title }}">
+      {% if section.settings.product_2_custom_image %}
+        <img src="{{ section.settings.product_2_image | img_url: 'medium' }}" alt="{{ section.settings.product_2_image.alt | escape }}">
+      {% else %}
+        <img src="{{ section.settings.product_2_product.featured_image | img_url: 'medium' }}" alt="{{ section.settings.product_2_product.featured_image.alt | escape }}">
+      {% endif %}
+      <div class="textpart_col4">
+        <h2>{% if section.settings.product_2_custom_title %}{{ section.settings.product_2_custom_text }}{% else %}{{ section.settings.product_2_product.title }}{% endif %}</h2>
+        <p>
+          {% if section.settings.product_2_custom_price %}
+          {{ section.settings.add_product_2_custom_price | times: 100 | money }}
+         {% else %}
+          {% assign product_2_product = section.settings.product_2_product %}
+          {% if product_2_product.variants.size > 1 %}
+            {% assign min_price = product_2_product.variants.first.price %}
+            {% for variant in product_2_product.variants %}
+              {% if variant.price < min_price %}
+                {% assign min_price = variant.price %}
+              {% endif %}
+            {% endfor %}
+            {{ section.settings.fromtext }}: {{ min_price | money }}
+          {% else %}
+            {{ product_2_product.price | money }}
+          {% endif %}
+          {% endif %}
+        </p>
+      </div>
+    </a>
+    {% endif %}
+
+    <!-- Product 3 -->
+    {% if section.settings.product_3_product and section.settings.product_3_product.available %}
+    <a href="{{ section.settings.product_3_product.url }}" class="productcard_col4" aria-label="View product: {{ section.settings.product_3_product.title }}">
+      {% if section.settings.product_3_custom_image %}
+        <img src="{{ section.settings.product_3_image | img_url: 'medium' }}" alt="{{ section.settings.product_3_image.alt | escape }}">
+      {% else %}
+        <img src="{{ section.settings.product_3_product.featured_image | img_url: 'medium' }}" alt="{{ section.settings.product_3_product.featured_image.alt | escape }}">
+      {% endif %}
+      <div class="textpart_col4">
+        <h2>{% if section.settings.product_3_custom_title %}{{ section.settings.product_3_custom_text }}{% else %}{{ section.settings.product_3_product.title }}{% endif %}</h2>
+        <p>
+         {% if section.settings.product_3_custom_price %}
+          {{ section.settings.add_product_3_custom_price | times: 100 | money }}
+         {% else %}
+          {% assign product_3_product = section.settings.product_3_product %}
+          {% if product_3_product.variants.size > 1 %}
+            {% assign min_price = product_3_product.variants.first.price %}
+            {% for variant in product_3_product.variants %}
+              {% if variant.price < min_price %}
+                {% assign min_price = variant.price %}
+              {% endif %}
+            {% endfor %}
+            {{ section.settings.fromtext }}: {{ min_price | money }}
+          {% else %}
+            {{ product_3_product.price | money }}
+          {% endif %}
+         {% endif %}
+        </p>
+      </div>
+    </a>
+    {% endif %}
+
+    <!-- Product 4 -->
+    {% if section.settings.product_4_product and section.settings.product_4_product.available %}
+    <a href="{{ section.settings.product_4_product.url }}" class="productcard_col4" aria-label="View product: {{ section.settings.product_4_product.title }}">
+      {% if section.settings.product_4_custom_image %}
+        <img src="{{ section.settings.product_4_image | img_url: 'medium' }}" alt="{{ section.settings.product_4_image.alt | escape }}">
+      {% else %}
+        <img src="{{ section.settings.product_4_product.featured_image | img_url: 'medium' }}" alt="{{ section.settings.product_4_product.featured_image.alt | escape }}">
+      {% endif %}
+      <div class="textpart_col4">
+        <h2>{% if section.settings.product_4_custom_title %}{{ section.settings.product_4_custom_text }}{% else %}{{ section.settings.product_4_product.title }}{% endif %}</h2>
+        <p>
+          {% if section.settings.product_4_custom_price %}
+          {{ section.settings.add_product_4_custom_price | times: 100 | money }}
+         {% else %}
+          {% assign product_4_product = section.settings.product_4_product %}
+          {% if product_4_product.variants.size > 1 %}
+            {% assign min_price = product_4_product.variants.first.price %}
+            {% for variant in product_4_product.variants %}
+              {% if variant.price < min_price %}
+                {% assign min_price = variant.price %}
+              {% endif %}
+            {% endfor %}
+            {{ section.settings.fromtext }}: {{ min_price | money }}
+          {% else %}
+            {{ product_4_product.price | money }}
+          {% endif %}
+         {% endif %}
+        </p>
+      </div>
+    </a>
+    {% endif %}
+    
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured-product-4-col",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "add_image_divider",
+      "label": "Add image divider",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Gifts For Dad"
+    },
+    {
+      "type": "color",
+      "id": "cardcolor",
+      "label": "Card BG",
+      "default": "#D3B5D1"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background image"
+    },
+    {
+      "type": "text",
+      "id": "fromtext",
+      "label": "Text for 'From' ",
+      "default": "From"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mb_padding_top",
+      "label": "Mobile Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mb_padding_bottom",
+      "label": "Mobile Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "product",
+      "id": "product_1_product",
+      "label": "Product 1"
+    },
+    {
+      "type": "checkbox",
+      "id": "product_1_custom_title",
+      "label": "Use Custom title for Product 1"
+    },
+    {
+      "type": "text",
+      "id": "product_1_custom_text",
+      "label": "Use Custom title for Product 1"
+    },
+    {
+      "type": "checkbox",
+      "id": "product_1_custom_price",
+      "label": "Enable Custom price for Product 1"
+    },
+    {
+      "type": "number",
+      "id": "add_product_1_custom_price",
+      "label": "Add Custom price for Product 1"
+    },
+    {
+      "type": "checkbox",
+      "id": "product_1_custom_image",
+      "label": "Use Custom Image for Product 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_1_image",
+      "label": "Custom Image for Product 1"
+    },
+    {
+      "type": "product",
+      "id": "product_2_product",
+      "label": "Product 2"
+    },
+    {
+      "type": "checkbox",
+      "id": "product_2_custom_title",
+      "label": "Use Custom title for Product 2"
+    },
+    {
+      "type": "text",
+      "id": "product_2_custom_text",
+      "label": "Use Custom title for Product 2"
+    },
+    {
+      "type": "checkbox",
+      "id": "product_2_custom_price",
+      "label": "Enable Custom price for Product 2"
+    },
+    {
+      "type": "number",
+      "id": "add_product_2_custom_price",
+      "label": "Add Custom price for Product 2"
+    },
+    {
+      "type": "checkbox",
+      "id": "product_2_custom_image",
+      "label": "Use Custom Image for Product 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_2_image",
+      "label": "Custom Image for Product 2"
+    },
+    {
+      "type": "product",
+      "id": "product_3_product",
+      "label": "Product 3"
+    },
+    {
+      "type": "checkbox",
+      "id": "product_3_custom_title",
+      "label": "Use Custom title for Product 3"
+    },
+    {
+      "type": "text",
+      "id": "product_3_custom_text",
+      "label": "Use Custom title for Product 3"
+    },
+    {
+      "type": "checkbox",
+      "id": "product_3_custom_price",
+      "label": "Enable Custom price for Product 3"
+    },
+    {
+      "type": "number",
+      "id": "add_product_3_custom_price",
+      "label": "Add Custom price for Product 3"
+    },
+    {
+      "type": "checkbox",
+      "id": "product_3_custom_image",
+      "label": "Use Custom Image for Product 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_3_image",
+      "label": "Custom Image for Product 3"
+    },
+    {
+      "type": "product",
+      "id": "product_4_product",
+      "label": "Product 4"
+    },
+    {
+      "type": "checkbox",
+      "id": "product_4_custom_title",
+      "label": "Use Custom title for Product 4"
+    },
+    {
+      "type": "text",
+      "id": "product_4_custom_text",
+      "label": "Use Custom title for Product 4"
+    },
+    {
+      "type": "checkbox",
+      "id": "product_4_custom_price",
+      "label": "Enable Custom price for Product 4"
+    },
+    {
+      "type": "number",
+      "id": "add_product_4_custom_price",
+      "label": "Add Custom price for Product 4"
+    },
+    {
+      "type": "checkbox",
+      "id": "product_4_custom_image",
+      "label": "Use Custom Image for Product 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_4_image",
+      "label": "Custom Image for Product 4"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured-product-4-col"
+    }
+  ]
+}
+{% endschema %}
+

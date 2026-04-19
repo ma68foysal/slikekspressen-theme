@@ -1,0 +1,329 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "template-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "1643527456edccbab0": {
+      "type": "b2b-landing-top",
+      "blocks": {
+        "1643527456333ab9a9-0": {
+          "type": "collection",
+          "settings": {
+            "headline": "Forkæl en du holder af med en Slikgave",
+            "content": "Send en velsmagende gave og få din personlige hilsen skrevet personligt og sendt gratis med."
+          }
+        },
+        "155c3788-4d0f-4743-8324-a1149f3a53b4": {
+          "type": "collection",
+          "settings": {
+            "headline": "Slikgaver til fest, fødselsdag, \"Bare fordi\" og meget mere.",
+            "content": "Gaven alle kan lide, og som bringer smil på læberne."
+          }
+        },
+        "0a4bd21b-77d9-46e5-8ab7-9e4c40cfbcea": {
+          "type": "collection",
+          "settings": {
+            "headline": "Giv et gavekort",
+            "content": "Er det svært at vælge? Så lad os sende et gavekort til dem du ønsker."
+          }
+        }
+      },
+      "block_order": [
+        "1643527456333ab9a9-0",
+        "155c3788-4d0f-4743-8324-a1149f3a53b4",
+        "0a4bd21b-77d9-46e5-8ab7-9e4c40cfbcea"
+      ],
+      "disabled": true,
+      "settings": {
+        "topHeadline": "Forkæl en du holder af",
+        "headline": "<p><strong>Slikgaver til alle</strong></p>",
+        "content": "<p>Uanset om du skal bruge <strong>en festlig Champagneflaske </strong>med personligt klistermærke,<strong> slikposer</strong>, eller vores fine <strong>Hjerteæske</strong>, så kig her.</p>",
+        "content-small": "",
+        "button-text": "Se Hjerteæske",
+        "button-url": "shopify://products/kopi-af-mors-dag-hjerteaeske-med-bland-selv-slik",
+        "image": "shopify://shop_images/slikdaase.png"
+      }
+    },
+    "1643527667b6903490": {
+      "type": "b2b-landing-call-to-actions",
+      "blocks": {
+        "a0785ed3-80c9-404e-b921-218e59b97b72": {
+          "type": "collection",
+          "settings": {
+            "mageLeft": true,
+            "smallSection": true,
+            "fullWidth": false,
+            "topHeadline": "Fyldt med lækkert bland selv slik",
+            "headline": "<p>Festlig Champagneflaske</p>",
+            "content": "<p>Giv en anderledes og velsmagende gave til en du holder af. <strong>Wuhuu du er den bedste</strong>, Tak for indsatsen, eller en af vores andre 10 forskellige klistermærker gør champagneflasken <strong>personlig til dig</strong> og giver helt sikkert et smil på læben.</p>",
+            "content-small": "",
+            "button-text": "køb champagneflaske her",
+            "buttonUrl": "shopify://products/champagneflaske",
+            "image": "shopify://shop_images/Valentinesgave_med_slik.png"
+          }
+        },
+        "5a649a9c-4453-4bf0-81f0-756c5f48360b": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "mageLeft": true,
+            "smallSection": true,
+            "fullWidth": false,
+            "topHeadline": "Nemt og lækkert",
+            "headline": "<p>Færdigblandet slikpose</p>",
+            "content": "<p>Vi har pakket for dig, så de bare skal deles ud. Nemmere bliver det ikke.<br/>Vi har <strong>udvalgt nogle af vores favoritter</strong> blandt vores bland selv slik og pakket dem for dig i fine slikposer, perfekt til fx <strong>fødselsdag og fest.</strong></p>",
+            "content-small": "",
+            "button-text": "Bestil slikposer her",
+            "buttonUrl": "",
+            "image": "shopify://shop_images/Image_from_iOS_14__clipped_rev_4.png"
+          }
+        },
+        "bc9ec26d-51d0-4687-b173-77b453b61ea6": {
+          "type": "collection",
+          "settings": {
+            "mageLeft": false,
+            "smallSection": false,
+            "fullWidth": false,
+            "topHeadline": "Sødeste gave der vil glæde alle",
+            "headline": "<p>Hjerteæske propfyldt med lækkert frisk slik</p>",
+            "content": "<p><strong>Forkæl en du holder af</strong> med vores flotte Hjerteæske. Enten med dit <strong>eget slikmix eller vores favoritmix</strong>, som sikre at der er noget til enhver sliksmag.</p>",
+            "content-small": "",
+            "button-text": "Køb Hjerteæsken her",
+            "buttonUrl": "shopify://products/hjertekasse-med-bland-selv-slik",
+            "image": "shopify://shop_images/slikdaase.png"
+          }
+        }
+      },
+      "block_order": [
+        "a0785ed3-80c9-404e-b921-218e59b97b72",
+        "5a649a9c-4453-4bf0-81f0-756c5f48360b",
+        "bc9ec26d-51d0-4687-b173-77b453b61ea6"
+      ],
+      "disabled": true,
+      "settings": {}
+    },
+    "2022_text_left_right_ANAaeJ": {
+      "type": "2022-textLeftRight",
+      "blocks": {
+        "collection_bXQKjE": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "En sjov overraskelse, der får alle til at smile",
+            "headline": "Årets sødeste mandelgave 🎁",
+            "content": "<p>Gør mandelgaven til juleaftenens store højdepunkt! Explosion Boxen åbner op for et BOOM af farver og sødt slik, når låget løftes – og giver en sjov og uventet oplevelse, som alle vil snakke om længe efter desserten.</p><p>Perfekt til både børn og voksne, der elsker hygge, grin og julelækkerier. En velfortjent vinderpræmie, der smager af fest og julestemning i hver bid 🎄🍬<br/><br/><br/>🎁 <strong>Årets mest underholdende mandelgave</strong><br/>🎁 Skaber grin og fest rundt om bordet<br/>🎁Tilpas den med slik, der passer til alle<br/><br/>👉 Skal mandelgaven være lidt ekstra speciel i år?</p>",
+            "button_text": "Byg din egen mandelgave 🎁",
+            "button_destination": "https://www.slikekspressen.dk/products/explosion-box",
+            "button_text2": "",
+            "button_destination2": "",
+            "image": "shopify://shop_images/Explosion_Box_-_jul.png",
+            "imageOnLeft": true,
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        }
+      },
+      "block_order": [
+        "collection_bXQKjE"
+      ],
+      "name": "Explosion Box - Mandelgave 2022 - text left right",
+      "settings": {
+        "add_image_divider": false,
+        "page_header": "Hvem finder mandlen i år? 🎄✨",
+        "page_header_as_h1": "",
+        "bgcolor": "",
+        "margintop": 50,
+        "marginbottom": 0
+      }
+    },
+    "2022_text_left_right_TViehh": {
+      "type": "2022-textLeftRight",
+      "blocks": {
+        "collection_99B7Ex": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "Den klassiske mandelgave – med et sødt twist",
+            "headline": "Mandelgave Champagneflaske 🍾",
+            "content": "<p>Gør mandelgaven ekstra festlig i år med en champagneflaske fyldt med lækkert Bland Selv Slik! Når mandlen bliver fundet, fortjener vinderen en gave, der spreder smil og julestemning helt ud i fingerspidserne. Denne flotte gaveflaske emmer af juleaften og er den perfekte afslutning på årets risalamande-tradition.</p><p><strong>🍾 Elegant gave, passende til store og små<br/></strong>🍾 Festlig præmie til den heldige vinder<br/>🍾 Lækkert indhold – perfekt til julehyggen<br/><br/>Vælg selv favoritslikket til flasken – eller gør det nemt med et af vores udvalgte slikmix. Uanset hvad, bliver den heldige mandelvinder fejret med stil 🎄✨</p>",
+            "button_text": "Mix din egen flaske",
+            "button_destination": "https://www.slikekspressen.dk/collections/mix-din-egen-slikgave",
+            "button_text2": "flasker med slikmix",
+            "button_destination2": "shopify://collections/mandelgaver-med-slikmix",
+            "image": "shopify://shop_images/Mandelgave_Champagneflaske.png",
+            "imageOnLeft": false,
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        }
+      },
+      "block_order": [
+        "collection_99B7Ex"
+      ],
+      "name": "Champagneflaske - Mandelgave 2022 - text left right",
+      "settings": {
+        "add_image_divider": false,
+        "page_header": "",
+        "page_header_as_h1": "",
+        "bgcolor": "",
+        "margintop": 0,
+        "marginbottom": 0
+      }
+    },
+    "2022_text_left_right_KFYUXy": {
+      "type": "2022-textLeftRight",
+      "blocks": {
+        "collection_KjFcpe": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "En kærlig og sød mandelgave – fuld af juleglæde",
+            "headline": "Mandelgave Hjerteæske 💝",
+            "content": "<p>Når mandlen bliver fundet, skal vinderen selvfølgelig fejres med lidt ekstra kærlighed. Vores hjerteæske fyldt med lækkert Bland Selv Slik er en <strong>flot og personlig </strong>præmie, som gør jagten på årets mandel endnu mere hyggelig og festlig. </p><p>Giv den til den heldige vinder – og tilføj masser af varme følelser til julebordet 🥰🎄</p><p><br/>💝<strong> Den mest kærlige måde at fejre mandelvinderen på<br/></strong>💝 Skaber smil, hygge og gode minder omkring bordet<br/>💝 Perfekt til voksne og lidt større børn, der elsker alt det søde<br/><br/>Vælg selv hvad hjertet skal fyldes med –eller gør det nemt med et af vores udvalgte slikmix. En mandelgave, der varmer både maven og hjertet ✨</p>",
+            "button_text": "Mix din egen hjerteæske",
+            "button_destination": "https://www.slikekspressen.dk/collections/mix-din-egen-slikgave",
+            "button_text2": "Hjerteæske med slikmix",
+            "button_destination2": "shopify://collections/hjerteaesker-med-slikmix",
+            "image": "shopify://shop_images/Hjerteaeske_-_Mandelgave.png",
+            "imageOnLeft": true,
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        }
+      },
+      "block_order": [
+        "collection_KjFcpe"
+      ],
+      "name": "Hjerteæske - Mandelgave 2022 - text left right",
+      "settings": {
+        "add_image_divider": false,
+        "page_header": "",
+        "page_header_as_h1": "",
+        "bgcolor": "",
+        "margintop": 0,
+        "marginbottom": 0
+      }
+    },
+    "2022_text_left_right_f9bHrW": {
+      "type": "2022-textLeftRight",
+      "blocks": {
+        "collection_6mw9WB": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "Få gaven i hus til årets vigtigste dyst",
+            "headline": "…klar til at vælge? 💝",
+            "content": "<p>Få gaven i hus til årets vigtigste dyst<br/>Uanset om mandelgaven skal skabe grin, varme hjerter eller ren feststemning – så finder du den helt rigtige her hos os! Alle vores mandelgaver kan fyldes med lækkert Bland Selv Slik, så vinderen får en præmie i top. ✨</p><p>Er du klar til at sikre årets vinderpræmie? Gør juleaften ekstra magisk og bestil jeres mandelgave allerede nu 🛎️✨</p>",
+            "button_text": "Mix din mandelgave nu",
+            "button_destination": "https://www.slikekspressen.dk/collections/mix-din-egen-slikgave",
+            "button_text2": "Mandelgaver med slikmix",
+            "button_destination2": "shopify://collections/mandelgaver-med-slikmix",
+            "image": "shopify://shop_images/Gaver_-_julebillede_1.png",
+            "imageOnLeft": false,
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        }
+      },
+      "block_order": [
+        "collection_6mw9WB"
+      ],
+      "name": "Mandelgaver 2022 - text left right",
+      "settings": {
+        "add_image_divider": false,
+        "page_header": "",
+        "page_header_as_h1": "",
+        "bgcolor": "",
+        "margintop": 0,
+        "marginbottom": 0
+      }
+    },
+    "2022_full_col_CMTnRN": {
+      "type": "2022-fullCol",
+      "name": "2022 - full section",
+      "settings": {
+        "small-headline": "",
+        "headline": "Ofte stillede spørgsmål om mandelgaver 🎁",
+        "content": "<h2></h2><p><strong>Hvad er en mandelgave?</strong><br/>En mandelgave er en sjov præmie til den, der finder mandlen i risalamanden juleaften. Det skaber ekstra hygge og spænding omkring desserten og er en fast juletradition i mange danske hjem.</p><p><strong>Hvornår gives mandelgaven?</strong><br/>Mandelgaven gives typisk <strong>umiddelbart efter</strong>, at mandlen er fundet i risalamanden – ofte som afslutningen på julemiddagen.</p><p><strong>Hvilken mandelgave skal jeg vælge?</strong><br/>Det kommer an på selskabet!<br/>Vil du have grin og show-effekt → <strong>Explosion Box<br/></strong>Vil du have klassisk og stilfuldt → <strong>Champagneflaske <br/></strong>Vil du have noget kærligt og personligt →  <strong>Hjerteæske</strong><br/>Alle kan fyldes med <strong>Bland Selv Slik</strong>, som gør præmien ekstra lækker og festlig 🎅✨</p><p><strong>Kan jeg selv vælge slik til mandelgaven?</strong><br/>Ja! Du kan enten <strong>bygge din egen mandelgave</strong> med favoritslik eller vælge mellem vores <strong>færdige mix</strong>, hvor vi har samlet de mest populære varianter.</p><p><strong>Hvornår skal jeg bestille for levering inden juleaften?</strong><br/>Vi anbefaler at bestille senest <strong>3–4 hverdage</strong> før juleaften, afhængigt af pakkepostens travlhed i december. Jo tidligere, du bestiller, jo bedre – så er du helt sikker på, at mandelgaven når frem i tide 🎄📦</p><p><strong>Er mandelgaverne også gode som værtindegaver eller adventsgaver? </strong><br/>Ja! Alle vores gaveprodukter er perfekte som <strong>værtindegave, adventshygge, pakkekalender </strong>eller bare en sød overraskelse i december.</p>",
+        "button_text": "",
+        "button_destination": ""
+      }
+    },
+    "166290812500d3fec5": {
+      "type": "2022-3col-section",
+      "blocks": {
+        "1662908125db64622c-0": {
+          "type": "collection",
+          "settings": {
+            "headline": "Hjerteæsken",
+            "content": "Her kan du se og købe vores flotte hjerteæske fyldt med bland selv slik.",
+            "button_text": "Køb her",
+            "button_destination": "shopify://products/hjertekasse-med-bland-selv-slik"
+          }
+        },
+        "25139766-cacf-4baf-a37d-e733e32e15ee": {
+          "type": "collection",
+          "settings": {
+            "headline": "Champagneflaskerne",
+            "content": "Du kan selv vælge label til denne flotte flaske fyldt med Bland Selv Slik",
+            "button_text": "Køb her",
+            "button_destination": "shopify://products/champagneflaske"
+          }
+        },
+        "d64ab648-5f26-4df2-b647-341c224da781": {
+          "type": "collection",
+          "settings": {
+            "headline": "Kontakt os",
+            "content": "Vi sidder klar til at hjælpe dig med det du mangler. Skriv til os igennem Messenger, så hjælper vi dig hurtigt",
+            "button_text": "Skriv på Messenger",
+            "button_destination": "https://m.me/101797448678348?ref=w15199615"
+          }
+        }
+      },
+      "block_order": [
+        "1662908125db64622c-0",
+        "25139766-cacf-4baf-a37d-e733e32e15ee",
+        "d64ab648-5f26-4df2-b647-341c224da781"
+      ],
+      "disabled": true,
+      "settings": {
+        "showBackground": false,
+        "bigPadding": true,
+        "block_height": 190
+      }
+    },
+    "1662910935ad22b671": {
+      "type": "2022-socialLinks",
+      "settings": {
+        "headline_social": "Følg SlikEkspressen:",
+        "headline_newsletter": "Nyhedsbrev",
+        "content_newsletter": "Hold dig opdateret om rabatter, nye produkter.",
+        "button_text_newsletter": "Tilmeld",
+        "button_destination_newsletter": "https://m.me/101797448678348?ref=w15249610"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1643527456edccbab0",
+    "1643527667b6903490",
+    "2022_text_left_right_ANAaeJ",
+    "2022_text_left_right_TViehh",
+    "2022_text_left_right_KFYUXy",
+    "2022_text_left_right_f9bHrW",
+    "2022_full_col_CMTnRN",
+    "166290812500d3fec5",
+    "1662910935ad22b671"
+  ]
+}

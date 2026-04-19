@@ -1,0 +1,51 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "gp_section_534319570110907365": {
+      "type": "gp-section-534319570110907365",
+      "settings": {
+        "section_preload": "true",
+        "checksum": "f2ee6f9c8bfdfa1279b9abaab2f0678d70bbb2bbb1564dd48118adb6239bc19a"
+      }
+    },
+    "gp_section_534321437280830218": {
+      "type": "gp-section-534321437280830218",
+      "settings": {
+        "checksum": "0d937246b1d2ad0d3b0d7fd030e67500c4ae6ac9c2a1dfa0324efa4b5934d1b5"
+      }
+    },
+    "gp_section_534327892046251104": {
+      "type": "gp-section-534327892046251104",
+      "settings": {
+        "checksum": "d0680c8b1eadc18e655e8d29e01f97be9006fecb91854b58bd33ef21faa280bd"
+      }
+    },
+    "gp_section_534327980126635104": {
+      "type": "gp-section-534327980126635104",
+      "settings": {
+        "checksum": "cfe27af631ab384db3d82b2ecdff5632ffc1690fff73447b3b57e17033b034eb"
+      }
+    },
+    "gp_section_534332304370172698": {
+      "type": "gp-section-534332304370172698",
+      "settings": {
+        "checksum": "67b998893e14e436ad5214f3a6c0b16f2f3c493c168ff424e398227b80a95788"
+      }
+    }
+  },
+  "order": [
+    "gp_section_534319570110907365",
+    "gp_section_534321437280830218",
+    "gp_section_534327892046251104",
+    "gp_section_534327980126635104",
+    "gp_section_534332304370172698"
+  ]
+}

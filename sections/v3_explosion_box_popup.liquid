@@ -1,0 +1,936 @@
+<style>
+/* ===== SECTION WRAPPER ===== */
+.expbox2-section-wrap {
+  background: {{ section.settings.section_bg }};
+  padding: {{ section.settings.section_padding_top }}px 0 {{ section.settings.section_padding_bottom }}px;
+}
+.expbox2-section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+/* ===== LEFT – product image ===== */
+.expbox2-img-col {
+  flex: 0 0 48%;
+  position: sticky;
+  top: 20px;
+}
+.expbox2-main-img-wrap {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f5f1ec;
+  aspect-ratio: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.expbox2-main-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.25s;
+}
+.expbox2-main-img-wrap__placeholder {
+  font-size: 72px;
+  opacity: 0.12;
+  user-select: none;
+}
+
+/* ===== RIGHT – options ===== */
+.expbox2-options-col {
+  flex: 1;
+  min-width: 0;
+}
+.expbox2-product-name {
+  font-size: 28px;
+  font-weight: 700;
+  color: {{ section.settings.heading_color }};
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+.expbox2-product-price {
+  font-size: 18px;
+  font-weight: 600;
+  color: {{ section.settings.btn_bg }};
+  margin-bottom: 28px;
+}
+
+/* variant groups — no dividers */
+.expbox2-var-group {
+  margin-bottom: 20px;
+}
+.expbox2-var-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+.expbox2-var-images {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.expbox2-var-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  border: 2.5px solid #e8e4df;
+  overflow: hidden;
+  cursor: pointer;
+  flex-shrink: 0;
+  background: #f5f1ec;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+.expbox2-var-thumb:hover {
+  border-color: {{ section.settings.btn_bg }};
+  transform: scale(1.04);
+}
+.expbox2-var-thumb.is-selected {
+  border-color: {{ section.settings.btn_bg }};
+  box-shadow: 0 0 0 3px {{ section.settings.btn_bg }}33;
+}
+.expbox2-var-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+/* CTA buttons — one row */
+.expbox2-cta-row {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  margin-top: 28px;
+}
+.expbox2-cta-btn {
+  flex: 1;
+  padding: 15px 16px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+  transition: all 0.22s;
+  white-space: nowrap;
+}
+.expbox2-cta-btn--primary {
+  background: {{ section.settings.btn_bg }};
+  color: {{ section.settings.btn_text }};
+}
+.expbox2-cta-btn--primary:hover:not(:disabled) { opacity: 0.88; }
+.expbox2-cta-btn--secondary {
+  background: #1a1a1a;
+  color: #fff;
+}
+.expbox2-cta-btn--secondary:hover:not(:disabled) { background: #333; }
+.expbox2-cta-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+.expbox2-cta-btn.is-loading { opacity: 0.55; pointer-events: none; }
+
+/* ===== OVERLAY / POPUP ===== */
+.expbox2-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 10000;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.expbox2-overlay.is-open { display: flex; }
+.expbox2-modal {
+  background: #fff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 580px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+}
+.expbox2-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid #efefef;
+  flex-shrink: 0;
+}
+.expbox2-modal__title { font-size: 16px; font-weight: 700; color: #1a1a1a; }
+.expbox2-modal__close {
+  background: #f0f0f0;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  transition: background 0.2s;
+}
+.expbox2-modal__close:hover { background: #ddd; }
+.expbox2-modal__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+.expbox2-modal__footer {
+  padding: 14px 24px 20px;
+  border-top: 1px solid #efefef;
+  flex-shrink: 0;
+}
+
+/* kort slider (from API) */
+.expbox2-kort-section-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+.expbox2-kort-slider-wrap {
+  position: relative;
+  margin-bottom: 24px;
+}
+.expbox2-kort-slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  background: #fff;
+  border: 1.5px solid #e0dbd5;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+  transition: background 0.18s, border-color 0.18s, opacity 0.18s;
+  font-size: 16px;
+  color: #333;
+  flex-shrink: 0;
+}
+.expbox2-kort-slider-arrow:hover { background: #f5f1ec; border-color: {{ section.settings.btn_bg }}; }
+.expbox2-kort-slider-arrow.is-disabled { opacity: 0.28; pointer-events: none; }
+.expbox2-kort-slider-arrow--prev { left: -14px; }
+.expbox2-kort-slider-arrow--next { right: -14px; }
+.expbox2-kort-track-outer {
+  overflow: hidden;
+  border-radius: 10px;
+}
+.expbox2-kort-grid {
+  display: flex;
+  gap: 10px;
+  transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
+  will-change: transform;
+}
+.expbox2-kort-item {
+  border: 2.5px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  flex: 0 0 calc((100% - 20px) / 3);
+  aspect-ratio: 4/3;
+  background: #f5f1ec;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.expbox2-kort-item:hover { border-color: {{ section.settings.btn_bg }}; }
+.expbox2-kort-item.is-selected {
+  border-color: {{ section.settings.btn_bg }};
+  box-shadow: 0 0 0 2px {{ section.settings.btn_bg }}44;
+}
+.expbox2-kort-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.expbox2-kort-loading {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 0;
+  font-size: 13px;
+  color: #999;
+}
+
+/* message */
+.expbox2-besked-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+.expbox2-besked-textarea {
+  width: 100%;
+  min-height: 110px;
+  border: 2px solid #e8e4df;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+  color: #1a1a1a;
+}
+.expbox2-besked-textarea:focus { border-color: {{ section.settings.btn_bg }}; }
+.expbox2-char-count { font-size: 12px; color: #999; margin-top: 4px; }
+
+/* ===== MOBILE ===== */
+@media (max-width: 767px) {
+  .expbox2-section-inner {
+    flex-direction: column;
+    gap: 24px;
+    padding: 0 16px;
+  }
+  .expbox2-img-col {
+    flex: none;
+    width: 100%;
+    position: static;
+  }
+  .expbox2-cta-btn { font-size: 13px; padding: 14px 10px; }
+  .expbox2-kort-item { flex: 0 0 calc((100% - 10px) / 2); }
+  .expbox2-kort-slider-arrow--prev { left: -10px; }
+  .expbox2-kort-slider-arrow--next { right: -10px; }
+}
+</style>
+
+{%- liquid
+  assign outer_blocks     = section.blocks | where: 'type', 'outer_box'
+  assign inner_blocks     = section.blocks | where: 'type', 'inner_box'
+  assign center_blocks    = section.blocks | where: 'type', 'center_candy'
+  assign butterfly_blocks = section.blocks | where: 'type', 'butterfly'
+
+  if section.settings.main_image != blank
+    assign hero_img = section.settings.main_image | image_url: width: 900
+  elsif section.settings.main_cdn_image != blank
+    assign hero_img = section.settings.main_cdn_image
+  else
+    assign expbox_handle = section.settings.product_handle | default: 'explosion-box'
+    assign expbox_product = all_products[expbox_handle]
+    if expbox_product.featured_image != blank
+      assign hero_img = expbox_product.featured_image | image_url: width: 900
+    else
+      assign hero_img = ''
+    endif
+  endif
+-%}
+
+<!-- ===== SECTION (product-page layout) ===== -->
+<div class="expbox2-section-wrap" data-expbox2-section="{{ section.id }}">
+  <div class="expbox2-section-inner">
+
+    <!-- LEFT: product image -->
+    <div class="expbox2-img-col">
+      <div class="expbox2-main-img-wrap">
+        {%- if hero_img != blank -%}
+          <img src="{{ hero_img }}" alt="{{ section.settings.product_name | default: 'Explosion Box' }}" data-expbox2-main-img>
+        {%- else -%}
+          <div class="expbox2-main-img-wrap__placeholder">🎁</div>
+          <img src="" alt="" data-expbox2-main-img style="display:none">
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- RIGHT: options -->
+    <div class="expbox2-options-col">
+
+      <h2 class="expbox2-product-name">{{ section.settings.product_name | default: 'Explosion Box' }}</h2>
+      <div class="expbox2-product-price">{{ section.settings.product_price | default: 'Fra 399 DKK' }}</div>
+
+      <!-- Yderste boks -->
+      {%- if outer_blocks.size > 0 -%}
+      <div class="expbox2-var-group">
+        <div class="expbox2-var-label">Yderste boks</div>
+        <div class="expbox2-var-images">
+          {%- for block in outer_blocks -%}
+            {%- if block.settings.image != blank -%}
+              {%- assign vthumb = block.settings.image | image_url: width: 200 -%}
+              {%- assign vlarge = block.settings.image | image_url: width: 900 -%}
+            {%- else -%}
+              {%- assign vthumb = block.settings.cdn_image -%}
+              {%- assign vlarge = block.settings.cdn_image -%}
+            {%- endif -%}
+            <div class="expbox2-var-thumb"
+                 data-expbox2-card="outer"
+                 data-option-title="{{ block.settings.option_title | default: block.settings.title | escape }}"
+                 data-img-src="{{ vlarge }}"
+                 title="{{ block.settings.title | escape }}"
+                 {{ block.shopify_attributes }}>
+              {%- if vthumb != blank -%}
+                <img src="{{ vthumb }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- endif -%}
+
+      <!-- Inderste boks -->
+      {%- if inner_blocks.size > 0 -%}
+      <div class="expbox2-var-group">
+        <div class="expbox2-var-label">Inderste boks</div>
+        <div class="expbox2-var-images">
+          {%- for block in inner_blocks -%}
+            {%- if block.settings.image != blank -%}
+              {%- assign vthumb = block.settings.image | image_url: width: 200 -%}
+              {%- assign vlarge = block.settings.image | image_url: width: 900 -%}
+            {%- else -%}
+              {%- assign vthumb = block.settings.cdn_image -%}
+              {%- assign vlarge = block.settings.cdn_image -%}
+            {%- endif -%}
+            <div class="expbox2-var-thumb"
+                 data-expbox2-card="inner"
+                 data-option-title="{{ block.settings.option_title | default: block.settings.title | escape }}"
+                 data-img-src="{{ vlarge }}"
+                 title="{{ block.settings.title | escape }}"
+                 {{ block.shopify_attributes }}>
+              {%- if vthumb != blank -%}
+                <img src="{{ vthumb }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- endif -%}
+
+      <!-- Slik i centrum -->
+      {%- if center_blocks.size > 0 -%}
+      <div class="expbox2-var-group">
+        <div class="expbox2-var-label">Slik i centrum</div>
+        <div class="expbox2-var-images">
+          {%- for block in center_blocks -%}
+            {%- if block.settings.image != blank -%}
+              {%- assign vthumb = block.settings.image | image_url: width: 200 -%}
+              {%- assign vlarge = block.settings.image | image_url: width: 900 -%}
+            {%- else -%}
+              {%- assign vthumb = block.settings.cdn_image -%}
+              {%- assign vlarge = block.settings.cdn_image -%}
+            {%- endif -%}
+            <div class="expbox2-var-thumb"
+                 data-expbox2-card="center"
+                 data-option-title="{{ block.settings.option_title | default: block.settings.title | escape }}"
+                 data-img-src="{{ vlarge }}"
+                 title="{{ block.settings.title | escape }}"
+                 {{ block.shopify_attributes }}>
+              {%- if vthumb != blank -%}
+                <img src="{{ vthumb }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- endif -%}
+
+      <!-- Sommerfugle -->
+      {%- if butterfly_blocks.size > 0 -%}
+      <div class="expbox2-var-group">
+        <div class="expbox2-var-label">Sommerfugle</div>
+        <div class="expbox2-var-images">
+          {%- for block in butterfly_blocks -%}
+            {%- if block.settings.image != blank -%}
+              {%- assign vthumb = block.settings.image | image_url: width: 200 -%}
+            {%- else -%}
+              {%- assign vthumb = block.settings.cdn_image -%}
+            {%- endif -%}
+            <div class="expbox2-var-thumb{% if forloop.first %} is-selected{% endif %}"
+                 data-expbox2-card="butterfly"
+                 data-variant-id="{{ block.settings.variant_id }}"
+                 title="{{ block.settings.title | escape }}"
+                 {{ block.shopify_attributes }}>
+              {%- if vthumb != blank -%}
+                <img src="{{ vthumb }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- endif -%}
+
+      <!-- Buttons (disabled until all 3 layers selected) -->
+      <div class="expbox2-cta-row">
+        <button class="expbox2-cta-btn expbox2-cta-btn--primary" data-expbox2-no-card disabled>
+          Tilføj uden kort
+        </button>
+        <button class="expbox2-cta-btn expbox2-cta-btn--secondary" data-expbox2-open-kort disabled>
+          Tilføj med kort
+        </button>
+      </div>
+
+    </div><!-- /expbox2-options-col -->
+  </div><!-- /expbox2-section-inner -->
+</div><!-- /expbox2-section-wrap -->
+
+<!-- ===== POPUP (kort + besked) ===== -->
+<div class="expbox2-overlay" data-expbox2-overlay>
+  <div class="expbox2-modal">
+
+    <div class="expbox2-modal__header">
+      <span class="expbox2-modal__title">Vælg kort & skriv din hilsen</span>
+      <button class="expbox2-modal__close" data-expbox2-close>✕</button>
+    </div>
+
+    <div class="expbox2-modal__body">
+      <div class="expbox2-kort-section-label">Vælg et kort</div>
+      <div class="expbox2-kort-slider-wrap">
+        <button class="expbox2-kort-slider-arrow expbox2-kort-slider-arrow--prev is-disabled" id="expbox2-kort-prev-{{ section.id }}" aria-label="Forrige">&#8592;</button>
+        <div class="expbox2-kort-track-outer">
+          <div class="expbox2-kort-grid" id="expbox2-kort-grid-{{ section.id }}">
+            <div class="expbox2-kort-loading">Indlæser kort...</div>
+          </div>
+        </div>
+        <button class="expbox2-kort-slider-arrow expbox2-kort-slider-arrow--next is-disabled" id="expbox2-kort-next-{{ section.id }}" aria-label="Næste">&#8594;</button>
+      </div>
+
+      <div class="expbox2-besked-label">Din hilsen</div>
+      <textarea
+        class="expbox2-besked-textarea"
+        placeholder="Skriv den hilsen der skal på kortet..."
+        maxlength="500"
+        data-expbox2-textarea
+      ></textarea>
+      <div class="expbox2-char-count"><span data-expbox2-charcount>0</span> / 500 tegn</div>
+    </div>
+
+    <div class="expbox2-modal__footer">
+      <button class="expbox2-cta-btn expbox2-cta-btn--secondary" style="width:100%" data-expbox2-add-with-card>
+        Bekræft og tilføj til kurv
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  var sectionEl  = document.querySelector('[data-expbox2-section="{{ section.id }}"]');
+  var overlay    = document.querySelector('[data-expbox2-overlay]');
+  if (!sectionEl || !overlay) return;
+
+  var mainImg     = sectionEl.querySelector('[data-expbox2-main-img]');
+  var noCardBtn   = sectionEl.querySelector('[data-expbox2-no-card]');
+  var openKortBtn = sectionEl.querySelector('[data-expbox2-open-kort]');
+  var textarea    = overlay.querySelector('[data-expbox2-textarea]');
+  var charEl      = overlay.querySelector('[data-expbox2-charcount]');
+  var kortGrid    = document.getElementById('expbox2-kort-grid-{{ section.id }}');
+
+  var PRODUCT_HANDLE = '{{ section.settings.product_handle | default: "explosion-box" }}';
+  var BUTTERFLY_VID  = '{{ section.settings.butterfly_variant_id | default: "54759538360705" }}';
+  var CARD_VID       = '{{ section.settings.card_variant_id | default: "47473208525131" }}';
+  var CARDS_API      = 'https://api.candyexpress.com/api/v1/message-card-image/all?country_code=dk&language_code=da';
+
+  var kortLoaded      = false;
+  var selectedKortImg  = '';
+  var selectedKortPrice = 0;
+
+  /* slider state */
+  var kortStep     = 0;  /* current offset index (multiples of 3) */
+  var kortTotal    = 0;  /* total card count */
+  var KORT_VISIBLE = 3;  /* cards visible at once */
+  var prevBtn = document.getElementById('expbox2-kort-prev-{{ section.id }}');
+  var nextBtn = document.getElementById('expbox2-kort-next-{{ section.id }}');
+
+  function updateSlider() {
+    var itemWidth = kortGrid.firstElementChild
+      ? kortGrid.firstElementChild.offsetWidth + 10 /* gap */
+      : 0;
+    kortGrid.style.transform = 'translateX(-' + (kortStep * itemWidth * KORT_VISIBLE) + 'px)';
+    prevBtn.classList.toggle('is-disabled', kortStep === 0);
+    nextBtn.classList.toggle('is-disabled', (kortStep + 1) * KORT_VISIBLE >= kortTotal);
+  }
+  if (prevBtn) prevBtn.addEventListener('click', function () {
+    if (kortStep > 0) { kortStep--; updateSlider(); }
+  });
+  if (nextBtn) nextBtn.addEventListener('click', function () {
+    if ((kortStep + 1) * KORT_VISIBLE < kortTotal) { kortStep++; updateSlider(); }
+  });
+
+  /* ── selection state ── */
+  var selections = { outer: false, inner: false, center: false };
+
+  function updateButtons() {
+    var allSelected = selections.outer && selections.inner && selections.center;
+    noCardBtn.disabled   = !allSelected;
+    openKortBtn.disabled = !allSelected;
+  }
+  updateButtons();
+
+  /* ── variant thumb click ── */
+  sectionEl.querySelectorAll('[data-expbox2-card]').forEach(function (thumb) {
+    thumb.addEventListener('click', function () {
+      var group = thumb.dataset.expbox2Card;
+      sectionEl.querySelectorAll('[data-expbox2-card="' + group + '"]').forEach(function (t) {
+        t.classList.remove('is-selected');
+      });
+      thumb.classList.add('is-selected');
+
+      if (group === 'outer' || group === 'inner' || group === 'center') {
+        selections[group] = true;
+        updateButtons();
+      }
+
+      /* update main image */
+      var imgSrc = thumb.dataset.imgSrc;
+      if (imgSrc && mainImg) {
+        mainImg.style.opacity = '0';
+        mainImg.style.display = '';
+        mainImg.src = imgSrc;
+        mainImg.onload = function () { mainImg.style.opacity = '1'; };
+      }
+    });
+  });
+
+  /* ── popup open/close ── */
+  openKortBtn.addEventListener('click', function () {
+    overlay.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    loadKort();
+  });
+  overlay.querySelector('[data-expbox2-close]').addEventListener('click', closePopup);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closePopup(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePopup(); });
+
+  function closePopup() {
+    overlay.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
+  /* ── load kort from API ── */
+  function loadKort() {
+    if (kortLoaded) return;
+    kortLoaded = true;
+
+    fetch(CARDS_API)
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        var items = (res.data || []).filter(function (i) { return i.is_active; });
+        kortGrid.innerHTML = '';
+
+        if (!items.length) {
+          kortGrid.innerHTML = '<div class="expbox2-kort-loading">Ingen kort tilgængelige</div>';
+          return;
+        }
+
+        kortTotal = items.length;
+        kortStep  = 0;
+        items.forEach(function (item, idx) {
+          var imgUrl = item.image.startsWith('https:') ? item.image : 'https:' + item.image;
+          var div = document.createElement('div');
+          div.className = 'expbox2-kort-item' + (idx === 0 ? ' is-selected' : '');
+          div.setAttribute('data-img-src', imgUrl);
+          div.setAttribute('data-price', item.price || 0);
+          if (idx === 0) { selectedKortImg = imgUrl; selectedKortPrice = item.price || 0; }
+          div.innerHTML = '<img src="' + imgUrl + '" alt="Kort" loading="lazy">';
+          div.addEventListener('click', function () {
+            kortGrid.querySelectorAll('.expbox2-kort-item').forEach(function (k) { k.classList.remove('is-selected'); });
+            div.classList.add('is-selected');
+            selectedKortImg   = imgUrl;
+            selectedKortPrice = item.price || 0;
+          });
+          kortGrid.appendChild(div);
+        });
+        /* init slider after DOM paint */
+        setTimeout(updateSlider, 50);
+      })
+      .catch(function () {
+        kortLoaded = false;
+        kortGrid.innerHTML = '<div class="expbox2-kort-loading">Kunne ikke indlæse kort</div>';
+      });
+  }
+
+  /* ── char count ── */
+  if (textarea && charEl) {
+    textarea.addEventListener('input', function () { charEl.textContent = textarea.value.length; });
+  }
+
+  /* ── helpers ── */
+  function getSelected(group) {
+    return sectionEl.querySelector('[data-expbox2-card="' + group + '"].is-selected');
+  }
+  function generateId() {
+    function seg(n) { return Math.floor(Math.random() * Math.pow(16, n)).toString(16).padStart(n, '0'); }
+    return seg(4) + '-' + seg(4) + '-' + seg(4);
+  }
+  function openCartDrawer() {
+    /* The picoapp cart drawer component attaches click handlers to these
+       trigger elements. Clicking one calls the component's open() function,
+       which fetches fresh cart data from /cart.js and re-renders #sl-cartjs-items
+       before showing the drawer — the only reliable way to get updated content. */
+    var trigger = document.querySelector('[data-cart-count]') ||
+                  document.querySelector('[href="/cart"]')    ||
+                  document.querySelector('[data-floating-cart]') ||
+                  document.querySelector('[data-add-cart]');
+
+    if (trigger) {
+      trigger.click();
+      /* Also lock the scroll overlay used by this theme */
+      if (typeof $ !== 'undefined') {
+        $('html').addClass('drawer_locked2');
+        if ($('.drawer_overlay').length === 0) {
+          $('body').append('<div class="drawer_overlay"></div>');
+        }
+      }
+    } else {
+      /* Fallback when no trigger found */
+      if (typeof $ !== 'undefined') {
+        $('html').addClass('drawer_locked2');
+        $('#drawer-cart').addClass('opened');
+      }
+    }
+  }
+  function setLoading(btn, on) {
+    btn.classList.toggle('is-loading', on);
+    if (on) { btn._orig = btn.textContent; btn.textContent = '...'; }
+    else { btn.textContent = btn._orig || btn.textContent; }
+  }
+  function findVariant(o, i, c) {
+    return fetch('/products/' + PRODUCT_HANDLE + '.js')
+      .then(function (r) { return r.json(); })
+      .then(function (p) {
+        for (var x = 0; x < p.variants.length; x++) {
+          var v = p.variants[x];
+          if (v.option1 === o && v.option2 === i && v.option3 === c) return v;
+        }
+        return null;
+      });
+  }
+  function buildLayers(oS, iS, cS) {
+    return {
+      Layer1: [{ name: oS.dataset.optionTitle, image_url: oS.dataset.imgSrc || '' }],
+      Layer2: [{ name: iS.dataset.optionTitle, image_url: iS.dataset.imgSrc || '' }],
+      Layer3: [{ name: cS.dataset.optionTitle, image_url: cS.dataset.imgSrc || '' }]
+    };
+  }
+
+  /* ── TILFØJ UDEN KORT ── */
+  noCardBtn.addEventListener('click', function () {
+    var oS = getSelected('outer'), iS = getSelected('inner'), cS = getSelected('center');
+    var bS = getSelected('butterfly');
+    if (!oS || !iS || !cS) return;
+
+    setLoading(noCardBtn, true);
+    findVariant(oS.dataset.optionTitle, iS.dataset.optionTitle, cS.dataset.optionTitle)
+      .then(function (variant) {
+        if (!variant) { alert('Kombinationen findes desværre ikke.'); setLoading(noCardBtn, false); return; }
+        var id = generateId();
+        var items = [{
+          id: variant.id, quantity: 1,
+          properties: {
+            'bag_type':      'explosion_box',
+            'Name':          'Explosion box',
+            'ID':            id,
+            'Amount':        '1',
+            'is_gift':       'false',
+            'Layers':        JSON.stringify(buildLayers(oS, iS, cS)),
+            'image_url':     oS.dataset.imgSrc || '',
+            'variant_title': oS.dataset.optionTitle + ' / ' + iS.dataset.optionTitle + ' / ' + cS.dataset.optionTitle,
+            'variant_id':    String(variant.id)
+          }
+        }];
+        var bVid = bS ? bS.dataset.variantId : '';
+        if (bVid) items.push({ id: parseInt(bVid, 10), quantity: 1,
+          properties: { 'bag_type': 'butterflies', 'ID': id }
+        });
+        return fetch(window.Shopify.routes.root + 'cart/add.js', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: items })
+        }).then(function (r) { return r.json(); });
+      })
+      .then(function (d) {
+        if (!d) return;
+        noCardBtn.textContent = 'Tilføjet ✓';
+        setTimeout(function () { setLoading(noCardBtn, false); openCartDrawer(); }, 900);
+      })
+      .catch(function () { setLoading(noCardBtn, false); });
+  });
+
+  /* ── TILFØJ MED KORT ── */
+  var withCardBtn = overlay.querySelector('[data-expbox2-add-with-card]');
+  withCardBtn.addEventListener('click', function () {
+    var oS = getSelected('outer'), iS = getSelected('inner'), cS = getSelected('center');
+    var bS = getSelected('butterfly');
+    var msg = textarea ? textarea.value : '';
+
+    if (!oS || !iS || !cS) { closePopup(); alert('Vælg venligst slik til alle 3 lag på siden.'); return; }
+
+    setLoading(withCardBtn, true);
+    findVariant(oS.dataset.optionTitle, iS.dataset.optionTitle, cS.dataset.optionTitle)
+      .then(function (variant) {
+        if (!variant) { alert('Kombinationen findes desværre ikke.'); setLoading(withCardBtn, false); return; }
+        var id  = generateId();
+        var variantTitle = oS.dataset.optionTitle + ' / ' + iS.dataset.optionTitle + ' / ' + cS.dataset.optionTitle;
+        var items = [{
+          id: variant.id, quantity: 1,
+          properties: {
+            'bag_type':       'explosion_box',
+            'Name':           'Explosion box',
+            'ID':             id,
+            'Amount':         '1',
+            'is_gift':        'false',
+            'Note':           msg,
+            'Gift_LineItems': selectedKortImg ? JSON.stringify([{ url: selectedKortImg }]) : '',
+            'Layers':         JSON.stringify(buildLayers(oS, iS, cS)),
+            'image_url':      oS.dataset.imgSrc || '',
+            'variant_title':  variantTitle,
+            'variant_id':     String(variant.id),
+            'gift_card_url':  selectedKortImg,
+            'gift_card_price':String(selectedKortPrice || 30)
+          }
+        }];
+        var bVid = bS ? bS.dataset.variantId : '';
+        if (bVid) items.push({ id: parseInt(bVid, 10), quantity: 1,
+          properties: { 'bag_type': 'butterflies', 'ID': id }
+        });
+        if (CARD_VID) items.push({
+          id: parseInt(CARD_VID, 10), quantity: 1,
+          properties: {
+            'bag_type':      'message_card',
+            'Name':          'Explosion box',
+            'ID':            id,
+            'gift_card_url': selectedKortImg,
+            'gift_card_price': String(selectedKortPrice || 30),
+            'Note':          msg,
+            'variant_title': variantTitle,
+            'image_url':     oS.dataset.imgSrc || '',
+            'variant_id':    String(variant.id)
+          }
+        });
+        return fetch(window.Shopify.routes.root + 'cart/add.js', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: items })
+        }).then(function (r) { return r.json(); });
+      })
+      .then(function (d) {
+        if (!d) return;
+        withCardBtn.textContent = 'Tilføjet ✓';
+        setTimeout(function () { setLoading(withCardBtn, false); closePopup(); openCartDrawer(); }, 900);
+      })
+      .catch(function () { setLoading(withCardBtn, false); });
+  });
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Explosion Box Popup v2",
+  "tag": "section",
+  "class": "expbox2-section",
+  "settings": [
+    { "type": "text",         "id": "product_name",   "label": "Product name",    "default": "Explosion Box" },
+    { "type": "text",         "id": "product_price",  "label": "Price display",   "default": "Fra 399 DKK" },
+    { "type": "image_picker", "id": "main_image",     "label": "Main product image" },
+    { "type": "text",         "id": "main_cdn_image", "label": "Main image URL (fallback)", "info": "Used when no image is uploaded above." },
+    { "type": "color",        "id": "section_bg",     "label": "Section background", "default": "#ffffff" },
+    { "type": "color",        "id": "heading_color",  "label": "Heading color",   "default": "#1a1a1a" },
+    { "type": "color",        "id": "btn_bg",         "label": "Accent color",    "default": "#f5a623" },
+    { "type": "color",        "id": "btn_text",       "label": "Button text color","default": "#ffffff" },
+    { "type": "range", "id": "section_padding_top",    "label": "Padding top",    "min": 0, "max": 120, "step": 4, "unit": "px", "default": 60 },
+    { "type": "range", "id": "section_padding_bottom", "label": "Padding bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 60 },
+    { "type": "header", "content": "Product settings" },
+    { "type": "text", "id": "product_handle",       "label": "Explosion box product handle", "default": "explosion-box" },
+    { "type": "text", "id": "butterfly_variant_id", "label": "Butterfly variant ID",         "default": "54759538360705" },
+    { "type": "text", "id": "card_variant_id",       "label": "Message card variant ID",      "default": "47473208525131" }
+  ],
+  "blocks": [
+    {
+      "type": "outer_box",
+      "name": "Yderste boks – option",
+      "settings": [
+        { "type": "text",         "id": "title",        "label": "Title",               "default": "Kex Mini" },
+        { "type": "text",         "id": "option_title", "label": "Product option value", "default": "Kex Mini", "info": "Must match exactly the option1 value in your product variants." },
+        { "type": "image_picker", "id": "image",        "label": "Image (upload)" },
+        { "type": "text",         "id": "cdn_image",    "label": "Image URL (fallback)" },
+        { "type": "textarea",     "id": "features",     "label": "Features" },
+        { "type": "text",         "id": "price_mod",    "label": "Price label", "default": "+ 0 DKK" }
+      ]
+    },
+    {
+      "type": "inner_box",
+      "name": "Inderste boks – option",
+      "settings": [
+        { "type": "text",         "id": "title",        "label": "Title",               "default": "Kex Mini" },
+        { "type": "text",         "id": "option_title", "label": "Product option value", "default": "Kex Mini", "info": "Must match exactly the option2 value in your product variants." },
+        { "type": "image_picker", "id": "image",        "label": "Image (upload)" },
+        { "type": "text",         "id": "cdn_image",    "label": "Image URL (fallback)" },
+        { "type": "textarea",     "id": "features",     "label": "Features" },
+        { "type": "text",         "id": "price_mod",    "label": "Price label", "default": "+ 0 DKK" }
+      ]
+    },
+    {
+      "type": "center_candy",
+      "name": "Slik i centrum – option",
+      "settings": [
+        { "type": "text",         "id": "title",        "label": "Title",               "default": "Favorit Mix" },
+        { "type": "text",         "id": "option_title", "label": "Product option value", "default": "Favorit Mix", "info": "Must match exactly the option3 value in your product variants." },
+        { "type": "image_picker", "id": "image",        "label": "Image (upload)" },
+        { "type": "text",         "id": "cdn_image",    "label": "Image URL (fallback)" },
+        { "type": "textarea",     "id": "features",     "label": "Features" },
+        { "type": "text",         "id": "price_mod",    "label": "Price label", "default": "+ 0 DKK" }
+      ]
+    },
+    {
+      "type": "butterfly",
+      "name": "Sommerfugle – option",
+      "limit": 2,
+      "settings": [
+        { "type": "text",         "id": "title",      "label": "Title",       "default": "Ingen sommerfugle" },
+        { "type": "image_picker", "id": "image",      "label": "Image (upload)" },
+        { "type": "text",         "id": "cdn_image",  "label": "Image URL (fallback)" },
+        { "type": "text",         "id": "price_mod",  "label": "Price label", "default": "+ 0 DKK" },
+        { "type": "text",         "id": "variant_id", "label": "Variant ID",  "info": "Leave blank for 'Ingen sommerfugle'." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Explosion Box Popup v2",
+      "settings": {
+        "product_name": "Explosion Box",
+        "product_price": "Fra 399 DKK",
+        "product_handle": "explosion-box",
+        "butterfly_variant_id": "54759538360705",
+        "card_variant_id": "47473208525131"
+      },
+      "blocks": [
+        { "type": "outer_box", "settings": { "title": "Kex Mini",      "option_title": "Kex Mini",      "cdn_image": "https://cdn.shopify.com/s/files/1/0686/3811/4030/files/2_27b425ee-4b68-403a-b082-897e55db351e.png", "features": "6 x Kex Mini\nSprød vaffel med chokolade\nKnasende og cremet kombi\nVelkendt chokoladehit", "price_mod": "+ 0 DKK" } },
+        { "type": "outer_box", "settings": { "title": "Plopp",          "option_title": "Plopp",          "cdn_image": "https://cdn.shopify.com/s/files/1/0686/3811/4030/files/Design_uden_navn_44.png",                  "features": "12 x Plopp\nChokolade med karamel\nBlød og sød midte\nPopulær klassiker", "price_mod": "+10 DKK" } },
+        { "type": "outer_box", "settings": { "title": "Marabou Mini",   "option_title": "Marabou Mini",   "cdn_image": "https://cdn.shopify.com/s/files/1/0686/3811/4030/files/3_fe07d7f7-35be-4446-a4c4-ee0ce98666b9.png", "features": "12 x Marabou Mini\nCremet mælkechokolade\nBlød og rund smag\nPopulær og ikonisk favorit", "price_mod": "+10 DKK" } },
+        { "type": "outer_box", "settings": { "title": "Skippers Pipes", "option_title": "Skippers Pipes", "cdn_image": "https://cdn.shopify.com/s/files/1/0686/3811/4030/files/1_36a2127f-8a78-4173-a24c-60775a2c9b88.png", "features": "12 x Skippers Pipes\nTraditionel lakridsoplevelse\nNostalgisk barndomsfavorit\nDen originale pibe-variant", "price_mod": "+35 DKK" } },
+        { "type": "inner_box", "settings": { "title": "Kex Mini",      "option_title": "Kex Mini",      "cdn_image": "https://cdn.shopify.com/s/files/1/0686/3811/4030/files/7.png", "features": "6 x Kex Mini\nSprød vaffel med chokolade\nKnasende og cremet kombi\nVelkendt chokoladehit", "price_mod": "+ 0 DKK" } },
+        { "type": "inner_box", "settings": { "title": "Plopp",          "option_title": "Plopp",          "cdn_image": "https://cdn.shopify.com/s/files/1/0686/3811/4030/files/6.png", "features": "12 x Plopp\nChokolade med karamel\nBlød og sød midte\nPopulær klassiker", "price_mod": "+10 DKK" } },
+        { "type": "inner_box", "settings": { "title": "Marabou Mini",   "option_title": "Marabou Mini",   "cdn_image": "https://cdn.shopify.com/s/files/1/0686/3811/4030/files/8.png", "features": "12 x Marabou Mini\nCremet mælkechokolade\nBlød og rund smag\nPopulær og ikonisk favorit", "price_mod": "+10 DKK" } },
+        { "type": "inner_box", "settings": { "title": "Skippers Pipes", "option_title": "Skippers Pipes", "cdn_image": "https://cdn.shopify.com/s/files/1/0686/3811/4030/files/5.png", "features": "12 x Skippers Pipes\nTraditionel lakridsoplevelse\nNostalgisk barndomsfavorit\nDen originale pibe-variant", "price_mod": "+35 DKK" } },
+        { "type": "center_candy", "settings": { "title": "Favorit Mix",    "option_title": "Favorit Mix",    "cdn_image": "https://cdn.shopify.com/s/files/1/0686/3811/4030/files/23.png", "features": "Farverigt mix af slik\nNoget for enhver smag\nFrisk og lækkert\n450 g. blandet slik", "price_mod": "+ 0 DKK" } },
+        { "type": "center_candy", "settings": { "title": "Lakrids Mix",    "option_title": "Lakrids Mix",    "cdn_image": "https://cdn.shopify.com/s/files/1/0686/3811/4030/files/22.png", "features": "Klassisk lakridsblanding\nSød, salt og blød smag\nKendte og nye varianter\n450 g. blandet lakrids", "price_mod": "+ 0 DKK" } },
+        { "type": "center_candy", "settings": { "title": "Kærligheds Mix", "option_title": "Kærligheds Mix", "cdn_image": "https://cdn.shopify.com/s/files/1/0686/3811/4030/files/24.png", "features": "Sød og kærlig blanding\nSlik i røde nuancer\nSødt og blødt indhold\n450 g. blandet slik", "price_mod": "+ 0 DKK" } },
+        { "type": "center_candy", "settings": { "title": "Chokolade Mix",  "option_title": "Chokolade Mix",  "cdn_image": "https://cdn.shopify.com/s/files/1/0686/3811/4030/files/21.png", "features": "Chokolade i flere varianter\nMarabou, Daim, Dumle m.m.\nFyldt med lækre smage\n450 g. blandet chokolade", "price_mod": "+ 25 DKK" } },
+        { "type": "butterfly", "settings": { "title": "Ingen sommerfugle", "cdn_image": "https://cdn.shopify.com/s/files/1/0686/3811/4030/files/Group_1516_2.png", "price_mod": "+ 0 DKK", "variant_id": "" } },
+        { "type": "butterfly", "settings": { "title": "3 Sommerfugle",     "cdn_image": "https://cdn.shopify.com/s/files/1/0686/3811/4030/files/Group_1517_2.png", "price_mod": "+20 DKK", "variant_id": "54759538360705" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

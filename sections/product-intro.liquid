@@ -1,0 +1,271 @@
+<style>
+  .pp_product_type{
+    opacity: 0;
+  }
+</style>
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign data = section.settings
+  assign popups = section.blocks | where: 'type', 'popup'
+-%}
+
+<article class="py-10 flex container" id="ProductSection-{{ section.id }}"
+  data-component="product"
+  class="product-section"
+  data-section-id="{{ section.id }}"
+  data-section-type="product"
+  data-product-handle="{{ product.handle }}"
+  data-product-title="{{ product.title | escape }}"
+  data-product-url="{{ product.url | within: collection }}"
+  data-aspect-ratio="{{ 100 | divided_by: product.featured_media.aspect_ratio }}"
+  data-img-url="" 
+>
+  <div class="hidden md:flex md:pr-14 justify-center w-1/3 md:py-10">
+    <div class="aspect-ratio aspect-ratio--1/1">
+      {%- render 'product-images',
+        section_id: section.id,
+        product: product,
+        product_zoom_size: product_zoom_size,
+        product_image_size: product_image_size,
+        isModal: false,
+        thumbnail_arrows: section.settings.thumbnail_arrows,
+        mobile_layout: section.settings.mobile_layout,
+        thumbnail_position: section.settings.thumbnail_position,
+        video_looping: section.settings.enable_video_looping,
+        video_style: section.settings.product_video_style
+      -%}
+    </div>
+  </div>
+
+  <section class="w-full md:w-1/2 flex flex-wrap justify-between items-center">
+    <article class="w-1/2 md:w-full py-6 md:py-0 mb-6">
+      <h4 class="marginTopTextProduct type-style-h-subhead pp_product_type">
+        {{ product.type }}
+      </h4>
+
+      <h1 class="marginHeaderTextProduct type-style-h2-bold">
+        {{ product.title }}
+      </h1>
+
+      <div class="flex flex-wrap items-center {%- unless product.variants.size == 1 -%}{{ " hidden" }}{%- endunless -%}">
+        <span class="marginHeaderTextPrice type-style-h2-bold">
+          {{ product.price | money }}.
+        </span>
+
+        <span class="text-grey type-style-p-small-regular">
+          {{ 'products.mix.price_disclaimer' | t }}
+        </span>
+
+        <del class="marginHeaderTextDel w-full type-style-h3-bold">
+          {%- if product.price < product.compare_at_price -%}
+            {{ product.compare_at_price | money }}
+          {%- endif -%}
+        </del>
+      </div>
+    </article>
+
+    {%- if product.featured_image -%}
+      <article class="w-1/2 md:hidden">
+        <div class="aspect-ratio aspect-ratio--1/1">
+          {%- render 'image-lazy', image: product.featured_image, aspect: 1 -%}
+        </div>
+      </article>
+    {%- endif -%}
+
+    <div class="w-full md:w-3/4 py-6 md:py-0 mb-6" data-component="product">
+      {%- render 'product-form',
+        section_id: {{section.id}},
+        product: product,
+        current_variant: current_variant
+      -%}
+    </div>
+
+    <div class="w-full type-style-p-regular">
+      {{ product.description }}
+    </div>
+
+    <p class="text-pink w-full text-[17px] md:text-[20px] mb-6 font-semibold">
+      {{ data.contents }}
+    </p>
+
+    {%- if popups.size > 0 -%}
+      <ul class="flex flex-wrap">
+        {%- for link in popups -%}
+          {%- assign popup_page = pages[link.settings.page] -%}
+
+          <li 
+            class="text-purple text-[16px] underline mr-6 cursor-pointer"
+            data-trigger-popup="{{ 'popup--' | append: popup_page.handle }}">
+            {{ link.settings.title }}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    
+  </section>
+</article>
+
+{%- liquid
+  for popup in popups
+    assign popup_page = pages[popup.settings.page]
+    assign popup_id = 'popup--' | append: popup_page.handle
+    assign popup_title = popup_page.title
+    assign popup_content = popup_page.content
+    render 'popup-with-page-content', title: popup_title, content: popup_content, id: popup_id
+  endfor
+-%}
+
+{% unless product == empty %}
+  <script type="application/json" id="ProductJson-{{ section.id }}">
+    {{ product | json }}
+  </script>
+  <script type="application/json" id="ModelJson-{{ section.id }}">
+    {{ product.media | where: 'media_type', 'model' | json }}
+  </script>
+{% endunless %}
+
+<script>
+  // Extract the product handle from the URL path
+  function getProductHandleFromPath() {
+    const path = window.location.pathname;
+    const match = path.match(/^\/products\/([^\/]+)/);
+    return match ? match[1] : null;
+  }
+
+  // Check if the URL parameter "addToCart" has the value "true"
+  function isAddToCartEnabled() {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get('addToCart') === 'true';
+  }
+
+  // Fetch the product's variant ID
+  async function getProductVariantId(handle) {
+    try {
+      const response = await fetch(`/products/${handle}.js`);
+      if (!response.ok) throw new Error(`Product not found for handle: ${handle}`);
+      const product = await response.json();
+      return product.variants[0]?.id;
+    } catch (error) {
+      console.error("Error fetching product:", error);
+      return null;
+    }
+  }
+
+ async function addOrUpdateProductInCart(productVariantId) {
+    try {
+        // Extract product handle from the URL path
+        const productHandle = window.location.pathname.split('/').pop(); // Assuming the product handle is in the URL
+
+        // Fetch product details using the handle
+        const response = await fetch(`/products/${productHandle}.js`);
+        if (!response.ok) {
+            console.error("Failed to fetch product details for handle:", productHandle);
+            return;
+        }
+
+        const productData = await response.json();
+
+        // Find the matching variant
+        const variant = productData.variants.find(v => v.id === productVariantId);
+        if (!variant) {
+            console.error("Variant not found in product data:", productVariantId);
+            return;
+        }
+
+        const productTitle = productData.title; // Product title
+        const productImage =  `https:${productData.images[0]}`; // First product image
+
+        const formData = {
+            items: [
+                {
+                    id: productVariantId,
+                    quantity: 1,
+                    properties: {
+                        bag_type: "other_product",
+                        Name: productTitle, 
+                        ID : " ", 
+                        image_url: productImage, 
+                    }
+                }
+            ]
+        };
+
+        const addResponse = await fetch("/cart/add.js", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-Requested-With": "XMLHttpRequest",
+            },
+            body: JSON.stringify(formData),
+        });
+
+        if (addResponse.status === 200) {
+            // Product added or updated successfully
+            document.querySelector('[href="/cart"]').click(); // Redirect to cart
+        } else {
+            const addData = await addResponse.json();
+            console.warn("Failed to add or update product in cart:", addData.description || addData.message);
+        }
+    } catch (error) {
+        console.error("Error updating cart:", error);
+    }
+}
+
+  // Main execution
+  (async () => {
+    if (!isAddToCartEnabled()) {
+      console.log("addToCart parameter is not true. Skipping execution.");
+      return;
+    }
+
+    const productHandle = getProductHandleFromPath();
+    if (!productHandle) {
+      console.warn("No product handle found in the URL path.");
+      return;
+    }
+
+    const productVariantId = await getProductVariantId(productHandle);
+    if (productVariantId) {
+      await addOrUpdateProductInCart(productVariantId);
+    }
+  })();
+</script>
+
+{% schema %}
+  {
+    "name": "Product Intro",
+    "tag": "section",
+    "settings": [
+      {
+        "type": "text",
+        "id": "contents",
+        "label": "Contents / Weight label",
+        "default": "{{ product.metafields.mix.contents_label.value }}",
+        "info": "Use dynamic data (metafield)"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "popup",
+        "name": "Popup",
+        "settings": [
+          {
+            "type": "text",
+            "label": "Title",
+            "id": "title"
+          },
+          {
+            "type": "page",
+            "id": "page",
+            "label": "Page"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Product Intro"
+      }
+    ]
+  }
+{% endschema %}

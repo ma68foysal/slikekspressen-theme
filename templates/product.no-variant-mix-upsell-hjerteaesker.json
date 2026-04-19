@@ -1,0 +1,161 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "product-intro",
+      "disabled": true,
+      "settings": {
+        "contents": "{{ product.metafields.mix.contents_label.value }}"
+      }
+    },
+    "p_temp_with_mixing_R3dtfy": {
+      "type": "pTemp_with_mixing",
+      "settings": {
+        "addtopimage": false,
+        "showUSP": true,
+        "showCard": true,
+        "cardTitle": "Vil du tilføje et kort?",
+        "showSelfMixing": false,
+        "mixingblockTitle": "Vælg slik",
+        "showUpsell": true,
+        "addLabel": false,
+        "bgcolor": "",
+        "order_before": "Bestil indenfor",
+        "weekendtext": "",
+        "holidaytext": "",
+        "product_addon": [
+          "message-on-card"
+        ],
+        "addon_bg": "#f0f8ff",
+        "checkbox_active_color": "#000000",
+        "checkbox_size": 20,
+        "image_size": 64,
+        "image_size_mb": 56,
+        "image_type": "5",
+        "title_size": 14,
+        "title_size_mb": 12,
+        "font_weight": "bold",
+        "price_size": 12,
+        "price_size_mb": 10,
+        "free_gift_info": "🐀𐁉𘁃laim free gift",
+        "title_color": "#000000",
+        "price_color": "#000000",
+        "price_opacity": 0.7
+      }
+    },
+    "product_slider_NK46Y4": {
+      "type": "product-slider",
+      "settings": {
+        "title": "Flere søde hjerteæsker ❤️",
+        "text1": "Her finder du vores udvalg af hjerteæsker med forskellige blandinger – fra chokolade og lakrids til kærlige mix, der er klar til at glæde. En oplagt gave til både små og store anledninger, når du vil give noget, der både ser godt ud og smager skønt.",
+        "text2": "💌 Tilføj et personligt kort og gør gaven endnu mere hjertevarm.",
+        "products": "hjerteaesker-med-slikmix"
+      }
+    },
+    "2022_subcontent_yw3kqR": {
+      "type": "2022-subcontent",
+      "disabled": true,
+      "settings": {
+        "headline": "Skal din far forkæles?",
+        "content": "<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s</p>"
+      }
+    },
+    "2022_text_left_right_Ww6WrE": {
+      "type": "2022-textLeftRight",
+      "blocks": {
+        "collection_qtBM7Q": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "Du kan også blande dit eget mix",
+            "headline": "Bland mellem +350 varianter",
+            "content": "<p>Fra vores bland-selv side kan du blande en pose eller bøtte til hvert familiemedlem:</p><ul><li> - Bland hver person yndlingsmix</li><li>- Giv posen et navn</li><li>- Mix en pose mere til den næste</li></ul><p></p><p></p>",
+            "button_text": "Prøv at mikse slikposer",
+            "button_destination": "shopify://collections/bland-selv-slik2",
+            "button_text2": "",
+            "button_destination2": "",
+            "imageOnLeft": false,
+            "paddingtop": 40,
+            "paddingbottom": 20,
+            "columngap": 0
+          }
+        }
+      },
+      "block_order": [
+        "collection_qtBM7Q"
+      ],
+      "disabled": true,
+      "settings": {
+        "add_image_divider": false,
+        "page_header": "",
+        "page_header_as_h1": "",
+        "bgcolor": "#f0f0f0",
+        "margintop": 55,
+        "marginbottom": 55
+      }
+    },
+    "product_slider_9RdQEC": {
+      "type": "product-slider",
+      "disabled": true,
+      "settings": {
+        "title": "Favorit Mix i alle størrelser – vælg din perfekte slikbøtte!",
+        "text1": "Fyldt med vores bedst sælgende favoritter.",
+        "text2": "Uanset størrelse – samme lækre smag i hver bøtte!",
+        "products": "slik-botte-til-gaveflow"
+      }
+    },
+    "2023_homepage_usp_iaKfqy": {
+      "type": "2023-homepage-usp",
+      "settings": {}
+    },
+    "product_slider_nreCDn": {
+      "type": "product-slider",
+      "disabled": true,
+      "settings": {
+        "title": "Sjove gaver til en mand",
+        "text1": "Disse gaver falder ofte i god jord hos mænd",
+        "text2": "Upload dit eget billede og så printer vi det som et kort",
+        "products": "gode-gaver-til-maend"
+      }
+    },
+    "product_slider_F7YfXD": {
+      "type": "product-slider",
+      "disabled": true,
+      "settings": {
+        "title": "Sjove gaver til kvinder",
+        "text1": "Sjove gave ideer til kvinder",
+        "text2": "Upload dit eget billede og så printer vi det som et kort",
+        "products": "gode-gaver-til-kvinder"
+      }
+    },
+    "product_slider_GE9q3D": {
+      "type": "product-slider",
+      "disabled": true,
+      "settings": {
+        "title": "Find flere romantiske gaver til Valentinsdag her! ❤️",
+        "text1": "",
+        "text2": "",
+        "products": "valentinsgaver"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "p_temp_with_mixing_R3dtfy",
+    "product_slider_NK46Y4",
+    "2022_subcontent_yw3kqR",
+    "2022_text_left_right_Ww6WrE",
+    "product_slider_9RdQEC",
+    "2023_homepage_usp_iaKfqy",
+    "product_slider_nreCDn",
+    "product_slider_F7YfXD",
+    "product_slider_GE9q3D"
+  ]
+}

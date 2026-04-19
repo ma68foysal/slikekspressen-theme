@@ -1,0 +1,455 @@
+<style>
+  {% if section.settings.add_image_divider %}
+    #shopify-section-{{section.id}}:before{
+      content: '';
+      background-image: url(https://cdn.shopify.com/s/files/1/0555/3461/6756/files/image_937a0937-b89f-4aca-a014-820e3e03bee3.png?v=1746176625);
+      width: 100%;
+      display: block;
+      background-position: center;
+      background-repeat: repeat;
+      height: 66px;
+      background-size: contain;
+    }
+    {% endif %}
+  #shopify-section-{{ section.id }} .rowReverseMobile {
+    justify-items: center !important;
+ }
+  #shopify-section-{{ section.id }} .textLeftRight-smallPageHeadline {
+    margin-top: 0 !important;
+}
+ 
+.textLeftRight-pageRight{
+  height: 100%;
+}
+.textLeftRight_col-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+} 
+.textLeftRight-pageRight img{
+  height: 100%;
+  object-fit: cover;
+}
+/* Safari specific */
+.safari .textLeftRight-pageRight img{
+  height: auto;
+}
+.textLeftRight-pageRight video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: inherit;
+}
+.textLeftRight-pageRight .textLeftRight-video-embed {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  height: 0;
+}
+.textLeftRight-pageRight .textLeftRight-video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+@media only screen and (max-width: 767px) {
+  .textLeftRight_col-image {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+  .textLeftRight-pageRight,
+  .textLeftRight-pageRight img,
+  .textLeftRight-pageRight video,
+  .textLeftRight-pageRight .textLeftRight-video-embed {
+    width: 100% !important;
+  }
+}
+#shopify-section-{{ section.id }} 
+   @media only screen and (max-width: 767px) {
+    #shopify-section-{{ section.id }} .rowReverseMobile {
+      row-gap: 20px !important;
+      padding-top: 0 !important;
+      display: flex !important;
+      flex-direction: column-reverse;
+      flex-wrap: nowrap;
+ }
+     #shopify-section-{{section.id}}:before{
+      background-repeat: no-repeat !important;
+      height: 30px !important;
+      background-size: cover !important;
+    }
+   }
+  .textLeftRight .col-6 {
+      display: flex;
+      align-items: center;
+  }
+  .textLeftRigh_button2{
+    margin-top: 6px;
+  }
+  .textLeftRigh_buttons{
+    display: flex;
+    flex-direction: column;
+  }
+  /* Image on left control via checkbox */
+  #shopify-section-{{ section.id }} .row.image-left {
+    display: flex !important;
+    flex-direction: row-reverse;    
+    flex-wrap: nowrap !important;
+  }
+  @media only screen and (max-width: 767px) {
+    #shopify-section-{{ section.id }} .row.image-left {
+      display: flex !important;
+      flex-direction: column-reverse;
+    }
+  }
+</style>
+<div class="section-container textLeftRight" style="background-color: {{section.settings.bgcolor}}; margin-top: {{section.settings.margintop}}px !important; margin-bottom: {{section.settings.marginbottom}}px !important;">
+	<div class="page-container">
+      {% if section.settings.page_header != blank %}
+      <div class="row">
+    	<div class="col-12 ">
+    		<h2 class="normalPage type-style-h1-bold">{{ section.settings.page_header }}</h2>
+		</div>
+      </div>
+      {% endif %}
+      {% if section.settings.page_header_as_h1 != blank %}
+      <div class="row">
+    	<div class="col-12 ">
+    		<h1 class="normalPage type-style-h1-bold">{{ section.settings.page_header_as_h1 }}</h1>
+		</div>
+      </div>
+      {% endif %}
+      {%- for block in section.blocks -%}
+        <div class="row rowReverseMobile {% if block.settings.imageOnLeft %}image-left{% endif %}" style="padding-top: {{block.settings.paddingtop}}px; padding-bottom: {{block.settings.paddingbottom}}px !important; grid-gap: {{block.settings.columngap}}px !important;">
+			<div class="col-6">
+				<div class="textLeftRight_col-text">
+          <div class="textLeftRight-Headline type-style-h2-bold">{{ block.settings.headline }}</div>
+					<div class="textLeftRight-smallPageHeadline type-style-h-subhead">{{ block.settings.small-headline }}</div>
+					<div class="textLeftRight-pageText type-style-p-regular">
+    					{{ block.settings.content }}
+					</div>
+					<div class="textLeftRigh_buttons">
+						{% if block.settings.button_destination != blank %}
+              <a href="{{ block.settings.button_destination }}">
+                <div class="orangeButton type-style-button-text mobileBig">
+                  {{ block.settings.button_text }}
+                </div>
+              </a>
+            {% endif %}
+
+            {% if block.settings.button_destination2 != blank %}
+              <a class="textLeftRigh_button2" href="{{ block.settings.button_destination2 }}">
+                <div class="orangeButton type-style-button-text mobileBig">
+                  {{ block.settings.button_text2 }}
+                </div>
+              </a>
+            {% endif %}
+
+					</div>
+				</div>
+			</div>
+			<div class="col-6 textLeftRight_col-image">
+                  {%- liquid
+                    assign vid_autoplay      = block.settings.video_autoplay
+                    assign vid_radius        = block.settings.video_radius
+                    assign vid_width         = block.settings.video_width
+                    assign vid_height        = block.settings.video_height
+                    assign vid_height_mobile = block.settings.video_height_mobile
+                  -%}
+                  <style>
+                    #shopify-section-{{ section.id }} [data-block-media="{{ block.id }}"] video,
+                    #shopify-section-{{ section.id }} [data-block-media="{{ block.id }}"] img,
+                    #shopify-section-{{ section.id }} [data-block-media="{{ block.id }}"] .textLeftRight-video-embed {
+                      border-radius: {{ vid_radius }}px;
+                      {% if vid_width > 0 %}width: {{ vid_width }}px;{% endif %}
+                      {% if vid_height > 0 %}height: {{ vid_height }}px;{% endif %}
+                    }
+                    {% if vid_height_mobile > 0 %}
+                    @media only screen and (max-width: 767px) {
+                      #shopify-section-{{ section.id }} [data-block-media="{{ block.id }}"] video,
+                      #shopify-section-{{ section.id }} [data-block-media="{{ block.id }}"] img,
+                      #shopify-section-{{ section.id }} [data-block-media="{{ block.id }}"] .textLeftRight-video-embed {
+                        height: {{ vid_height_mobile }}px !important;
+                      }
+                    }
+                    {% endif %}
+                  </style>
+				<div class="textLeftRight-pageRight" data-block-media="{{ block.id }}">
+                  {%- if block.settings.video != blank -%}
+                    {%- if vid_autoplay -%}
+                      {{
+                        block.settings.video
+                        | video_tag: autoplay: true, loop: true, muted: true, controls: false, class: 'textLeftRight-video'
+                      }}
+                    {%- else -%}
+                      {{
+                        block.settings.video
+                        | video_tag: autoplay: false, loop: false, muted: false, controls: true, class: 'textLeftRight-video'
+                      }}
+                    {%- endif -%}
+                  {%- elsif block.settings.video_url != blank -%}
+                    {%- liquid
+                      assign vid_url = block.settings.video_url
+                      assign vid_id = vid_url | split: '/' | last | split: '=' | last | split: '&' | first | split: '?' | first
+                      assign is_youtube = false
+                      if vid_url contains 'youtube' or vid_url contains 'youtu.be'
+                        assign is_youtube = true
+                      endif
+                      assign autoplay_param = ''
+                      if vid_autoplay
+                        assign autoplay_param = '&autoplay=1&mute=1'
+                      endif
+                    -%}
+                    <div class="textLeftRight-video-embed">
+                      {%- if is_youtube -%}
+                        <iframe
+                          src="https://www.youtube.com/embed/{{ vid_id }}?rel=0&modestbranding=1{{ autoplay_param }}"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowfullscreen
+                          title="{{ block.settings.headline | escape }}"
+                        ></iframe>
+                      {%- else -%}
+                        <iframe
+                          src="https://player.vimeo.com/video/{{ vid_id }}?{{ autoplay_param | remove_first: '&' }}"
+                          allow="autoplay; fullscreen; picture-in-picture"
+                          allowfullscreen
+                          title="{{ block.settings.headline | escape }}"
+                        ></iframe>
+                      {%- endif -%}
+                    </div>
+                  {%- elsif block.settings.image != blank -%}
+					  <img
+                        src="{{ block.settings.image | image_url }}"
+                        alt="{{ block.settings.image.alt | escape }}"
+                        class="textLeftRight-img"
+                      />
+                  {%- endif -%}
+				</div>
+			</div>
+		</div>
+      {% endfor %}
+	</div>
+</div>
+<script>
+  // Detect Safari browser
+  if (navigator.userAgent.indexOf('Safari') != -1 && navigator.userAgent.indexOf('Chrome') == -1) {
+    document.documentElement.classList.add('safari');
+  }
+</script>
+{% schema %}
+  {
+  	"name": "2022 - text left right",
+  	"tag": "section",
+  	"class": "shopadjust-top",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "add_image_divider",
+        "label": "Add image divider"
+      },
+      {
+          "type": "text",
+          "id": "page_header",
+          "label": "Page header (H2)"
+      },
+      {
+          "type": "text",
+          "id": "page_header_as_h1",
+          "label": "Page header (H1)"
+      },
+       {
+          "type": "color",
+          "id": "bgcolor",
+          "label": "Background color"
+      },
+      {
+          "type": "range",
+          "id": "margintop",
+          "min": 0,
+          "max": 200,
+          "step": 5,
+          "unit": "px",
+          "label": "Section margin top",
+          "default": 30
+        },
+        {
+          "type": "range",
+          "id": "marginbottom",
+          "min": 0,
+          "max": 200,
+          "step": 5,
+          "unit": "px",
+          "label": "Section margin bottom",
+          "default": 30
+        }
+    ],
+  	"blocks": [
+      {
+        "type": "collection",
+        "name": "Bullets",
+        "settings": [
+        	{
+                "type": "text",
+                "id": "small-headline",
+                "label": "Overskrift (lille)"
+            },
+            {
+                "type": "text",
+                "id": "headline",
+                "label": "Overskrift"
+            },
+            {
+                "type": "richtext",
+                "id": "content",
+                "label": "Tekst"
+            },
+            {
+                "type": "text",
+                "id": "button_text",
+                "label": "Tekst på knap"
+            },
+            {
+                "type": "url",
+                "id": "button_destination",
+                "label": "Side link",
+                "info": "If left blank, the button will not be displayed."
+            },
+            {
+                "type": "text",
+                "id": "button_text2",
+                "label": "Tekst på knap 2"
+            },
+            {
+                "type": "url",
+                "id": "button_destination2",
+                "label": "Side link 2",
+                "info": "If left blank, the button will not be displayed."
+            },
+            {
+                "type": "image_picker",
+                "id": "image",
+                "label": "Billede"
+            },
+            {
+                "type": "video",
+                "id": "video",
+                "label": "Video (Shopify hosted)",
+                "info": "Overrides image if set."
+            },
+            {
+                "type": "text",
+                "id": "video_url",
+                "label": "Video URL (YouTube / Vimeo)",
+                "info": "Paste a YouTube or Vimeo URL. Overrides image if set. Shopify video takes priority."
+            },
+            {
+                "type": "header",
+                "content": "Video options"
+            },
+            {
+                "type": "checkbox",
+                "id": "video_autoplay",
+                "label": "Autoplay",
+                "info": "Shopify videos autoplay muted & looping. YouTube/Vimeo autoplay muted.",
+                "default": false
+            },
+            {
+                "type": "range",
+                "id": "video_radius",
+                "label": "Border radius",
+                "min": 0,
+                "max": 40,
+                "step": 1,
+                "unit": "px",
+                "default": 0
+            },
+            {
+                "type": "range",
+                "id": "video_width",
+                "label": "Width",
+                "min": 0,
+                "max": 1000,
+                "step": 10,
+                "unit": "px",
+                "default": 0,
+                "info": "Set to 0 for full width."
+            },
+            {
+                "type": "range",
+                "id": "video_height",
+                "label": "Height (desktop)",
+                "min": 0,
+                "max": 800,
+                "step": 10,
+                "unit": "px",
+                "default": 0,
+                "info": "Set to 0 for auto height."
+            },
+            {
+                "type": "range",
+                "id": "video_height_mobile",
+                "label": "Height (mobile)",
+                "min": 0,
+                "max": 600,
+                "step": 10,
+                "unit": "px",
+                "default": 0,
+                "info": "Set to 0 for auto height. Applied at ≤767px."
+            },
+            {
+              "type": "checkbox",
+              "id": "imageOnLeft",
+              "label": "Make image on left side"
+            },
+            {
+                "type": "range",
+                "id": "paddingtop",
+                "min": 20,
+                "max": 200,
+                "step": 5,
+                "unit": "px",
+                "label": "Inner section padding top",
+                "default": 60
+              },
+              {
+                "type": "range",
+                "id": "paddingbottom",
+                "min": 20,
+                "max": 200,
+                "step": 5,
+                "unit": "px",
+                "label": "Inner section padding bottom",
+                "default": 60
+              },
+              {
+                "type": "range",
+                "id": "columngap",
+                "min": 0,
+                "max": 200,
+                "step": 5,
+                "unit": "px",
+                "label": "Column gap",
+                "default": 60
+              }
+        ]
+      }
+	],
+    "presets": [
+      {
+        "name": "2022 - text left right"
+      }
+    ]
+  }
+  
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

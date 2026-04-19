@@ -1,0 +1,986 @@
+<!--  prepacked bland selv -->
+<style>
+  .prepacked_blandSelv .candyBoxBuySection-clicked{
+    background-color: var(--brandDarkPurple);
+    height: 217px;
+  }
+  .titleTop{
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr;
+    justify-items: center;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    z-index: 9;
+    background: #6e4695;
+    width: 100%;
+    left: 0;
+    top: 0;
+    height: 70px;
+  }
+  .pp_progressbartop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 0;
+    color: #fff;
+    width: 100%;
+}
+  .progresstargetcandy {
+    max-width: 100% !important;
+}
+  .pp_progress {
+    width: 70%;
+    -webkit-appearance: none;
+    appearance: none;
+    border: none;
+    border-radius: 10px;
+    height: 5px;
+    max-width: 100%;
+}
+  .pp_addcandybar {
+    gap: 10px !important;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: center;
+  }
+.pp_addcandybarPara{
+    color: #fff;
+    padding-bottom: 10px;
+}
+  .pp_progress::-webkit-progress-bar {
+    background-color: #D3B5D1;
+  }
+  
+  .pp_progresstargetcandy::-webkit-progress-bar {
+    background-color: #FFAD05 !important;
+  }
+  
+  .pp_progress::-webkit-progress-bar,
+  .pp_progress::-webkit-progress-value {
+    border-radius: 10px;
+  }
+  
+  .pp_progress::-moz-progress-bar {
+    border-radius: 10px;
+  }
+  
+  .pp_progresstop::-webkit-progress-bar,
+  .pp_progresstop::-webkit-progress-value {
+    border-radius: 10px;
+  }
+  
+  .pp_progresstop::-moz-progress-bar {
+    border-radius: 10px;
+  }
+  
+  .pp_progresstargetcandy::-webkit-progress-value {
+    background: #fff;
+    border-radius: 10px;
+  }
+  @media(max-width: 767px){
+    .titleTop {
+    grid-template-columns: 1fr !important;
+    width: 89%;
+    left: 50% !important;
+    right: 50% !important;
+    transform: translate(-50%, 0px);
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    padding: 10px 0;
+}
+  .prepacked_blandSelv .row{
+    padding-top: 30px;
+  }
+  .prepacked_blandSelv .candyBoxBuySection-clicked {
+    height: 136px !important;
+}
+    .pp_cards .page-container {
+        padding-left: 0px !important;
+        padding-right: 0 !important;
+        width: auto !important;
+    }
+  }
+  @media(max-width: 375px){
+  .titleTop {
+    width: 80% !important;
+}
+  }
+  .search-box {
+    margin-right: 10px;
+    padding: 10px;
+    font-size: 16px;
+    max-width: 200px;
+    border-bottom: 2px solid #fff !important;
+    border-radius: 8px;
+    color: #6e4695;
+    border: unset;
+    box-shadow: rgba(0, 0, 0, 0.07) 0px 1px 1px, rgba(0, 0, 0, 0.07) 0px 2px 2px, rgba(0, 0, 0, 0.07) 0px 4px 4px, rgba(0, 0, 0, 0.07) 0px 8px 8px, rgba(0, 0, 0, 0.07) 0px 16px 16px;
+    background-color: #ffffff !important;
+  }
+
+  .candyBox {
+    display: block; /* Default visible */
+  }
+#filterSearch::placeholder {
+    color: #6e4695; /* Change placeholder text color to white */
+    opacity: 0.8; /* Ensure the placeholder is fully visible */
+}
+@media only screen and (min-width: 768px) and (max-width: 990px){
+      .candyItems {
+        grid-template-columns: 1fr 1fr !important;
+    }
+}
+  @media only screen and (min-width: 768px) and (max-width: 1149px){
+  .pp_modal {
+    width: 96% !important;
+}
+  .prepacked_blandSelv h2 {
+    font-size: 16px !important;
+}
+  .pp_addcandybarPara {
+    font-size: 16px;
+}
+  .search-box {
+    padding: 8px !important;
+    font-size: 14px !important;
+}
+    .upsell__checkbox {
+    padding-right: 5px;
+}
+    .pp_redesign_v1 .topContentProduct {
+    gap: 20px !important;
+}
+  }
+</style>
+{% assign bestSellingCollection = collections['Bland-selv-slik'] %}
+{% assign paginateBy = 500 %} <!-- Change this to the number of products you want per page -->
+  <div class=" prepacked_blandSelv" data-config='{{ config }}'
+    data-component="speechBubble">
+    <div class="titleTop">
+      <h2>Bland slik 👇👇👇</h2>
+      {% assign first_variant = product.variants.first %}
+      <div class="pp_addcandybar">
+        <p class="pp_addcandybarPara">Miks <span id="pp_targeycandyweightvisible">{{ first_variant.weight }}</span>g mere slik i gaven</p>
+        <p class="pp_progressbartop">
+          <progress class="pp_progress pp_progresstargetcandy" id="pp_progresstargetcandy" max="{{ first_variant.weight }}" value="0"></progress><span></span> 
+        </p> 
+      </div>
+
+      <input type="text" id="filterSearch" placeholder="Søg i slikket..." class="search-box">
+
+
+    </div>
+    {% paginate bestSellingCollection.products by paginateBy %}
+      
+      <div class="row pickNmix_row pickNmix_rowAllproducts" id="pickNmix_row">
+      <div class="col-12">
+                <div class="candyItems " data-product-list>
+      {% for product in bestSellingCollection.products %}
+        {% assign first_variant = product.variants.first %}
+          <div class="candyBox relative twb-select-none" 
+               data-product-card-item 
+               data-product-item-id="{{ product.variants.first.id }}" 
+               data-description="{{ product.description | escape }}" 
+               data-image="{{ product.featured_image | img_url: 'medium' }}" 
+               data-product-metafields='{{ product.metafields | json | escape }}'>
+            <div class="" data-item-inner>
+              <div class="item-info-icon absolute top-0 twb-right-4 text-pink cursor-pointer z-10" data-info-icon>
+                <!-- Add your infoIcon logic here if applicable -->
+              </div>
+              <div data-product-card-bubble>
+                <div class="candyBoxImage cursor-pointer" 
+                     data-add-to-bag-img 
+                     data-id="{{ product.variants.first.id }}" 
+                     data-amount="{{ product.metafields.custom.amount | default: 4 }}" 
+                     data-price="{{ first_variant.price }}" 
+                     data-weight="{{ first_variant.weight }}" 
+                     data-title="{{ first_variant.title }}" 
+                     data-image="{{ first_variant.featured_image | img_url: 'medium' }}">
+                  <img data-sizes="auto"
+                       data-src="{{ product.featured_image | img_url: 'medium' }}"
+                       src="{{ product.featured_image | img_url: 'medium' }}"
+                       data-srcset="{{ product.featured_image | img_url: 'medium' }}" 
+                       class="lazyload" 
+                       data-image="{{ product.featured_image | img_url: 'medium' }}" 
+                       style="width: 100%">
+                </div>
+              </div>
+              <div class="candyBoxBuySection">
+                <div class="candyBoxBuySectionContent">
+                  <div class="candyBoxName type-style-card-h">{{ product.title }}</div>
+                  <div class="candyBoxBrand type-style-card-h-subhead">
+                    <span>{{ product.vendor | downcase }}</span>
+                  </div>
+                  <a class="candyBoxBuyButton candyBoxBuyButtonPnM type-style-button-text" 
+                          data-add-to-bag 
+                          data-id="{{ product.variants.first.id }}" 
+                          data-amount="{{ product.metafields.custom.amount | default: 4 }}" 
+                          data-price="{{ first_variant.price }}" 
+                          data-weight="{{ first_variant.weight }}" 
+                          data-title="{{ first_variant.title }}" 
+                          data-image="{{ first_variant.featured_image | img_url: 'medium' }}">
+                    Add To Bag
+                  </a>
+                </div>
+              </div>
+              <div class="candyBoxBuySection-clicked" data-qty-wrapper data-qty-id="{{ product.variants.first.id }}">
+                <div class="candyBoxBuySectionContent">
+                  <div class="candyBoxName type-style-card-h">{{ product.title }}</div>
+                  <div class="candyBoxBrand type-style-card-h-subhead">
+                     <span>Bland selv</span>
+                  </div>
+                  <div class="candyBoxBuyButtonClicked">
+                    <div data-qty-minus class="buttonMinusPlus cursor-pointer">
+                      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="26" height="26" rx="13" fill="#FFAD05"/>
+                        <rect x="7" y="14" width="2" height="12" rx="0.5" transform="rotate(-90 7 14)" fill="white"/>
+                      </svg>
+                    </div>
+                    <div class="candySizes" tracking-wide>
+                      <div class="candySizesAmount type-style-card-desc-bold" data-amount-container>
+                        Ca Stk <span data-amount-stick data-amount-elem>{{ product.metafields.custom.amount | default: 4 }}</span> stk
+                      </div>
+                      <div class="candySizesAmountBorder"></div>
+                      <div class="candySizesWeigth type-style-card-desc-regular">
+                        <span class="mx-[3px]" data-qty-amount="{{ product.metafields.custom.amount | default: 4 }}" data-init-weight="{{ first_variant.weight | default: 20 }}" data-init-price="{{ first_variant.price }}">
+                          {{ first_variant.weight }}
+                        </span> g
+                      </div>
+                    </div>
+                    <div data-qty-plus class="buttonMinusPlus cursor-pointer">
+                      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="26" height="26" rx="13" transform="matrix(-1 0 0 1 26 0)" fill="#FFAD05"/>
+                        <rect x="12" y="7" width="2" height="12" rx="0.5" fill="white"/>
+                        <rect x="7" y="14" width="2" height="12" rx="0.5" transform="rotate(-90 7 14)" fill="white"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+          </div>
+            </div>
+      </div>
+    {% endpaginate %}
+  </div>
+
+<!-- end prepacked bland selv -->
+<script>
+  // Search Functionality
+  document.addEventListener('DOMContentLoaded', function () {
+    const filterInput = document.getElementById('filterSearch'); // Input element
+    const candyItems = document.querySelector('.candyItems'); // Container of all candy items
+    const candyBoxes = candyItems.querySelectorAll('.candyBox'); // Individual candy boxes
+
+    // Add input event listener
+    filterInput.addEventListener('input', function () {
+      const filterValue = filterInput.value.toLowerCase(); // Get the search input value
+
+      candyBoxes.forEach(function (candyBox) {
+        const candyName = candyBox.querySelector('.candyBoxName').textContent.toLowerCase(); // Candy name text
+
+        if (candyName.includes(filterValue)) {
+          // If it matches, show the candy box
+          candyBox.style.display = 'block';
+        } else {
+          // If it doesn't match, hide the candy box
+          candyBox.style.display = 'none';
+        }
+      });
+    });
+  }); 
+// Search Functionality end
+  
+  // Version 1
+    // $(document).ready(function () {
+    //     // Function to initialize candyBox values
+    //     function initializeCandyBox() {
+    //         $('.candyBox').each(function () {
+    //             const $candyBox = $(this);
+
+    //             // Get initial values from data attributes
+    //             const initialWeight = parseInt($candyBox.find('[data-qty-amount]').data('init-weight'), 10) || 20;
+    //             const initialAmount = parseInt($candyBox.find('[data-amount-stick]').text(), 10) || 4;
+
+    //             // Set initial values in the DOM
+    //             $candyBox.find('[data-qty-amount]').text(initialWeight);
+    //             $candyBox.find('[data-amount-stick]').text(initialAmount);
+
+    //             // Store initial values for future calculations
+    //             $candyBox.data('initialWeight', initialWeight);
+    //             $candyBox.data('initialAmount', initialAmount);
+    //         });
+    //     }
+
+    //     // Function to calculate and store total weight in localStorage and update progress target
+    //     function calculateAndStoreTotalWeight() {
+    //         const candybag = JSON.parse(localStorage.getItem('prepacked_candybag')) || { items: [] };
+
+    //         // Calculate total weight
+    //         const totalWeight = candybag.items.reduce((total, item) => total + (item.weight || 0), 0);
+
+    //         // Update localStorage with totalWeight
+    //         localStorage.setItem('prepacked_candybag', JSON.stringify({
+    //             items: candybag.items,
+    //             totalWeight: totalWeight
+    //         }));
+
+    //         // Update the progress bar
+    //         const $progressBar = $('#pp_progresstargetcandy');
+    //         const maxWeight = parseInt($progressBar.attr('max'), 10) || 0;
+    //         $progressBar.val(totalWeight);
+
+    //         // Calculate and update remaining weight
+    //         const remainingWeight = Math.max(maxWeight - totalWeight, 0); // Ensure non-negative
+    //         $('#pp_targeycandyweightvisible').text(remainingWeight);
+
+    //         // Add or remove the "candy-over" class on the body
+    //         if (totalWeight >= maxWeight) {
+    //             $('body').addClass('candy-over');
+    //         } else {
+    //             $('body').removeClass('candy-over');
+    //         }
+    //         return totalWeight;
+    //     }
+
+    //     // Function to update localStorage
+    //     function updatePrepackedCandybag(productId, title, weight, amount) {
+    //         const candybag = JSON.parse(localStorage.getItem('prepacked_candybag')) || { items: [] };
+
+    //         // Check if the product already exists
+    //         const productIndex = candybag.items.findIndex(item => item.id === productId);
+    //         if (productIndex !== -1) {
+    //             // Update existing product's weight and amount
+    //             candybag.items[productIndex].weight = weight;
+    //             candybag.items[productIndex].amount = amount;
+    //         } else {
+    //             // Add new product
+    //             candybag.items.push({ id: productId, title: title, weight: weight, amount: amount });
+    //         }
+
+    //         // Update localStorage
+    //         localStorage.setItem('prepacked_candybag', JSON.stringify({
+    //             items: candybag.items,
+    //             totalWeight: 0 // Will be updated in the next step
+    //         }));
+
+    //         // Recalculate and store the total weight
+    //         calculateAndStoreTotalWeight();
+    //     }
+
+    //     // Function to remove product from localStorage
+    //     function removeFromPrepackedCandybag(productId) {
+    //         const candybag = JSON.parse(localStorage.getItem('prepacked_candybag')) || { items: [] };
+
+    //         // Filter out the product with the given ID
+    //         candybag.items = candybag.items.filter(item => item.id !== productId);
+
+    //         // Update localStorage
+    //         localStorage.setItem('prepacked_candybag', JSON.stringify({
+    //             items: candybag.items,
+    //             totalWeight: 0 // Will be updated in the next step
+    //         }));
+
+    //         // Recalculate and store the total weight
+    //         calculateAndStoreTotalWeight();
+    //     }
+
+    //     // Initialize candyBox values
+    //     initializeCandyBox();
+
+    //     // Event handler for "Add to Bag" button
+    //     $(document).on('click', '.candyBoxBuyButton', function () {
+    //       const $button = $(this); // Get the clicked button
+    //       const $parent = $button.closest('.candyBox');
+      
+    //       // Get candy details
+    //       const productId = $parent.data('product-item-id');
+    //       const title = $parent.find('.candyBoxName').first().text().trim();
+      
+    //       // Get weight and amount from data attributes of the button
+    //       const weight = parseFloat($button.data('weight')) || 20; // Use data-weight attribute
+    //       const amount = parseInt($button.data('amount')) || 4; // Use data-amount attribute
+      
+    //       $parent.find('[data-qty-amount]').text(weight); // Set initial weight
+    //       $parent.find('[data-amount-stick]').text(amount); // Set initial amount
+      
+    //       // Hide candyBoxBuySection and show candyBoxBuySection-clicked
+    //       $parent.find('.candyBoxBuySection').hide();
+    //       $parent.find('.candyBoxBuySection-clicked').show();
+      
+    //       // Update localStorage
+    //       updatePrepackedCandybag(productId, title, weight, amount);
+    //   });
+
+
+    //     // Event handler for data-qty-plus click
+    //     $(document).on('click', '[data-qty-plus]', function () {
+    //         const $parent = $(this).closest('.candyBox');
+    //         const $amountElem = $parent.find('[data-amount-stick]');
+    //         const $weightElem = $parent.find('[data-qty-amount]');
+
+    //         // Get initial values
+    //         const initialAmount = $parent.data('initialAmount') || 1;
+    //         const initialWeight = $parent.data('initialWeight') || 0;
+
+    //         // Get current values
+    //         let currentAmount = parseInt($amountElem.text(), 10) || 0;
+    //         let currentWeight = parseInt($weightElem.text(), 10) || 0;
+
+    //         // Increase values by initial step
+    //         currentAmount += initialAmount;
+    //         currentWeight += initialWeight;
+
+    //         $amountElem.text(currentAmount);
+    //         $weightElem.text(currentWeight);
+
+    //         // Update localStorage
+    //         const productId = $parent.data('product-item-id');
+    //         const title = $parent.find('.candyBoxName').first().text().trim();
+    //         updatePrepackedCandybag(productId, title, currentWeight, currentAmount);
+    //     });
+
+    //     // Event handler for data-qty-minus click
+    //     $(document).on('click', '[data-qty-minus]', function () {
+    //         const $parent = $(this).closest('.candyBox');
+    //         const $amountElem = $parent.find('[data-amount-stick]');
+    //         const $weightElem = $parent.find('[data-qty-amount]');
+
+    //         // Get initial values
+    //         const initialAmount = $parent.data('initialAmount');
+    //         const initialWeight = $parent.data('initialWeight');
+
+    //         // Get current values
+    //         let currentAmount = parseInt($amountElem.text(), 10);
+    //         let currentWeight = parseInt($weightElem.text(), 10);
+
+    //         // Decrease values by initial step but ensure they don't go below initial values
+    //         if (currentAmount > initialAmount && currentWeight > initialWeight) {
+    //             currentAmount -= initialAmount;
+    //             currentWeight -= initialWeight;
+
+    //             $amountElem.text(currentAmount);
+    //             $weightElem.text(currentWeight);
+
+    //             // Update localStorage
+    //             const productId = $parent.data('product-item-id');
+    //             const title = $parent.find('.candyBoxName').first().text().trim();
+    //             updatePrepackedCandybag(productId, title, currentWeight, currentAmount);
+    //         } else {
+    //             // Reset to initial state: hide candyBoxBuySection-clicked and show candyBoxBuySection
+    //             $parent.find('.candyBoxBuySection').show();
+    //             $parent.find('.candyBoxBuySection-clicked').hide();
+
+    //             // Remove product from localStorage
+    //             const productId = $parent.data('product-item-id');
+    //             removeFromPrepackedCandybag(productId);
+    //         }
+    //     });
+
+
+    //    // Handle the click on the close button for standard mix
+    //     $(document).on('click', '.js-mclose-button-standard', function () {
+    //         // Uncheck the standard mix checkbox
+    //         const $standardMixCheckbox = $('.pp_standardMix .switch-checkbox');
+    //         const $selfMixCheckbox = $('.js-pp_modal-button_selfmix .switch-checkbox');
+    //         $standardMixCheckbox.prop('checked', true);
+    //         $selfMixCheckbox.prop('checked', false);
+    //         // Enable pointer events for standard mix and disable for self mix
+    //         $('.pp_standardMix').css('pointer-events', 'none');
+    //         $('.js-pp_modal-button_selfmix').css('pointer-events', 'auto');
+    //     });
+
+      
+    // });
+  // version 1
+    //end prepacked bland selv 
+$(document).ready(function () {
+  // Get the text content from pp_targeycandyweightvisible
+  const weightText = $('#pp_targeycandyweightvisible').text().trim();
+
+  // Set the value in localStorage as ppv3_selectedWeight
+  localStorage.setItem('ppv3_selectedWeight', weightText);
+});
+  
+ // version 2
+  $(document).ready(function () {
+    // Function to initialize candyBox values
+    function initializeCandyBox() {
+        $('.candyBox').each(function () {
+            const $candyBox = $(this);
+
+            // Get initial values from data attributes
+            const initialWeight = parseInt($candyBox.find('[data-qty-amount]').data('init-weight'), 10) || 20;
+            const initialAmount = parseInt($candyBox.find('[data-amount-stick]').text(), 10) || 4;
+
+            // Set initial values in the DOM
+            $candyBox.find('[data-qty-amount]').text(initialWeight);
+            $candyBox.find('[data-amount-stick]').text(initialAmount);
+
+            // Store initial values for future calculations
+            $candyBox.data('initialWeight', initialWeight);
+            $candyBox.data('initialAmount', initialAmount);
+        });
+    }
+
+    // Function to calculate and store total weight in localStorage and update progress target
+    function calculateAndStoreTotalWeight() {
+        const candybag = JSON.parse(localStorage.getItem('prepacked_candybag')) || { items: [] };
+
+        // Calculate total weight
+        const totalWeight = candybag.items.reduce((total, item) => total + (item.weight || 0), 0);
+
+        // Update localStorage with totalWeight
+        localStorage.setItem('prepacked_candybag', JSON.stringify({
+            items: candybag.items,
+            totalWeight: totalWeight
+        }));
+
+        // Update the progress bar
+        const $progressBar = $('#pp_progresstargetcandy');
+        const maxWeight = parseInt($progressBar.attr('max'), 10) || 0;
+        $progressBar.val(totalWeight);
+
+        // Calculate and update remaining weight
+        const remainingWeight = Math.max(maxWeight - totalWeight, 0); // Ensure non-negative
+        $('#pp_targeycandyweightvisible').text(remainingWeight);
+
+        // Add or remove the "candy-over" class on the body
+        if (totalWeight >= maxWeight) {
+            $('body').addClass('candy-over');
+        } else {
+            $('body').removeClass('candy-over');
+        }
+        return totalWeight;
+    }
+
+    // Function to update localStorage
+    function updatePrepackedCandybag(productId, title, weight, amount) {
+        const candybag = JSON.parse(localStorage.getItem('prepacked_candybag')) || { items: [] };
+
+        // Check if the product already exists
+        const productIndex = candybag.items.findIndex(item => item.id === productId);
+        if (productIndex !== -1) {
+            // Update existing product's weight and amount
+            candybag.items[productIndex].weight = weight;
+            candybag.items[productIndex].amount = amount;
+        } else {
+            // Add new product
+            candybag.items.push({ id: productId, title: title, weight: weight, amount: amount });
+        }
+
+        // Update localStorage
+        localStorage.setItem('prepacked_candybag', JSON.stringify({
+            items: candybag.items,
+            totalWeight: 0 // Will be updated in the next step
+        }));
+
+        // Recalculate and store the total weight
+        calculateAndStoreTotalWeight();
+    }
+
+    // Function to remove product from localStorage
+    function removeFromPrepackedCandybag(productId) {
+        const candybag = JSON.parse(localStorage.getItem('prepacked_candybag')) || { items: [] };
+
+        // Filter out the product with the given ID
+        candybag.items = candybag.items.filter(item => item.id !== productId);
+
+        // Update localStorage
+        localStorage.setItem('prepacked_candybag', JSON.stringify({
+            items: candybag.items,
+            totalWeight: 0 // Will be updated in the next step
+        }));
+
+        // Recalculate and store the total weight
+        calculateAndStoreTotalWeight();
+    }
+
+    // Initialize candyBox values
+    initializeCandyBox();
+
+    // Event handler for "Add to Bag" button
+    $(document).on('click', '.candyBoxBuyButton', function () {
+        const $button = $(this); // Get the clicked button
+        const $parent = $button.closest('.candyBox');
+
+        // Get candy details
+        const productId = $parent.data('product-item-id');
+        const title = $parent.find('.candyBoxName').first().text().trim();
+
+        // Get weight and amount from data attributes of the button
+        const weight = parseFloat($button.data('weight')) || 20; // Use data-weight attribute
+        const amount = parseInt($button.data('amount')) || 4; // Use data-amount attribute
+
+        $parent.find('[data-qty-amount]').text(weight).html(weight); // Set initial weight
+        $parent.find('[data-amount-stick]').text(amount).html(amount); // Set initial amount
+
+        // Hide candyBoxBuySection and show candyBoxBuySection-clicked
+        $parent.find('.candyBoxBuySection').hide();
+        $parent.find('.candyBoxBuySection-clicked').show();
+
+        // Update localStorage
+        updatePrepackedCandybag(productId, title, weight, amount);
+    });
+
+    // Event handler for data-qty-plus click
+    // $(document).on('click', '[data-qty-plus]', function () {
+    //     const $parent = $(this).closest('.candyBox');
+    //     const $amountElem = $parent.find('[data-amount-stick]');
+    //     const $weightElem = $parent.find('[data-qty-amount]');
+
+    //     // Get initial values
+    //     const initialAmount = $parent.data('initialAmount') || 1;
+    //     const initialWeight = $parent.data('initialWeight') || 0;
+
+    //     // Get current values
+    //     let currentAmount = parseInt($amountElem.text(), 10) || 0;
+    //     let currentWeight = parseInt($weightElem.text(), 10) || 0;
+
+    //     // Increase values by initial step
+    //     currentAmount += initialAmount;
+    //     currentWeight += initialWeight;
+
+    //     // Explicitly set values to avoid iOS-related issues
+    //     $amountElem.text(currentAmount).html(currentAmount);
+    //     $weightElem.text(currentWeight).html(currentWeight);
+
+    //     // Update localStorage
+    //     const productId = $parent.data('product-item-id');
+    //     const title = $parent.find('.candyBoxName').first().text().trim();
+    //     updatePrepackedCandybag(productId, title, currentWeight, currentAmount);
+    // });
+
+    // // Event handler for data-qty-minus click
+    // $(document).on('click', '[data-qty-minus]', function () {
+    //     const $parent = $(this).closest('.candyBox');
+    //     const $amountElem = $parent.find('[data-amount-stick]');
+    //     const $weightElem = $parent.find('[data-qty-amount]');
+
+    //     // Get initial values
+    //     const initialAmount = $parent.data('initialAmount') || 1;
+    //     const initialWeight = $parent.data('initialWeight') || 0;
+
+    //     // Get current values
+    //     let currentAmount = parseInt($amountElem.text(), 10) || 0;
+    //     let currentWeight = parseInt($weightElem.text(), 10) || 0;
+
+    //     // Decrease values by initial step but ensure they don't go below initial values
+    //     if (currentAmount > initialAmount && currentWeight > initialWeight) {
+    //         currentAmount -= initialAmount;
+    //         currentWeight -= initialWeight;
+
+    //         // Explicitly set values to avoid iOS-related issues
+    //         $amountElem.text(currentAmount).html(currentAmount);
+    //         $weightElem.text(currentWeight).html(currentWeight);
+
+    //         // Update localStorage
+    //         const productId = $parent.data('product-item-id');
+    //         const title = $parent.find('.candyBoxName').first().text().trim();
+    //         updatePrepackedCandybag(productId, title, currentWeight, currentAmount);
+    //     } else {
+    //         // Reset to initial state: hide candyBoxBuySection-clicked and show candyBoxBuySection
+    //         $parent.find('.candyBoxBuySection').show();
+    //         $parent.find('.candyBoxBuySection-clicked').hide();
+
+    //         // Remove product from localStorage
+    //         const productId = $parent.data('product-item-id');
+    //         removeFromPrepackedCandybag(productId);
+    //     }
+    // });
+
+
+
+    // Event handler for data-qty-plus click
+// $(document).on('click', '[data-qty-plus]', function () {
+//     const $parent = $(this).closest('.candyBox');
+//     const $amountElem = $parent.find('[data-amount-stick]');
+//     const $weightElem = $parent.find('[data-qty-amount]');
+
+//     // Fetch the initial values from data attributes explicitly
+//     const initialAmount = parseInt($parent.data('initialAmount')) || 1; // Default step for amount
+//     const initialWeight = parseFloat($parent.data('initialWeight')) || 0; // Default step for weight
+
+//     // Parse current values explicitly
+//     let currentAmount = parseInt($amountElem.text().trim()) || 0;
+//     let currentWeight = parseFloat($weightElem.text().trim()) || 0;
+
+//     // Increment the values
+//     currentAmount += initialAmount;
+//     currentWeight += initialWeight;
+
+//     // Update the DOM elements explicitly
+//     $amountElem.text(currentAmount).html(currentAmount);
+//     $weightElem.text(currentWeight.toFixed(2)).html(currentWeight.toFixed(2)); // Ensure proper decimal precision for weight
+
+//     // Update localStorage with the new values
+//     const productId = $parent.data('product-item-id');
+//     const title = $parent.find('.candyBoxName').first().text().trim();
+//     updatePrepackedCandybag(productId, title, currentWeight, currentAmount);
+// });
+
+// // Event handler for data-qty-minus click
+// $(document).on('click', '[data-qty-minus]', function () {
+//     const $parent = $(this).closest('.candyBox');
+//     const $amountElem = $parent.find('[data-amount-stick]');
+//     const $weightElem = $parent.find('[data-qty-amount]');
+
+//     // Fetch the initial values from data attributes explicitly
+//     const initialAmount = parseInt($parent.data('initialAmount')) || 1; // Default step for amount
+//     const initialWeight = parseFloat($parent.data('initialWeight')) || 0; // Default step for weight
+
+//     // Parse current values explicitly
+//     let currentAmount = parseInt($amountElem.text().trim()) || 0;
+//     let currentWeight = parseFloat($weightElem.text().trim()) || 0;
+
+//     // Decrement the values but ensure they don't drop below initial values
+//     if (currentAmount > initialAmount && currentWeight > initialWeight) {
+//         currentAmount -= initialAmount;
+//         currentWeight -= initialWeight;
+
+//         // Update the DOM elements explicitly
+//         $amountElem.text(currentAmount).html(currentAmount);
+//         $weightElem.text(currentWeight.toFixed(2)).html(currentWeight.toFixed(2)); // Ensure proper decimal precision for weight
+
+//         // Update localStorage with the new values
+//         const productId = $parent.data('product-item-id');
+//         const title = $parent.find('.candyBoxName').first().text().trim();
+//         updatePrepackedCandybag(productId, title, currentWeight, currentAmount);
+//     } else {
+//         // Reset to initial state: hide candyBoxBuySection-clicked and show candyBoxBuySection
+//         $parent.find('.candyBoxBuySection').show();
+//         $parent.find('.candyBoxBuySection-clicked').hide();
+
+//         // Remove product from localStorage
+//         const productId = $parent.data('product-item-id');
+//         removeFromPrepackedCandybag(productId);
+//     }
+// });
+
+
+
+    // working farhana
+// $(document).on('click', '[data-qty-plus]', function () {
+//     const $parent = $(this).closest('.candyBox');
+//     const $amountElem = $parent.find('[data-amount-stick]');
+//     const $weightElem = $parent.find('[data-qty-amount]');
+
+//     // Fetch initial values as numbers directly from attributes
+//     const initialAmount = Number($parent.data('initialAmount')) || 1;
+//     const initialWeight = Number($parent.data('initialWeight')) || 0;
+
+//     // Fetch current values from the DOM
+//     let currentAmount = Number($amountElem.text().trim()) || 0;
+//     let currentWeight = Number($weightElem.text().trim()) || 0;
+
+//     // Update values
+//     currentAmount += initialAmount;
+//     currentWeight += initialWeight;
+
+//     // Apply updates back to the DOM
+//     $amountElem.text(currentAmount);
+//     $weightElem.text(currentWeight);
+
+//     // Update localStorage
+//     const productId = $parent.data('product-item-id');
+//     const title = $parent.find('.candyBoxName').first().text().trim();
+//     updatePrepackedCandybag(productId, title, currentWeight, currentAmount);
+// });
+
+// // Event handler for data-qty-minus click
+// $(document).on('click', '[data-qty-minus]', function () {
+//     const $parent = $(this).closest('.candyBox');
+//     const $amountElem = $parent.find('[data-amount-stick]');
+//     const $weightElem = $parent.find('[data-qty-amount]');
+
+//     // Fetch initial values as numbers directly from attributes
+//     const initialAmount = Number($parent.data('initialAmount')) || 1;
+//     const initialWeight = Number($parent.data('initialWeight')) || 0;
+
+//     // Fetch current values from the DOM
+//     let currentAmount = Number($amountElem.text().trim()) || 0;
+//     let currentWeight = Number($weightElem.text().trim()) || 0;
+
+//     // Decrement values if they are greater than initial values
+//     if (currentAmount > initialAmount && currentWeight > initialWeight) {
+//         currentAmount -= initialAmount;
+//         currentWeight -= initialWeight;
+
+//         // Apply updates back to the DOM
+//         $amountElem.text(currentAmount);
+//         $weightElem.text(currentWeight);
+
+//         // Update localStorage
+//         const productId = $parent.data('product-item-id');
+//         const title = $parent.find('.candyBoxName').first().text().trim();
+//         updatePrepackedCandybag(productId, title, currentWeight, currentAmount);
+//     } else {
+//         // Reset the state: hide clicked section and show default section
+//         $parent.find('.candyBoxBuySection').show();
+//         $parent.find('.candyBoxBuySection-clicked').hide();
+
+//         // Remove product from localStorage
+//         const productId = $parent.data('product-item-id');
+//         removeFromPrepackedCandybag(productId);
+//     }
+// });
+
+
+    // Event handler for data-qty-plus click
+// $(document).on('click', '[data-qty-plus]', function () {
+//     const $parent = $(this).closest('.candyBox');
+//     const $amountElem = $parent.find('[data-amount-stick]');
+//     const $weightElem = $parent.find('[data-qty-amount]');
+
+//     // Fetch initial values from data attributes
+//     const initialAmount = Number($parent.data('initialAmount')) || 1;
+//     const initialWeight = Number($parent.data('initialWeight')) || 0;
+
+//     // Fetch current values from the DOM, defaulting to the initial values
+//     let currentAmount = Number($amountElem.text().trim()) || initialAmount;
+//     let currentWeight = Number($weightElem.text().trim()) || initialWeight;
+
+//     // Increment values
+//     currentAmount += initialAmount;
+//     currentWeight += initialWeight;
+
+//     // Update the DOM with new values
+//     $amountElem.text(currentAmount);
+//     $weightElem.text(currentWeight);
+
+//     // Update localStorage
+//     const productId = $parent.data('product-item-id');
+//     const title = $parent.find('.candyBoxName').first().text().trim();
+//     updatePrepackedCandybag(productId, title, currentWeight, currentAmount);
+// });
+
+// // Event handler for data-qty-minus click
+// $(document).on('click', '[data-qty-minus]', function () {
+//     const $parent = $(this).closest('.candyBox');
+//     const $amountElem = $parent.find('[data-amount-stick]');
+//     const $weightElem = $parent.find('[data-qty-amount]');
+
+//     // Fetch initial values from data attributes
+//     const initialAmount = Number($parent.data('initialAmount')) || 1;
+//     const initialWeight = Number($parent.data('initialWeight')) || 0;
+
+//     // Fetch current values from the DOM, defaulting to the initial values
+//     let currentAmount = Number($amountElem.text().trim()) || initialAmount;
+//     let currentWeight = Number($weightElem.text().trim()) || initialWeight;
+
+//     // Decrement values if greater than initial values
+//     if (currentAmount > initialAmount && currentWeight > initialWeight) {
+//         currentAmount -= initialAmount;
+//         currentWeight -= initialWeight;
+
+//         // Update the DOM with new values
+//         $amountElem.text(currentAmount);
+//         $weightElem.text(currentWeight);
+
+//         // Update localStorage
+//         const productId = $parent.data('product-item-id');
+//         const title = $parent.find('.candyBoxName').first().text().trim();
+//         updatePrepackedCandybag(productId, title, currentWeight, currentAmount);
+//     } else {
+//         // Reset state: hide clicked section and show default section
+//         $parent.find('.candyBoxBuySection').show();
+//         $parent.find('.candyBoxBuySection-clicked').hide();
+
+//         // Remove product from localStorage
+//         const productId = $parent.data('product-item-id');
+//         removeFromPrepackedCandybag(productId);
+//     }
+// });
+
+
+// Event handler for data-qty-plus click
+$(document).on('click', '[data-qty-plus]', function () {
+    const $parent = $(this).closest('.candyBox');
+    const $amountElem = $parent.find('[data-amount-stick]');
+    const $weightElem = $parent.find('[data-qty-amount]');
+    const $button = $parent.find('.candyBoxBuyButton');
+
+    // Fetch initial values from the button data attributes
+    const initialAmount = Number($button.data('amount')) || 1;
+    const initialWeight = Number($button.data('weight')) || 0;
+
+    // Fetch current values from the DOM
+    let currentAmount = Number($amountElem.text().trim()) || 0;
+    let currentWeight = Number($weightElem.text().trim()) || 0;
+
+    // Increment values by initial values
+    currentAmount += initialAmount;
+    currentWeight += initialWeight;
+
+    // Update the DOM with new values
+    $amountElem.text(currentAmount);
+    $weightElem.text(currentWeight);
+
+    // Update localStorage
+    const productId = $button.data('id');
+    const title = $button.data('title');
+    updatePrepackedCandybag(productId, title, currentWeight, currentAmount);
+});
+
+// Event handler for data-qty-minus click
+$(document).on('click', '[data-qty-minus]', function () {
+    const $parent = $(this).closest('.candyBox');
+    const $amountElem = $parent.find('[data-amount-stick]');
+    const $weightElem = $parent.find('[data-qty-amount]');
+    const $button = $parent.find('.candyBoxBuyButton');
+
+    // Fetch initial values from the button data attributes
+    const initialAmount = Number($button.data('amount')) || 1;
+    const initialWeight = Number($button.data('weight')) || 0;
+
+    // Fetch current values from the DOM
+    let currentAmount = Number($amountElem.text().trim()) || 0;
+    let currentWeight = Number($weightElem.text().trim()) || 0;
+
+    // Decrement values only if they remain greater than zero
+    if (currentAmount > initialAmount && currentWeight > initialWeight) {
+        currentAmount -= initialAmount;
+        currentWeight -= initialWeight;
+
+        // Update the DOM with new values
+        $amountElem.text(currentAmount);
+        $weightElem.text(currentWeight);
+
+        // Update localStorage
+        const productId = $button.data('id');
+        const title = $button.data('title');
+        updatePrepackedCandybag(productId, title, currentWeight, currentAmount);
+    } else {
+        // Reset the state: hide clicked section and show default section
+        $parent.find('.candyBoxBuySection').show();
+        $parent.find('.candyBoxBuySection-clicked').hide();
+
+        // Remove product from localStorage
+        const productId = $button.data('id');
+        removeFromPrepackedCandybag(productId);
+    }
+});
+
+
+
+    // Handle the click on the close button for standard mix
+    $(document).on('click', '.js-mclose-button-standard', function () {
+        // Uncheck the standard mix checkbox
+        const $standardMixCheckbox = $('.pp_standardMix .switch-checkbox');
+        const $selfMixCheckbox = $('.js-pp_modal-button_selfmix .switch-checkbox');
+        $standardMixCheckbox.prop('checked', true);
+        $selfMixCheckbox.prop('checked', false);
+        // Enable pointer events for standard mix and disable for self mix
+        $('.pp_standardMix').css('pointer-events', 'none');
+        $('.js-pp_modal-button_selfmix').css('pointer-events', 'auto');
+    });
+});
+// version 2
+</script>
+
+                

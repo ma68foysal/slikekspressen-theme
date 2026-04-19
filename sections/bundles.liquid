@@ -1,0 +1,1071 @@
+<style>
+  /* pp_redesign_v1 */
+   .pp_redesign_v1 .productImage{
+     width: 50% !important;
+   }
+   .pp_redesign_v1 .productContent {
+     padding-left: 0px !important;
+     width: 50% !important;
+     height: auto;
+     /* overflow-y: scroll; */
+ }
+    .productContent::-webkit-scrollbar {
+     width: 0px;
+ }
+   .productContent::-webkit-scrollbar-thumb {
+     background: #e9dae8;
+     border-radius: 10px;
+ }
+   .pp_redesign_v1 .topContentProduct {
+     justify-content: space-between;
+     width: 100% !important;
+     gap: 50px;
+   }
+   .productBoxContent{
+     background: #FFF3DA;
+   }
+   .productBoxContent-items {
+     max-width: 1130px;
+     margin: 0 auto;
+     padding-bootom: 50px;
+   }
+   .productBoxContentHeadline{
+     max-width: 1130px;
+     margin: 0 auto;
+   }.productBoxContent{
+     padding: 80px 0;
+   }
+   .se_img-box {
+     display: flex;
+     justify-content: space-evenly;
+     box-sizing: border-box;
+
+   }
+   .video-with-text{
+     display: flex;
+     padding-top: 40px;
+     justify-content: space-between;
+     gap: 60px;
+   }
+   .se_content {
+     text-align: center;
+     padding: 5px;
+     box-sizing: border-box;
+     flex: 0 0 25%;
+     font-size: 12px;
+   }
+   .se_content img {
+     max-width: 100%;
+     height: auto;
+     margin: 8px auto;
+     min-height: 59px;
+   }
+   .se_banner-img{
+     max-width: 50%;
+   }
+   .se_banner-img img{
+     max-width: 100%;
+   }
+
+   .se_title{
+       font-weight: 700;
+       font-size: 14px;
+   }
+   .se_title-bottom{
+       font-size: 12px;
+   }
+
+
+   .text-se_content{
+       font-size: 16px;
+       padding: 5px;
+
+   }
+
+   .video-se_content {
+       position: relative;
+       max-width: 50%;
+       max-height: 425px;
+
+   }
+
+   .se_video {
+       width: 100%;
+       height: 100%;
+       display: block;
+       object-fit: cover;
+
+   }
+
+   .se_play-button {
+       position: absolute;
+       top: 50%;
+       left: 50%;
+       transform: translate(-50%, -50%);
+       cursor: pointer;
+       opacity: 0;
+   }
+   .video-se_content:hover .se_play-button{
+     opacity: 1;
+   }
+ .video-se_content i{
+   color: #ED9F44;
+   font-size: 40px;
+ }
+ .pp_redesign_v1 .se_prod-description{
+     padding-top: 100px ;
+   }
+   .pp_redesign_v1 .productBoxContentHeadline{
+   padding-bottom: 30px;
+ }
+   .christmas_top_img{
+     width: 100%;
+   }
+
+ .pp_redesign_v1 .sticky {
+     position: fixed;
+     bottom: 0;
+     z-index: 1000;
+     background-color: #6E4695;
+     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+     margin: 0 !important;
+     width: 100%;
+     display: none;
+     max-width: 100% !important;
+     left: 0;
+     align-items: center;
+     justify-content: center;
+     padding: 16px 0;
+     gap: 10px;
+   }
+ /* .pp_redesign_v1 .selected .sticky{
+   display: flex !important;
+ } */
+ .pp_redesign_v1 .sticky .product-card__title{
+     display: none !important;
+ }
+ .pp_redesign_v1 .sticky .product{
+     width: 100%;
+     gap: 10px;
+ }
+  .pp_redesign_v1 .candyBoxBuyButton{
+     padding: 11px 16px !important;
+   }
+   .pp_redesign_v1 .sticky #AddToCartText-custom{
+     font-size: 14px !important;
+   }
+
+ .pp_redesign_v1 .productLabel{
+     color: #fdac2b;
+     font-weight: 700;
+ }
+   .var__pop-text span{
+   position: absolute;
+   transform: translate(0px, 0px);
+   left: 0;
+   display: flex;
+   color: #fff;
+   font-size: 8px;
+   border-radius: 8px 0px 0px;
+   background: #9458FF;
+   width: 16%;
+   height: 22px;
+   font-weight: 600;
+   justify-content: center;
+   align-items: center;
+   line-height: 130%;
+ }
+ .var__inner{
+   display: flex;
+   align-items: center;
+   gap: 15px;
+ }
+ .var__inner__info{
+   display: flex;
+   justify-content: space-between;
+   width: 100%;
+   padding: 10px;
+   align-items: center;
+   gap: 10px;
+ }
+ .var__info__left{
+   display: flex;
+   flex-direction: column;
+   width: 65%;
+ }
+ .var__inner__check{
+   display: block !important;
+   border-radius: 50%;
+   position: absolute;
+   left: 24px;
+   top: 25px;
+ }
+ .var__inner__img{
+   width: 100px;
+   height: auto;
+ }
+ .prod-variants input{
+   appearance: none;
+ }
+ .prod-variants label{
+   width: 100%;
+   font-size: 16px;
+   text-transform: inherit;
+   margin-bottom: 10px;
+   display: block;
+   padding: 0px 15px;
+   position: relative;
+   border: 2px solid #D6D6D6;
+   border-radius: 5px;
+   cursor: pointer;
+ }
+ .var__save{
+   background: #C62315;
+   padding: 4px;
+   font-weight: 600;
+   color: #fff;
+   font-size: 12px;
+   border-radius: 6px;
+   text-align: center;
+ }
+ .var__title{
+   color: #4d4d4d;
+   font-size: 16px;
+   font-weight: 700;
+ }
+ .var__title.var__price{
+   color: #C62315;
+   font-size: 18px;
+   font-weight: 700;
+ }
+ .var__save.var__comp{
+   text-decoration: line-through;
+ }
+ span.var__title__ship{
+   font-size: 16px;
+   color: #000;
+ }
+ .prod-variants input:checked+label{
+   border: 2px solid #C62315;
+   border-radius: 10px;
+ }
+ span.popular_text{
+   position: absolute;
+   right: -29px;
+   top: -9px;
+   display: block;
+   z-index: 9999999;
+   width: 90px;
+ }
+ .prod-variants input{
+   appearance: none;
+   height: 0;
+   width: 0;
+   overflow: hidden;
+   position: absolute;
+ }
+   .re-delivery-info{
+     padding: 5px 0;
+   }
+   .re-delivery-info .twb-text-white{
+     color: #6E4695 !important;
+   }
+   .re-delivery-info .time-countdown{
+     color: #FFAD05 !important;
+   }
+   .v_description::before{
+     content: "";
+     display: block;
+     width: 100%;
+     height: 1px;
+     background-color: #6E4695;
+     margin-bottom: 10px;
+   }
+   .pp_redesign_v1 .candyBoxBuyButton{
+     width: -webkit-fill-available !important;
+   }
+   .pp_redesign_v1 .product{
+     width: 100%;
+   }
+   .pp_redesign_v1 .product-card__btn-wrapper{
+     width: 50%;
+   }
+   .pp_redesign_v1 .product-detail .submit-wrapper{
+     width: 50%;
+   }
+   .re_v1_container .productPriceContent {
+     margin-bottom: 4px !important;;
+ }
+   .pp_redesign_v1 .productImage img{
+     max-height: 500px;
+    }
+   .pp_redesign_v1 .productImage {
+     background-color: #d5bcd4;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+      background-image: url('https://cdn.shopify.com/s/files/1/0555/3461/6756/files/produktets-baggrundsbillede.png?v=1747208106');
+      background-repeat: repeat;
+      background-size: contain;
+      background-position: top left;
+     border-radius: 10px;
+   }
+ .v_description li img{
+     object-fit: contain;
+ }
+ @media screen and (max-width: 767px){
+   span.var__title__ship{
+     font-size: 10px !important;
+   }
+   .pp_redesign_v1{
+         padding: 30px 0 60px !important;
+   }
+    .var__title{
+     color: #4d4d4d;
+     font-size: 10px !important;
+   }
+    .var__title.var__price{
+     font-size: 14px !important;
+   }
+    .var__save{
+     font-size: 10px !important;
+   }
+    .var__pop-text span{
+     width: 20% !important;
+   }
+
+ }
+ @media only screen and (min-width: 991px) and (max-width: 1599px)  {
+ /* .pp_redesign_v1 .productContent {
+   height: 500px !important;
+ } */
+ .pp_redesign_v1 .productImage img {
+   max-height: 350px !important;
+   margin-bottom: 20px;
+ }
+ .pp_redesign_v1 .productImage {
+   max-height: 500px;
+ }
+  .pp_redesign_v1 .type-style-h2-bold {
+   font-size: 26px !important;
+}
+ .re-variant-option-content h2 {
+   font-size: 14px !important;
+}
+ .re-variant-option-content p {
+   font-size: 18px !important;
+}
+ }
+ @media screen and (width: 767.2px){
+   span.var__title__ship{
+     font-size: 10px !important;
+   }
+    .var__title{
+     color: #4d4d4d;
+     font-size: 10px !important;
+   }
+    .var__title.var__price{
+     font-size: 14px !important;
+   }
+    .var__save{
+     font-size: 10px !important;
+   }
+    .var__pop-text span{
+     width: 20% !important;
+   }
+
+ }
+
+
+
+
+
+
+
+
+
+   /* For desktop screen */
+   @media only screen and (min-width: 1024px) {
+
+
+   .se_img-box{
+       max-width: 100%;
+       margin-top: 60px;
+   }
+   .se_content {
+       text-align: center;
+       padding: 5px;
+       box-sizing: border-box;
+       flex: 0 0 25%;
+       font-size: 12px;
+   }
+
+   .text-se_content{
+       max-width: 75%;
+
+   }
+   }
+
+
+
+
+   /* For tablet */
+   @media only screen and (min-width: 768px) and (max-width: 1023px) {
+       .text-se_content{
+       max-width: 50%;
+   }
+
+   .se_video {
+       width: 100%;
+       height: 285px;
+       display: block;
+       object-fit: cover;
+   }
+
+   .se_img-box {
+       max-width: 100%;
+   }
+
+   }
+
+   /* For mobile */
+   @media only screen and (max-width: 767px) {
+.pp_redesign_v1{
+    background-image: url({{ section.settings.bgimagelarge_mb | img_url: 'master' }}) !important;
+}
+  .se_img-box {
+     display: flex;
+     margin: 0 ;
+     max-width: 100%;
+     overflow: scroll;
+ }
+     .se_content {
+     flex: 0 0 50% !important;
+ }
+   .video-with-text {
+     gap: 30px !important;
+     flex-direction: column;
+ }
+     .video-se_content {
+     max-width: 80% !important;
+     margin: 0 auto;
+ }
+   .pp_redesign_v1 .productImage{
+     width: 100% !important;
+     margin: 0px auto 10px !important;
+     max-width: 90%;
+     float: unset !important;
+   }
+   .pp_redesign_v1 .productContent{
+     width: 100% !important;
+     height: unset !Important;
+     overflow: hidden !important;
+   }
+     .pp_redesign_v1 #AddToCartText-custom{
+       font-size: 13px !important;
+     }
+    .pp_redesign_v1 .productBoxContentHeadline {
+     padding-bottom: 0 !important;
+     padding-left: 30px;
+ }
+    .product-detail select[class^=variant__input] {
+     width: 87% !important;
+ }
+    .se_img-box {
+     justify-content: flex-start !important;
+     padding-bottom: 10px;
+ }
+    .pp_redesign_v1 .se_prod-description {
+     padding-top: 20px !important;
+ }
+    .pp_redesign_v1 .productLabel{
+     text-align: center;
+     }
+     .pp_redesign_v1 .productBoxContent {
+     padding-bottom: 50px !important;
+ }
+   .christmas_top_img {
+     height: 100px;
+     object-fit: cover;
+ }
+   .pp_redesign_v1 .topContentProduct {
+     width: 100% !important;
+       margin-top: 0 !important;
+ }
+   .pp_redesign_v1 .productBoxContent-items{
+     display: grid !important;
+     grid-template-columns: 1fr 1fr;
+     text-align: center;
+     justify-items: center;
+   }
+   .pp_redesign_v1 .variant__input-custom option{
+     font-size: 16px;
+     padding-left: 10px;
+   }
+   .product-detail select[class^=variant__input]{
+     font-size: 16px !important;
+     }
+   .productContentHeadline {
+      font-size: 18px !important;
+     }
+   .re-delivery-info {
+     font-size: 12px;
+     display: flex;
+     width: 100%;
+     align-items: flex-start;
+ }
+   .productPriceContent {
+     margin-bottom: 10px !important;
+ }
+   .product-detail{
+     margin-top: 0 !Important;
+     margin-bottom: 0 !Important;
+     }
+    #selectedProductImage{
+     max-height: 220px;
+     margin: 0 auto;
+     background-color: #d5bcd4;
+     padding: 0px;
+     border-radius: 10px;
+     width: 96%;
+     object-fit: contain;
+    }
+   .pp_redesign_v1 .sticky .product {
+     padding: 0 10px;
+ }
+   .pp_redesign_v1 .sticky {
+     padding: 10px 0 14px !important;
+   }
+   .pp_redesign_v1 .sticky .product-card__btn-wrapper{
+     height: 40px !Important;
+   }
+   .product-detail .product-card__qty-wrapper {
+     height: 30px !important;
+     margin-top: 0px !important;
+ }
+   .pp_redesign_v1 .candyBoxBuyButton {
+     padding: 4px 8px !important;
+ }
+   .re_v1_container{
+     padding-left: 0 !important;
+     padding-right: 0 !important;
+   }
+   .re_v1_container .productContentHeadline{
+     padding-left: 30px !important;
+     padding-right: 30px !important;
+   }
+   .re_v1_container .re-delivery-info{
+     padding-left: 30px !important;
+     padding-right: 30px !important;
+   }
+   .re_v1_container .productPriceContent{
+     padding-left: 30px !important;
+     padding-right: 30px !important;
+   }
+   .re_v1_container .product-card__title{
+     padding-left: 30px !important;
+     padding-right: 30px !important;
+   }
+   .re_v1_container .v_description{
+     padding-left: 30px !important;
+     padding-right: 30px !important;
+   }
+   .re_v1_container label:nth-child(1){
+     margin-left:30px;
+   }
+   }
+
+  .re-variant-option{
+   display: grid;
+   grid-template-columns: 1fr 1fr 1fr;
+   gap: 8px;
+   row-gap: 5px;
+   padding-right: 5px;
+   align-items: end;
+ }
+{% if section.settings.showinrow %}
+  .re-variant-option {
+   display: flex !important;
+   gap: 10px !important;
+   overflow-y: hidden;
+   overflow-x: scroll;
+   padding-bottom: 6px;
+}
+  .re-variant-option-content {
+   padding: 20px 10px !important;
+   height: 50px !important;
+}
+  .pp_redesign_v1 .productContent {
+   height: auto !important;
+ }
+  .pp_redesign_v1 .productContent {
+   overflow: hidden !important;
+}
+.re-variant-option::-webkit-scrollbar {
+   height: 5px; /* Decrease the scrollbar height */
+}
+
+.re-variant-option::-webkit-scrollbar-thumb {
+   background-color: #ccc; /* Customize scrollbar thumb color */
+   border-radius: 10px; /* Add border-radius */
+}
+
+.re-variant-option::-webkit-scrollbar-track {
+   background-color: #f1f1f1; /* Customize scrollbar track color */
+   border-radius: 10px; /* Add border-radius to track */
+}  
+{% endif %} 
+ .re-variant-option [type="radio"]{
+   display: none;
+ }
+ .re-variant-option .variant-option-label{
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   padding: 0 10px;
+   cursor: pointer;
+ }
+ .product-image{
+   margin-bottom: -40px;
+   z-index: 1;
+ }
+ .re-variant-option .selected .re-variant-option-content{
+   background-color: #FFAD05 !important;
+ }
+ .selected .re-variant-option-content p {
+   color: #fff !important;
+}
+ .re-variant-option-content{
+   background-color: #d5bcd4;
+   border-radius: 8px;
+   padding: 40px 10px 20px;
+   height: 70px;
+   width: 100%;
+ }
+ .re-variant-option-content h2{
+   text-align: center;
+   font-size: 16px;
+   color: #6E4695;
+   line-height: 140%;
+   font-weight: 700;
+ }
+ .re-variant-option-content p{
+   text-align: center;
+   font-size: 20px;
+   color: #fff;
+   font-weight: 700;
+   padding-bottom: 8px;
+ }
+
+  .v_description ul li{
+   display: flex;
+   gap: 6px;
+ }
+ .product-detail{
+   max-width: 100% !Important;
+ }
+ .pp_redesign_v1 .product-card__title {
+   margin-bottom: 0 !important;
+   padding-top: 0px;
+}
+   #v_description_mb{
+    display: none;
+  }  
+ @media only screen and (max-width: 767px) {
+ .re-variant-option {
+   grid-template-columns: unset !Important;
+   grid-auto-flow: column;
+   height: auto !important;
+   overflow-y: hidden !important;
+   overflow-x: scroll;
+   gap: 10px !important;
+   margin-left: 30px;
+  }
+ .re-variant-option .variant-option-label {
+   width: 140px;
+  }
+ .re-variant-option-content h2 {
+   font-size: 12px !important;
+   line-height: 120% !important;
+  }
+ .re-variant-option-content p {
+   font-size: 16px !important;
+  }
+ .re-variant-option::-webkit-scrollbar {
+   height: 5px;
+}
+ .re-variant-option-content {
+   height: 50px !important;
+}
+#v_description_desc{
+  display: none !important;
+}
+#v_description_mb{
+  display: block !important;
+} 
+  [data-prepacked-submit]{
+    height: 16px !important;
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+   }
+   .productPrice{
+      font-size: 18px !important;
+   }
+   .pp_redesign_v1 .product-card__title{
+     opacity: 0;
+   }
+ }
+ @media only screen and (max-width: 400px) {
+   .re-variant-option .variant-option-label {
+       width: 120px !important;
+   }
+}
+</style>
+{% assign today_day = 'now' | date: '%a' %}
+{% assign time_hour = 'now' | date: '%H' %}
+
+{% capture timer %}
+ <div class="x announcement-link-text type-style-p-regular twb-flex twb-flex-col twb-items-center md:twb-items-start">
+   {% if section.settings.holidaytext != blank %}
+     <span class="twb-text-white">{{ section.settings.holidaytext }}</span>
+   {% elsif today_day == 'Fri' and time_hour >= '14' %}
+     <span class="twb-text-white">{{ section.settings.weekendtext }}</span>
+   {% elsif today_day == 'Sat' %}
+     <span class="twb-text-white">{{ section.settings.weekendtext }}</span>
+   {% elsif today_day == 'Sun' and time_hour < '14' %}
+     <span class="twb-text-white">{{ section.settings.weekendtext }}</span>
+   {% elsif section.settings.order_before != blank %}
+     <div>
+       <span class="twb-text-white"  style="{% if section.settings.enablefontchange %} color: {{ section.settings.fontchange }} !important; {% endif %}">{{ section.settings.order_before }}</span>
+       <span class="time-countdown twb-text-brand-green" data-time></span>
+     </div>
+   {% endif %}
+ </div>
+{% endcapture %}
+{%- assign current_variant = product.selected_or_first_available_variant %}
+{% if section.settings.addtopimage %}
+ <img class="christmas_top_img" src="{{ section.settings.image | img_url: 'master' }}">
+{% endif %}
+<div class="section-container pp_redesign_v1"  style="margin: 0 auto; {% if section.settings.bgimagelarge != blank %}background-image: url({{ section.settings.bgimagelarge | img_url: 'master' }});background-size: cover; background-repeat: no-repeat; background-position: bottom;padding: 60px 0;{% endif %}">
+ <div class="page-container re_v1_container">
+   <div class="topContentProduct flex" {% if section.settings.bgimagelarge != blank %} style="margin-top: 0 !important;" {% else %} style="margin-top: 20px;"{% endif %}>
+     <div class="productImage">
+ <!-- Check if we are on a collection page and if the collection has a featured image -->
+ {% if collection != blank and collection.image != blank %}
+   <img id="selectedProductImage" src="{{ collection.image | image_url: width: 600 }}" alt="{{ collection.title }}">
+ {% else %}
+   <p>No featured image available for this collection.</p>
+ {% endif %}
+</div>
+
+     <div class="productContent">
+       <h1 class="productContentHeadline type-style-h2-bold" id="p_pName" style="{% if section.settings.enablefontchange %} color: {{ section.settings.fontchange }} !important; {% endif %}">
+         {{ collection.title }}
+       </h1>
+       <div class="re-delivery-info"  style="{% if section.settings.enablefontchange %} color: {{ section.settings.fontchange }} !important; {% endif %}">
+         {{ timer }}
+       </div>
+       <div class="productPriceContent">
+         {% assign collection = collection %}
+
+         {% if collection != blank and collection.products_count > 0 %}
+           {% assign min_price = null %}
+           
+           <!-- Loop through the products in the collection -->
+           {% for product in collection.products %}
+             {% assign product_variant = product.selected_or_first_available_variant %}
+             
+             <!-- Set min_price to the first product's price or compare prices -->
+             {% if forloop.first %}
+               {% assign min_price = product_variant.price %}
+             {% else %}
+               {% if product_variant.price < min_price %}
+                 {% assign min_price = product_variant.price %}
+               {% endif %}
+             {% endif %}
+           {% endfor %}
+           
+           <!-- Display the minimum price -->
+           <span class="productPrice type-style-h2-bold" id="productPrice">Fra {{ min_price | money }}</span>
+           
+         {% else %}
+           <p>No products available in this collection.</p>
+         {% endif %}
+
+       </div>
+       <div class="v_description" id="v_description_desc" style="{% if section.settings.enablefontchange %} color: {{ section.settings.fontchange }} !important; {% endif %}">
+         <ul>
+           {% assign collection = collection %}
+           <li>
+             <img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/tjek-ikon-gul.png?v=1745482932" alt="Gult flueben-ikon med sort baggrund – symbol på godkendelse eller færdiggørelse.">
+             <span id="selling_point1">{{ collection.metafields.custom.unique_selling_point_1 }}</span>
+           </li>
+           <li>
+             <img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/tjek-ikon-gul.png?v=1745482932" alt="Gult flueben-ikon med sort baggrund – symbol på godkendelse eller færdiggørelse.">
+             <span id="selling_point2">{{ collection.metafields.custom.collection_selling_point_2 }}</span>
+           </li>
+           <li class="metafield_left">
+             <img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/tjek-ikon-gul.png?v=1745482932" alt="Gult flueben-ikon med sort baggrund – symbol på godkendelse eller færdiggørelse.">
+             <span id="selling_point3">{{ collection.metafields.custom.collection_selling_point_3 }}</span>
+           </li>
+           <li class="metafield_right">
+             <img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/tjek-ikon-gul.png?v=1745482932" alt="Gult flueben-ikon med sort baggrund – symbol på godkendelse eller færdiggørelse.">
+             <span id="selling_point4">{{ collection.metafields.custom.collection_selling_point_4 }}</span>
+           </li>
+
+         </ul>
+       </div>  
+
+<div class="product-card__title type-style-h3-bold" style="{% if section.settings.enablefontchange %} color: {{ section.settings.fontchange }} !important; {% endif %}"> Vælg variant </div>
+       {% assign collection = collection %}
+<!-- Ensure the collection exists and has products -->
+{% if collection != blank and collection.products_count > 0 %}
+ <div class="grid products-collection re-variant-option">
+   <!-- Loop through the products in the collection -->
+   {% for product in collection.products %}
+     <!-- Always retrieve the first or default variant, even if the product has no other variants -->
+     {% assign default_variant = product.variants.first %}
+     <div class="grid__item medium-up--one-half variant-option-label"
+       value="{{ product.title }}" data-image-url="{{ product.featured_image.src | img_url: 'master' }}" data-price="{{ product.price | money }}"
+       data-selling1="{{ default_variant.metafields.custom.selling_point_1 }}" 
+       data-selling2="{{ default_variant.metafields.custom.selling_point_2 }}" 
+       data-selling3="{{ default_variant.metafields.custom.selling_point_3 }}" 
+       data-selling4="{{ default_variant.metafields.custom.selling_point_4 }}"
+       onclick="window.location.href='{{ product.url }}'"
+       style="cursor: pointer;">
+       
+       <div class="product-image">
+         {%- render 'product-images',
+           section_id: section.id,
+           product: product,
+           product_zoom_size: product_zoom_size,
+           product_image_size: product_image_size,
+           isModal: false,
+           thumbnail_arrows: section.settings.thumbnail_arrows,
+           mobile_layout: section.settings.mobile_layout,
+           thumbnail_position: section.settings.thumbnail_position,
+           video_looping: section.settings.enable_video_looping,
+           video_style: section.settings.product_video_style
+         -%}
+       </div>
+
+       <div class="product-single__meta re-variant-option-content">
+         <h2 class="h1 product-single__title">{{ product.title }}</h2>
+         
+         <div id="ProductPrice-{{ section.id }}"
+             class="product__price{% if default_variant.compare_at_price > default_variant.price %} on-sale{% endif %}">
+            <p class="priceAmount">{{ default_variant.price | money_with_currency }}</p>
+         </div>
+ 
+         {%- render 'product-form-bundle',
+           section_id: section.id,
+           product: product,
+           current_variant: default_variant
+         -%}
+       </div>
+     </div>
+   {% endfor %}
+ </div>
+{% else %}
+ <p>{{ 'No products available in this collection' | t }}</p>
+{% endif %}
+
+        <div class="v_description" id="v_description_mb" style="{% if section.settings.enablefontchange %} color: {{ section.settings.fontchange }} !important; {% endif %}">
+         <ul>
+           {% assign collection = collection %}
+           <li>
+             <img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/tjek-ikon-gul.png?v=1745482932" alt="Gult flueben-ikon med sort baggrund – symbol på godkendelse eller færdiggørelse.">
+             <span id="selling_point1_mb">{{ collection.metafields.custom.unique_selling_point_1 }}</span>
+           </li>
+           <li>
+             <img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/tjek-ikon-gul.png?v=1745482932" alt="Gult flueben-ikon med sort baggrund – symbol på godkendelse eller færdiggørelse.">
+             <span id="selling_point2_mb">{{ collection.metafields.custom.collection_selling_point_2 }}</span>
+           </li>
+           <li class="metafield_left">
+             <img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/tjek-ikon-gul.png?v=1745482932" alt="Gult flueben-ikon med sort baggrund – symbol på godkendelse eller færdiggørelse.">
+             <span id="selling_point3_mb">{{ collection.metafields.custom.collection_selling_point_3 }}</span>
+           </li>
+           <li class="metafield_right">
+             <img src="https://cdn.shopify.com/s/files/1/0555/3461/6756/files/tjek-ikon-gul.png?v=1745482932" alt="Gult flueben-ikon med sort baggrund – symbol på godkendelse eller færdiggørelse.">
+             <span id="selling_point4_mb">{{ collection.metafields.custom.collection_selling_point_4 }}</span>
+           </li>
+
+         </ul>
+       </div> 
+         
+                 
+     </div>
+     <div class="clear"></div>
+   </div>
+  
+ </div>
+ {% if hasBox == true %}
+   <div class="productBoxContent">
+     <div class="productBoxContentHeadline type-style-h3-bold v">Slikket i dette produkt er:</div>
+     <div class="productBoxContent-items">{{ productBoxesHTML }}</div>
+   </div>
+ {% endif -%}
+ '
+</div>
+
+<script>
+ document.addEventListener('DOMContentLoaded', function() {
+   var urlParams = new URLSearchParams(window.location.search);
+   var variantId = urlParams.get('variant');
+   var productPrice = document.getElementById('productPrice');
+
+   // Function to update the price based on the variant ID
+   function updatePrice(variantId) {
+     var selectedVariant = product.variants.find(function(variant) {
+       return variant.id == variantId;
+     });
+
+     if (selectedVariant) {
+       productPrice.textContent = selectedVariant.price | money;
+     }
+   }
+
+   // Initial update based on URL parameter
+   if (variantId) {
+     updatePrice(variantId);
+   }
+
+   // Listen for changes in the URL
+   window.addEventListener('popstate', function() {
+     var newUrlParams = new URLSearchParams(window.location.search);
+     var newVariantId = newUrlParams.get('variant');
+
+     if (newVariantId) {
+       updatePrice(newVariantId);
+     }
+   });
+ });
+</script>
+<script>
+             function playPause() {
+     var video = document.getElementById("se_myVideo");
+     var playButton = document.querySelector('.se_play-button');
+
+     if (video.paused) {
+         video.play();
+         playButton.innerHTML = '<i class="fas fa-pause"></i>';
+     } else {
+         video.pause();
+         playButton.innerHTML = '<i class="fas fa-play"></i>';
+     }
+ }
+
+ jQuery.noConflict();
+(function($) {
+ $('.variant-option-label').on('click', function() {
+   // Remove "selected" class from all labels
+   $('.variant-option-label').removeClass('selected');
+   
+   // Add "selected" class to the clicked label
+   $(this).addClass('selected');
+   var sellingPoint1 = this.getAttribute('data-selling1');
+   var sellingPoint2 = this.getAttribute('data-selling2');
+   var sellingPoint3 = this.getAttribute('data-selling3');
+   var sellingPoint4 = this.getAttribute('data-selling4');
+
+   var sellingPoint1_mb = this.getAttribute('data-selling1');
+   var sellingPoint2_mb = this.getAttribute('data-selling2');
+   var sellingPoint3_mb = this.getAttribute('data-selling3');
+   var sellingPoint4_mb = this.getAttribute('data-selling4');
+   
+   var selectedVname = this.getAttribute('value');
+   var selectedImageUrl = this.getAttribute('data-image-url');
+   var selectedPrice = this.getAttribute('data-price');
+   var properties_pName = document.getElementById('p_pName');
+   
+   document.getElementById('selling_point1').textContent = sellingPoint1;
+   document.getElementById('selling_point2').textContent = sellingPoint2;
+   document.getElementById('selling_point3').textContent = sellingPoint3;
+   document.getElementById('selling_point4').textContent = sellingPoint4;
+
+   document.getElementById('selling_point1_mb').textContent = sellingPoint1_mb;
+   document.getElementById('selling_point2_mb').textContent = sellingPoint2_mb;
+   document.getElementById('selling_point3_mb').textContent = sellingPoint3_mb;
+   document.getElementById('selling_point4_mb').textContent = sellingPoint4_mb;
+   
+   productPrice.textContent = selectedPrice;
+   document.getElementById('selectedProductImage').src = selectedImageUrl;
+   properties_pName.textContent = selectedVname;
+ });
+})(jQuery);
+
+</script>
+
+{% schema %}
+{
+ "name": "bundles_top_sec",
+ "tag": "section",
+ "class": "shopadjust-top",
+ "settings": [
+    {
+       "type": "image_picker",
+       "id": "bgimagelarge",
+       "label": "Add Background image",
+       "info": "Image size 1980x1000"
+    },
+   {
+       "type": "image_picker",
+       "id": "bgimagelarge_mb",
+       "label": "Add Background image for mobile",
+       "info": "Image size 500x900"
+     },
+    {
+       "type": "checkbox",
+       "id": "enablefontchange",
+       "label": "Change font color"
+    },
+    {
+       "type": "color",
+       "id": "fontchange",
+       "label": "Add color",
+       "default": "#fff"
+    },
+    {
+       "type": "checkbox",
+       "id": "addtopimage",
+       "label": "Add top image"
+     },
+     {
+       "type": "image_picker",
+       "id": "image",
+       "label": "Image top"
+     },
+     {
+         "type": "color",
+         "id": "bgcolor",
+         "label": "Main product background color"
+     },
+     {
+       "type": "header",
+       "content": "Delivery info under title"
+     },
+     {
+       "type": "text",
+       "id": "order_before",
+       "label": "Before timer text",
+       "default": "Bestil indenfor"
+     },
+     {
+       "type": "richtext",
+       "id": "weekendtext",
+       "label": "Weekend text"
+     },
+     {
+       "type": "richtext",
+       "id": "holidaytext",
+       "label": "Holiday text"
+     }
+ ],
+ "presets": [
+   {
+     "name": "bundles_top_sec"
+   }
+ ]
+}
+{% endschema %}

@@ -1,0 +1,144 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "gp_shopify_original_section_534312781143343898": {
+      "type": "gp-section-534312781143343898",
+      "disabled": true,
+      "settings": {
+        "section_preload": "true",
+        "checksum": "1e6b4206684b959512b8fb1d2acb864c72de7508f3e50fada9d2bcbdaf683e18",
+        "gg7sMG42xDY_label": "læg i kurv",
+        "gg7sMG42xDY_outOfStockLabel": "Out of stock",
+        "gg7sMG42xDY_unavailableLabel": "Unavailable"
+      }
+    },
+    "product_intro_fmatgG": {
+      "type": "product-intro",
+      "disabled": true,
+      "settings": {
+        "contents": "{{ product.metafields.mix.contents_label.value }}"
+      }
+    },
+    "explosion_steps_v2_He3raE": {
+      "type": "explosion_steps-v2",
+      "name": "Explosion layers v2",
+      "settings": {
+        "custom_product": "explosion-box",
+        "opt1_image_1": "shopify://shop_images/2_27b425ee-4b68-403a-b082-897e55db351e.png",
+        "opt1_usp_1": "<p>6 x Kex Mini</p><p>Sprød vaffel med chokolade</p><p>Knasende og cremet kombi</p><p>Velkendt chokoladehit<br/></p>",
+        "opt1_price_label_1": "+ 0 DKK",
+        "opt1_info_header_1": "Kex Mini - Næringsinformation",
+        "opt1_info_content_1": "<p><strong>Ingredienser i Kex Mini:<br/></strong>Sukker, <strong>hvedemel</strong>, <strong>skummetmælkspulver</strong>, vegetabilske fedtstoffer (palme, shea), <strong>vallepulver (mælk)</strong>, kakaosmør, <strong>sødmælkspulver</strong>, kakaomasse, fedtreduceret kakaopulver, kokosolie, emulgeringsmiddel (<strong>sojalecitin</strong>), salt, bagepulver (natriumhydrogencarbonat), aromaer (f.eks. vanilin). Mælkechokolade indeholder også andre vegetabilske fedtstoffer end kakaosmør. Mælkechokoladen indeholder mindst 25% kakaobestanddele.<strong><br/><br/></strong><a href=\"https://www.slikekspressen.dk/pages/info-om-allergener\" target=\"_blank\"><strong>Tryk her</strong></a> hvis du vil se mere om hvordan vi håndterer allergener<br/><br/><strong>Næringsværdi pr. 100 g.:<br/>Energi</strong>                            2095 kj / 502 kcal<br/><strong>Fedt</strong>                               24 g<br/>- Heraf mættet             14 g<br/><strong>Kulhydrat </strong>                     61 g<br/>- Heraf sukkerarter     42 g<br/><strong>Protein </strong>                           0 g<br/><strong>Salt </strong>                            0,41 g</p><p></p>",
+        "opt1_image_2": "shopify://shop_images/Design_uden_navn_44.png",
+        "opt1_usp_2": "<p>12 x Plopp</p><p>Chokolade med karamel</p><p>Blød og sød midte</p><p>Populær klassiker</p>",
+        "opt1_price_label_2": "+10 DKK",
+        "opt1_info_header_2": "Plopp - Næringsinformation",
+        "opt1_info_content_2": "<p><strong>Ingredienser i Plopp:<br/></strong>Sukker, glukosesirup, kakaosmør, <strong>sødmælkspulver</strong>, vegetabilske fedtstoffer (palme, shea), kakaomasse, <strong>skummetmælkspulver</strong>, <strong>vallepulver (mælk)</strong>, salt, emulgeringsmiddel (<strong>sojalecitin</strong>), aromaer (f.eks. vanilin). Mælkechokoladen indeholder mindst 30 % kakaobestanddele.<strong> Kan indeholde spor af nødder. <br/><br/></strong><a href=\"https://www.slikekspressen.dk/pages/info-om-allergener\" target=\"_blank\"><strong>Tryk her</strong></a> hvis du vil se mere om hvordan vi håndterer allergener<br/><br/><strong>Næringsværdi pr. 100 g.:<br/>Energi</strong>                            1989 kj / 474 kcal<br/><strong>Fedt</strong>                               22 g<br/>- Heraf mættet             14 g<br/><strong>Kulhydrat </strong>                     64 g<br/>- Heraf sukkerarter     49 g<br/><strong>Protein </strong>                           0 g<br/><strong>Salt </strong>                            0,42 g</p><p></p>",
+        "opt1_image_3": "shopify://shop_images/3_fe07d7f7-35be-4446-a4c4-ee0ce98666b9.png",
+        "opt1_usp_3": "<p>12 x Marabou Mini</p><p>Cremet mælkechokolade</p><p>Blød og rund smag</p><p>Populær og ikonisk favorit</p>",
+        "opt1_price_label_3": "+10 DKK",
+        "opt1_info_header_3": "Marabou Mini - Næringsinformation",
+        "opt1_info_content_3": "<p><strong>Ingredienser i Marabou Mini:<br/></strong>Sukker, kakaosmør,kakaomasse, <strong>vallepulver (mælk)</strong>, <strong>skummetmælkspulver</strong>, <strong>mælkefedt</strong>, <strong>mælkeprotein</strong>, <strong>emulgeringsmiddel (sojalecitin)</strong>, aromaer. Mælkechokoladen indeholder mindst 30 % kakaobestanddele.<strong> Kan indeholde nødder.<br/><br/></strong><a href=\"https://www.slikekspressen.dk/pages/info-om-allergener\" target=\"_blank\"><strong>Tryk her</strong></a> hvis du vil se mere om hvordan vi håndterer allergener<br/><br/><strong>Næringsværdi pr. 100 g.:<br/>Energi</strong>                            2279 kj / 547 kcal<br/><strong>Fedt</strong>                               32 g<br/>- Heraf mættet             19 g<br/><strong>Kulhydrat </strong>                     59 g<br/>- Heraf sukkerarter     58 g<br/><strong>Protein </strong>                           0 g<br/><strong>Salt </strong>                            0,33 g</p><p></p>",
+        "opt1_image_4": "shopify://shop_images/1_36a2127f-8a78-4173-a24c-60775a2c9b88.png",
+        "opt1_usp_4": "<p>12 x Skippers Pipes</p><p>Traditionel lakridsoplevelse</p><p>Nostalgisk barndomsfavorit</p><p>Den originale pibe-variant<br/><br/></p>",
+        "opt1_price_label_4": "+35 DKK",
+        "opt1_info_header_4": "Skipper's Pipes - Næringsinformation",
+        "opt1_info_content_4": "<p><strong>Ingredienser i Skippers Pipes:<br/>Hvedemel</strong>, glukose-fruktosesirup, melasse, glukosesirup, sukker, lakridsekstrakt, farvestoffer (E153, E120), fortykningsmiddel (arabisk gummi), <strong>hvedestivelse</strong>, salt, konserveringsmiddel (E200), kokosolie, aroma, overfladebehandlingsmiddel (bivoks).<strong><br/><br/></strong><a href=\"https://www.slikekspressen.dk/pages/info-om-allergener\" target=\"_blank\"><strong>Tryk her</strong></a> hvis du vil se mere om hvordan vi håndterer allergener<br/><br/><strong>Næringsværdi pr. 100 g.:<br/>Energi</strong>                            1402 kj / 330 kcal<br/><strong>Fedt</strong>                               0,5 g<br/>- Heraf mættet             0,1 g<br/><strong>Kulhydrat </strong>                     76 g<br/>- Heraf sukkerarter     46 g<br/><strong>Protein </strong>                           4,4 g<br/><strong>Salt </strong>                            0,5 g</p><p></p>",
+        "opt2_image_1_1": "shopify://shop_images/7.png",
+        "opt2_image_1_2": "shopify://shop_images/Design_uden_navn_45.png",
+        "opt2_image_1_3": "shopify://shop_images/15.png",
+        "opt2_image_1_4": "shopify://shop_images/10.png",
+        "opt2_usp_1": "<p>6 x Kex Mini</p><p>Sprød vaffel med chokolade</p><p>Knasende og cremet kombi</p><p>Velkendt chokoladehit</p>",
+        "opt2_price_label_1": "+ 0 DKK",
+        "opt2_image_2_1": "shopify://shop_images/6.png",
+        "opt2_image_2_2": "shopify://shop_images/Design_uden_navn_48.png",
+        "opt2_image_2_3": "shopify://shop_images/13.png",
+        "opt2_image_2_4": "shopify://shop_images/12.png",
+        "opt2_usp_2": "<p>12 x Plopp</p><p>Chokolade med karamel</p><p>Blød og sød midte</p><p>Populær klassiker</p>",
+        "opt2_price_label_2": "+10 DKK",
+        "opt2_image_3_1": "shopify://shop_images/8.png",
+        "opt2_image_3_2": "shopify://shop_images/Design_uden_navn_47.png",
+        "opt2_image_3_3": "shopify://shop_images/14.png",
+        "opt2_image_3_4": "shopify://shop_images/11.png",
+        "opt2_usp_3": "<p>12 x Marabou Mini</p><p>Cremet mælkechokolade</p><p>Blød og rund smag</p><p>Populær og ikonisk favorit</p>",
+        "opt2_price_label_3": "+10 DKK",
+        "opt2_image_4_1": "shopify://shop_images/5.png",
+        "opt2_image_4_2": "shopify://shop_images/Design_uden_navn_46.png",
+        "opt2_image_4_3": "shopify://shop_images/16.png",
+        "opt2_image_4_4": "shopify://shop_images/9.png",
+        "opt2_usp_4": "<p>12 x Skippers Pipes</p><p>Traditionel lakridsoplevelse</p><p>Nostalgisk barndomsfavorit</p><p>Den originale pibe-variant</p>",
+        "opt2_price_label_4": "+35 DKK",
+        "opt2_info_header_1": "Kex Mini - Næringsinformation",
+        "opt2_info_content_1": "<p><strong>Ingredienser i Kex Mini:<br/></strong>Sukker, <strong>hvedemel</strong>, <strong>skummetmælkspulver</strong>, vegetabilske fedtstoffer (palme, shea), <strong>vallepulver (mælk)</strong>, kakaosmør, <strong>sødmælkspulver</strong>, kakaomasse, fedtreduceret kakaopulver, kokosolie, emulgeringsmiddel (<strong>sojalecitin</strong>), salt, bagepulver (natriumhydrogencarbonat), aromaer (f.eks. vanilin). Mælkechokolade indeholder også andre vegetabilske fedtstoffer end kakaosmør. Mælkechokoladen indeholder mindst 25% kakaobestanddele.<strong><br/><br/></strong><a href=\"https://www.slikekspressen.dk/pages/info-om-allergener\" target=\"_blank\"><strong>Tryk her</strong></a> hvis du vil se mere om hvordan vi håndterer allergener<br/><br/><strong>Næringsværdi pr. 100 g.:<br/>Energi</strong>                            2095 kj / 502 kcal<br/><strong>Fedt</strong>                               24 g<br/>- Heraf mættet             14 g<br/><strong>Kulhydrat </strong>                     61 g<br/>- Heraf sukkerarter     42 g<br/><strong>Protein </strong>                           0 g<br/><strong>Salt </strong>                            0,41 g</p><p></p>",
+        "opt2_info_header_2": "Plopp - Næringsinformation",
+        "opt2_info_content_2": "<p><strong>Ingredienser i Plopp:<br/></strong>Sukker, glukosesirup, kakaosmør, <strong>sødmælkspulver</strong>, vegetabilske fedtstoffer (palme, shea), kakaomasse, <strong>skummetmælkspulver</strong>, <strong>vallepulver (mælk)</strong>, salt, emulgeringsmiddel (<strong>sojalecitin</strong>), aromaer (f.eks. vanilin). Mælkechokoladen indeholder mindst 30 % kakaobestanddele.<strong> Kan indeholde spor af nødder. <br/><br/></strong><a href=\"https://www.slikekspressen.dk/pages/info-om-allergener\" target=\"_blank\"><strong>Tryk her</strong></a> hvis du vil se mere om hvordan vi håndterer allergener<br/><br/><strong>Næringsværdi pr. 100 g.:<br/>Energi</strong>                            1989 kj / 474 kcal<br/><strong>Fedt</strong>                               22 g<br/>- Heraf mættet             14 g<br/><strong>Kulhydrat </strong>                     64 g<br/>- Heraf sukkerarter     49 g<br/><strong>Protein </strong>                           0 g<br/><strong>Salt </strong>                            0,42 g</p><p></p>",
+        "opt2_info_header_3": "Marabou Mini - Næringsinformation",
+        "opt2_info_content_3": "<p><strong>Ingredienser i Marabou Mini:<br/></strong>Sukker, kakaosmør,kakaomasse, <strong>vallepulver (mælk)</strong>, <strong>skummetmælkspulver</strong>, <strong>mælkefedt</strong>, <strong>mælkeprotein</strong>, <strong>emulgeringsmiddel (sojalecitin)</strong>, aromaer. Mælkechokoladen indeholder mindst 30 % kakaobestanddele.<strong> Kan indeholde nødder.<br/><br/></strong><a href=\"https://www.slikekspressen.dk/pages/info-om-allergener\" target=\"_blank\"><strong>Tryk her</strong></a> hvis du vil se mere om hvordan vi håndterer allergener<br/><br/><strong>Næringsværdi pr. 100 g.:<br/>Energi</strong>                            2279 kj / 547 kcal<br/><strong>Fedt</strong>                               32 g<br/>- Heraf mættet             19 g<br/><strong>Kulhydrat </strong>                     59 g<br/>- Heraf sukkerarter     58 g<br/><strong>Protein </strong>                           0 g<br/><strong>Salt </strong>                            0,33 g</p><p></p>",
+        "opt2_info_header_4": "Skipper's Pipes - Næringsinformation",
+        "opt2_info_content_4": "<p><strong>Ingredienser i Skippers Pipes:<br/>Hvedemel</strong>, glukose-fruktosesirup, melasse, glukosesirup, sukker, lakridsekstrakt, farvestoffer (E153, E120), fortykningsmiddel (arabisk gummi), <strong>hvedestivelse</strong>, salt, konserveringsmiddel (E200), kokosolie, aroma, overfladebehandlingsmiddel (bivoks).<strong><br/><br/></strong><a href=\"https://www.slikekspressen.dk/pages/info-om-allergener\" target=\"_blank\"><strong>Tryk her</strong></a> hvis du vil se mere om hvordan vi håndterer allergener<br/><br/><strong>Næringsværdi pr. 100 g.:<br/>Energi</strong>                            1402 kj / 330 kcal<br/><strong>Fedt</strong>                               0,5 g<br/>- Heraf mættet             0,1 g<br/><strong>Kulhydrat </strong>                     76 g<br/>- Heraf sukkerarter     46 g<br/><strong>Protein </strong>                           4,4 g<br/><strong>Salt </strong>                            0,5 g</p><p></p>",
+        "opt3_image_1": "shopify://shop_images/23.png",
+        "opt3_usp_1": "<p>Farverigt mix af slik</p><p>Noget for enhver smag</p><p>Frisk og lækkert</p><p>450 g. blandet slik</p>",
+        "opt3_price_label_1": "+ 0 DKK",
+        "opt3_image_2": "shopify://shop_images/22.png",
+        "opt3_usp_2": "<p>Klassisk lakridsblanding</p><p>Sød, salt og blød smag</p><p>Kendte og nye varianter</p><p>450 g. blandet lakrids</p>",
+        "opt3_price_label_2": "+ 0 DKK",
+        "opt3_image_3": "shopify://shop_images/24.png",
+        "opt3_usp_3": "<p>Sød og kærlig blanding</p><p>Slik i røde nuancer </p><p>Sødt og blødt indhold </p><p>450 g. blandet slik</p>",
+        "opt3_price_label_3": "+ 0 DKK",
+        "opt3_image_4": "shopify://shop_images/21.png",
+        "opt3_usp_4": "<p>Chokolade i flere varianter</p><p>Marabou, Daim, Dumle m.m.</p><p>Fyldt med lækre smage</p><p>450 g. blandet chokolade</p>",
+        "opt3_price_label_4": "+ 25 DKK",
+        "opt3_info_header_1": "Favorit Mix – Alt det bedste",
+        "opt3_info_content_1": "<p><strong>Favorit Mix </strong>er den perfekte gaveblanding af alt det bedste slik – fra frugtig vingummi og lakrids til karameller og cremet chokolade. Et lækkert mix fyldt med favoritter, der passer til enhver smag og gør gaven ekstra indbydende.</p><p><strong><br/>OBS:</strong><em><strong><br/>Billedet viser et eksempel på, hvad mixet kan indeholde. <br/>Det præcise indhold kan variere.<br/><br/>Kan desuden indeholde mælk, nødder og andre allergener.</strong></em></p>",
+        "opt3_info_header_2": "Lakrids Mix – Til alle lakridsfans",
+        "opt3_info_content_2": "<p><strong>Lakrids Mix </strong>er den ideelle gave til alle, der elsker lakrids. Her får man en spændende blanding af søde, salte og stærke lakridser, der tilsammen skaber en smagsoplevelse ud over det sædvanlige. <br/><br/><strong><br/>OBS:</strong><em><strong><br/>Billedet viser et eksempel på, hvad mixet kan indeholde. <br/>Det præcise indhold kan variere.<br/><br/>Kan desuden indeholde mælk, nødder og andre allergener.</strong></em></p>",
+        "opt3_info_header_3": "Kærligheds Mix – Rødt & sødt",
+        "opt3_info_content_3": "<p><strong>Kærligheds Mix </strong>er en sød og romantisk blanding fyldt med røde favoritter – fra sur og sød vingummi og blødt skum til chokolade i rød indpakning. Et lækkert mix, der spreder glæde og gør enhver gave lidt mere kærlig.<br/><br/><strong><br/>OBS:</strong><em><strong><br/>Billedet viser et eksempel på, hvad mixet kan indeholde. <br/>Det præcise indhold kan variere.<br/><br/>Kan desuden indeholde mælk, nødder og andre allergener.</strong></em></p>",
+        "opt3_info_header_4": "Chokolade Mix – Smagen af luksus",
+        "opt3_info_content_4": "<p><strong>Chokolade Mix </strong>er en uimodståelig blanding af lækker chokolade – fra cremede fyldte varianter og blød fudge til søde og sprøde klassikere. Et indbydende mix, der passer til enhver anledning og gør det let at forkæle med kvalitet og god smag.<br/><br/><strong><br/>OBS:</strong><em><strong><br/>Billedet viser et eksempel på, hvad mixet kan indeholde. <br/>Det præcise indhold kan variere.<br/><br/>Kan desuden indeholde mælk, nødder og andre allergener.</strong></em></p>",
+        "step4_no_butterflies_title": "Ingen sommerfugle",
+        "step4_no_butterflies_image": "shopify://shop_images/Group_1516_2_400x_e7f4c1b1-b8d3-4566-916b-6bd8e304e16e.webp",
+        "step4_no_butterflies_usp": "",
+        "step4_no_butterflies_price": "+ 0 DKK",
+        "step4_with_butterflies_title": "3 Sommerfugle",
+        "step4_with_butterflies_image": "shopify://shop_images/Group_1517_2.png",
+        "step4_with_butterflies_usp": "<p>Flyver ud, når boksen åbnes</p><p>Giver en overraskende oplevelse</p><p>Skaber glæde og smil</p><p>Gør gaven helt speciel</p>",
+        "step4_with_butterflies_price": "+20 DKK",
+        "step1_title": "Vælg slik til yderste boks",
+        "step2_title": "Vælg slik til inderste boks",
+        "step3_title": "Vælg slik i centrum",
+        "step4_title": "Overrask med sommerfugle",
+        "step5_title": "Lav et kort",
+        "step6_title": "Skriv en hilsen",
+        "intro_popup_title": "<p>Gør nogen glade med <strong>en sjov Explosion Box</strong></p>",
+        "intro_popup_feature1": "<p>Vælg det slik der skal i boxen</p>",
+        "intro_popup_feature2": "<p>Vælg om der skal flyve sommerfugle ud 🦋</p>",
+        "intro_popup_feature3": "<p>Tilføj dit eget personlige kort</p>",
+        "intro_popup_feature4": "<p>Send en unik og anderledes gave</p>",
+        "intro_popup_image": "shopify://shop_images/Design_uden_navn_4_9abe0c6d-21fd-42b6-bc2b-a6073f3e7ac8.gif",
+        "intro_popup_button_text": "START DIN BOX",
+        "intro_popup_button_link": "",
+        "success_modal_title": "Hurra 🎉",
+        "success_modal_subtitle": "Din Explosion Box er nu lagt i kurven!",
+        "success_modal_question": "Hvad vil du nu?",
+        "success_modal_cart_button": "GÅ TIL KURV",
+        "success_modal_create_another_button": "Lave en Explosion Box mere",
+        "success_modal_continue_shopping": "Fortsætte med at handle",
+        "completion_alert_message": "Udfyld venligst trinene"
+      }
+    }
+  },
+  "order": [
+    "gp_shopify_original_section_534312781143343898",
+    "product_intro_fmatgG",
+    "explosion_steps_v2_He3raE"
+  ]
+}

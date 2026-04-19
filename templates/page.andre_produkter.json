@@ -1,0 +1,185 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "template-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "v1_image_with_text_PraUwm": {
+      "type": "v1_image-with-text",
+      "blocks": {
+        "collection_ApVFJU": {
+          "type": "collection",
+          "settings": {
+            "headline": "",
+            "content": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_ApVFJU"
+      ],
+      "disabled": true,
+      "settings": {
+        "bgimage": "shopify://shop_images/baggroundRepport.webp",
+        "checkbgimagelarge": false,
+        "headline": "<p>Her på denne side kan du se vores forskellige produkter </p>",
+        "subheadline": "<p>Her på denne side kan duu se </p>",
+        "order_before": "Bestil indenfor",
+        "weekendtext": "",
+        "holidaytext": "",
+        "button_text": "",
+        "button_destination": "",
+        "image": "shopify://shop_images/botte_94b319c3-c7f5-4fb9-8327-39842bfea939.png",
+        "textright": false,
+        "paddingtop": 30,
+        "paddingbottom": 30,
+        "cart_Products": [
+          "1-kilo-blandet-slik-2",
+          "2-kilo-blandet-slik",
+          "1-kg-gelatinefri-mix"
+        ],
+        "pListHeader": ""
+      }
+    },
+    "1662904099a7f7b3c1": {
+      "type": "2022-textLeftRight",
+      "blocks": {
+        "1ca7ee01-59ec-42b9-b566-e078a29d1c46": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "1 kilo blandet slik",
+            "headline": "Lidt af det bedste",
+            "content": "<p>Oplev glæden ved vores 1 kg. slikpose, fyldt med et spændende miks af farverigt og smagfuldt slik. Hver bid bringer en ny oplevelse, og vores nøje udvalgte sortiment sikrer, at der er noget for enhver smag. Fra frugtige favoritter til lakridser og syrlige godter - denne pose har det hele!</p><p>Perfekt til enhver lejlighed, om det er fest, filmaften, eller bare en hyggestund. Vores slikpose er skabt for at sprede glæde og bringe smil på læberne hos både store og små.<br/></p><p></p><p></p>",
+            "button_text": "Se produktet her",
+            "button_destination": "shopify://products/1-kilo-blandet-slik-2",
+            "image": "shopify://shop_images/1_Kilo_2.png",
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        },
+        "a8171c46-c319-4bd8-aa37-fd2fd8e73825": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "2 kilo blandet slik",
+            "headline": "Dobbelt op på smag og sjov!",
+            "content": "<p>Gør dig klar til en ekstraordinær oplevelse med vores 2 kg. slikpose, som er fyldt med en farverig og smagfuld blanding af lækkerier. Denne store pose er pakket med en bred vifte af slik, der tilfredsstiller enhver slikmund - fra søde frugtsmage til skønne lakridser og syrlige overraskelser.</p><p>Uanset om det er til en stor fest, en hyggelig aften med vennerne, eller en særlig fejring, er denne 2 kg. slikpose det perfekte valg. Del den med familie og venner, og lad hver eneste bid bringe smil og glæde.</p><p></p>",
+            "button_text": "Se produktet her",
+            "button_destination": "shopify://products/2-kilo-blandet-slik",
+            "image": "shopify://shop_images/2kilo_version-bred.png",
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        },
+        "835b850a-cc1d-4489-9c94-232b12d00d42": {
+          "type": "collection",
+          "settings": {
+            "small-headline": "1 kilo gelatinefri mix",
+            "headline": "Ren nydelse - del glæden",
+            "content": "<p>Oplev en verden af smagsoplevelser med vores 1 kg. gelatinefri slikpose. Denne pose er fyldt med et alsidigt udvalg af farverigt og velsmagende slik, der er 100% fri for gelatine. Uanset om du er til sødt, surt eller lakrids, finder du noget at elske i denne pose.</p><p>Perfekt til alle situationer - fra festlige sammenkomster til en stille aften derhjemme. Del glæden med dem omkring dig eller nyd den selv med god samvittighed. Vores gelatinefri slikpose gør det nemt at forkæle dig selv og andre.</p>",
+            "button_text": "Se produktet her",
+            "button_destination": "shopify://products/1-kg-gelatinefri-mix",
+            "image": "shopify://shop_images/gelantine_bred.png",
+            "paddingtop": 60,
+            "paddingbottom": 60,
+            "columngap": 60
+          }
+        }
+      },
+      "block_order": [
+        "1ca7ee01-59ec-42b9-b566-e078a29d1c46",
+        "a8171c46-c319-4bd8-aa37-fd2fd8e73825",
+        "835b850a-cc1d-4489-9c94-232b12d00d42"
+      ],
+      "settings": {
+        "page_header": "Farverig forkælelse til enhver smag!",
+        "bgcolor": "",
+        "margintop": 80,
+        "marginbottom": 30
+      }
+    },
+    "166290812500d3fec5": {
+      "type": "2022-3col-section",
+      "blocks": {
+        "1662908125db64622c-0": {
+          "type": "collection",
+          "settings": {
+            "headline": "Hjerteæsken",
+            "content": "Her kan du se og købe vores flotte hjerteæske fyldt med bland selv slik.",
+            "button_text": "Køb her",
+            "button_destination": "shopify://products/hjertekasse-med-bland-selv-slik"
+          }
+        },
+        "25139766-cacf-4baf-a37d-e733e32e15ee": {
+          "type": "collection",
+          "settings": {
+            "headline": "Champagneflaskerne",
+            "content": "Du kan selv vælge label til denne flotte flaske fyldt med Bland Selv Slik",
+            "button_text": "Køb her",
+            "button_destination": "shopify://products/champagneflaske"
+          }
+        },
+        "d64ab648-5f26-4df2-b647-341c224da781": {
+          "type": "collection",
+          "settings": {
+            "headline": "Kontakt os",
+            "content": "Vi sidder klar til at hjælpe dig med det du mangler. Skriv til os igennem Messenger, så hjælper vi dig hurtigt",
+            "button_text": "Skriv på Messenger",
+            "button_destination": "https://m.me/101797448678348?ref=w15199615"
+          }
+        }
+      },
+      "block_order": [
+        "1662908125db64622c-0",
+        "25139766-cacf-4baf-a37d-e733e32e15ee",
+        "d64ab648-5f26-4df2-b647-341c224da781"
+      ],
+      "disabled": true,
+      "settings": {
+        "showBackground": true,
+        "bigPadding": true,
+        "block_height": 190
+      }
+    },
+    "166291565275d9be4d": {
+      "type": "2022-fullCol",
+      "settings": {
+        "small-headline": "Jeres samarbejdspartner",
+        "headline": "Kontakt os for en snak om jeres skræddersyede løsninger",
+        "content": "<p>SlikEkspressen sender hver måned tilpassede slikløsninger til en række forskellige virksomheder.<br/><br/>Hver løsning bliver tilpasset til virksomhedens behov alt efter om slikket er til ansatte, kunder, familier eller børn.</p><p>Vi ringer gerne til dig og rådgiver dig til den bedste løsning. Du skal blot bruge kontakt-funktionen nedenfor og angive at du ønsker at blive ringet op</p>",
+        "button_text": "Kontakt os",
+        "button_destination": "shopify://pages/kontakt-os",
+        "image": "shopify://shop_images/slikkurv_6ec94a02-b13b-4c82-8789-5dc58d1a7d2c.png"
+      }
+    },
+    "1662910935ad22b671": {
+      "type": "2022-socialLinks",
+      "settings": {
+        "headline_social": "Følg SlikEkspressen:",
+        "headline_newsletter": "Nyhedsbrev",
+        "content_newsletter": "Hold dig opdateret om rabatter, nye produkter.",
+        "button_text_newsletter": "Tilmeld",
+        "button_destination_newsletter": "https://m.me/101797448678348?ref=w15249610"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "v1_image_with_text_PraUwm",
+    "1662904099a7f7b3c1",
+    "166290812500d3fec5",
+    "166291565275d9be4d",
+    "1662910935ad22b671"
+  ]
+}

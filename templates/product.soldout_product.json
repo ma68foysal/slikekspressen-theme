@@ -1,0 +1,41 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "sold_out_product_Yd46kL": {
+      "type": "sold-out-product",
+      "settings": {
+        "contents": "{{ product.metafields.mix.contents_label.value }}",
+        "make_soldout": "Dette produkt er en sæsonvare og sælges pt. ikke. Se andre ideer nedenfor"
+      }
+    },
+    "main": {
+      "type": "product-intro",
+      "disabled": true,
+      "settings": {
+        "contents": "{{ product.metafields.mix.contents_label.value }}"
+      }
+    },
+    "product_slider_LHM8nq": {
+      "type": "product-slider",
+      "settings": {
+        "title": "Her er andre alternative produkt ideer",
+        "text1": "Vi har masser af gode gaveidéer, der går lige i hjertet.",
+        "text2": "Bestil nemt her eller find dem i vores app, hvor du også selv kan vælge, hvilket slik der skal i!",
+        "products": "mandelgaver"
+      }
+    }
+  },
+  "order": [
+    "sold_out_product_Yd46kL",
+    "main",
+    "product_slider_LHM8nq"
+  ]
+}
